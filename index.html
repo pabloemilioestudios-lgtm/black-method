@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Method</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #050505;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .logo {
+      font-size: 18px;
+      letter-spacing: 5px;
+      color: #aaa;
+      margin-bottom: 45px;
+    }
+
+    .logo span {
+      color: white;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(48px, 9vw, 100px);
+      letter-spacing: -4px;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 18px;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    .buttons {
+      margin-top: 45px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 17px 35px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .login {
+      background: white;
+      color: black;
+    }
+
+    .register {
+      background: #181818;
+      color: white;
+      border: 1px solid #444;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255,255,255,0.12);
+    }
+
+    .features {
+      margin-top: 65px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      background: #101010;
+      border: 1px solid #222;
+      border-radius: 15px;
+      padding: 18px 22px;
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .features {
+        margin-top: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="logo">
+      <span>BM</span> · BLACK METHOD
+    </div>
+
+    <h1>BLACK METHOD</h1>
+
+    <p class="subtitle">
+      Una herramienta virtual gratuita para organizar tus estudios,
+      administrar tus tareas, estudiar con enfoque y construir tu
+      historial académico.
+    </p>
+
+    <div class="buttons">
+      <button class="login" onclick="alert('Inicio de sesión próximamente')">
+        Iniciar sesión
+      </button>
+
+      <button class="register" onclick="alert('Registro próximamente')">
+        Registrarse
+      </button>
+    </div>
+
+    <div class="features">
+      <div class="feature">Materias</div>
+      <div class="feature">Focus Mode</div>
+      <div class="feature">Cuadernos</div>
+      <div class="feature">Historial académico</div>
+    </div>
+
+  </main>
+
+</body>
+</html>
