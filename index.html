@@ -6,99 +6,84 @@
 <title>Black Method</title>
 
 <style>
-:root{
-  --bg:#050505;
-  --panel:#0d0d0d;
-  --panel2:#141414;
-  --border:#272727;
-  --text:#fff;
-  --muted:#888;
-  --accent:#fff;
-  --accentText:#000;
-  --success:#8cffb0;
-  --danger:#ff7777;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
-
-*{box-sizing:border-box;margin:0;padding:0}
 
 body{
   font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+  background:#050505;
+  color:#fff;
   min-height:100vh;
-}
-
-button,input,select,textarea{
-  font:inherit;
 }
 
 button{
   cursor:pointer;
+  border:0;
+  font-weight:700;
 }
 
 .hidden{
   display:none!important;
 }
 
-button{
-  border:0;
-}
-
 .screen{
   min-height:100vh;
   display:flex;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   padding:25px;
 }
 
 .welcome{
-  width:min(900px,100%);
+  width:min(1000px,100%);
   text-align:center;
 }
 
 .logo{
+  font-size:14px;
   letter-spacing:6px;
   color:#888;
-  font-size:13px;
   margin-bottom:30px;
 }
 
-.welcome h1{
-  font-size:clamp(48px,9vw,100px);
-  letter-spacing:-6px;
+h1{
+  font-size:clamp(45px,9vw,90px);
+  letter-spacing:-5px;
   margin-bottom:20px;
 }
 
 .subtitle{
-  max-width:650px;
+  max-width:680px;
   margin:auto;
-  color:#888;
+  color:#999;
   line-height:1.7;
 }
 
 .buttons{
   display:flex;
   justify-content:center;
-  gap:12px;
+  gap:14px;
   margin-top:35px;
   flex-wrap:wrap;
 }
 
 .btn{
-  padding:15px 28px;
-  border-radius:13px;
-  font-weight:bold;
+  padding:15px 30px;
+  border-radius:14px;
+  font-size:16px;
 }
 
 .primary{
-  background:var(--accent);
-  color:var(--accentText);
+  background:#fff;
+  color:#000;
 }
 
 .secondary{
   background:#151515;
-  color:white;
+  color:#fff;
   border:1px solid #333;
 }
 
@@ -107,49 +92,51 @@ button{
   justify-content:center;
   gap:10px;
   flex-wrap:wrap;
-  margin-top:50px;
+  margin-top:45px;
 }
 
 .feature{
-  background:#0e0e0e;
-  border:1px solid #222;
-  padding:12px 16px;
-  border-radius:12px;
-  color:#999;
+  background:#101010;
+  border:1px solid #242424;
+  padding:13px 17px;
+  border-radius:13px;
+  color:#aaa;
 }
 
 .card{
-  width:min(450px,100%);
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:24px;
+  width:min(460px,100%);
+  background:#101010;
+  border:1px solid #292929;
+  border-radius:25px;
   padding:30px;
-  box-shadow:0 20px 70px #000;
+  box-shadow:0 20px 60px #000;
 }
 
 .card h2{
+  font-size:30px;
   margin-bottom:8px;
 }
 
 .card p{
-  color:var(--muted);
-  margin-bottom:25px;
+  color:#888;
+  margin-bottom:22px;
 }
 
-input,select,textarea{
+input,
+select{
   width:100%;
-  background:#171717;
+  padding:15px;
+  margin-bottom:12px;
+  border-radius:12px;
+  border:1px solid #333;
+  background:#181818;
   color:white;
-  border:1px solid #303030;
-  border-radius:11px;
-  padding:13px;
-  margin-bottom:11px;
   outline:none;
 }
 
-textarea{
-  min-height:120px;
-  resize:vertical;
+select option{
+  background:#181818;
+  color:white;
 }
 
 .card .btn{
@@ -158,742 +145,166 @@ textarea{
 }
 
 .back{
+  display:block;
   background:none;
   color:#888;
-  margin-top:16px;
+  margin:18px auto 0;
 }
 
-/* APP */
-
-.app{
-  min-height:100vh;
-  display:flex;
-}
-
-.sidebar{
-  width:245px;
-  min-height:100vh;
-  position:fixed;
-  left:0;
-  top:0;
-  bottom:0;
-  background:#080808;
-  border-right:1px solid #202020;
-  padding:22px 14px;
-  z-index:10;
-}
-
-.brand{
-  font-weight:bold;
-  letter-spacing:4px;
-  padding:10px;
-  margin-bottom:20px;
-}
-
-.profile{
-  background:#111;
-  border:1px solid #242424;
-  padding:14px;
-  border-radius:16px;
-  margin-bottom:20px;
-}
-
-.avatar{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  background:#222;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:9px;
-  overflow:hidden;
-}
-
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.profile-name{
-  font-weight:bold;
-  font-size:13px;
-}
-
-.profile-idm{
-  color:#666;
-  font-size:10px;
-  margin-top:4px;
-}
-
-.nav{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-
-.nav button{
-  text-align:left;
-  background:transparent;
-  color:#888;
-  padding:12px;
-  border-radius:10px;
-}
-
-.nav button:hover,
-.nav button.active{
-  background:#181818;
-  color:white;
-}
-
-.logout{
-  position:absolute;
-  bottom:20px;
-  left:14px;
-  right:14px;
-  background:#111;
-  color:#888;
-  padding:12px;
-  border-radius:10px;
-}
-
-.main{
-  margin-left:245px;
-  width:calc(100% - 245px);
-  padding:28px;
-}
-
-.container{
-  max-width:1250px;
-  margin:auto;
-}
-
-.top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:24px;
-}
-
-.eyebrow{
-  color:#666;
-  font-size:10px;
-  letter-spacing:2px;
-}
-
-.top h2{
-  margin-top:7px;
-}
-
-.top-actions{
-  display:flex;
-  gap:8px;
-}
-
-.icon-btn{
-  background:#111;
-  color:white;
-  border:1px solid #252525;
-  border-radius:10px;
-  padding:11px;
-}
-
-/* DASHBOARD */
-
-.stats{
+.country-row{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-bottom:15px;
-}
-
-.stat{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:18px;
-  border-radius:17px;
-}
-
-.stat-label{
-  color:#666;
-  font-size:10px;
-}
-
-.stat-value{
-  font-size:25px;
-  font-weight:bold;
-  margin-top:9px;
-}
-
-.stat-sub{
-  color:#666;
-  font-size:10px;
-  margin-top:5px;
-}
-
-.dashboard-grid{
-  display:grid;
-  grid-template-columns:1.4fr .6fr;
-  gap:15px;
-}
-
-.panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:20px;
-}
-
-.panel-title{
-  font-weight:bold;
-  margin-bottom:18px;
-}
-
-.subject{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:13px;
-  background:#111;
-  border:1px solid #222;
-  border-radius:13px;
-  margin-bottom:9px;
-}
-
-.subject-color{
-  width:7px;
-  height:40px;
-  border-radius:5px;
-}
-
-.subject-info{
-  flex:1;
-}
-
-.subject-name{
-  font-weight:bold;
-  font-size:13px;
-}
-
-.subject-meta{
-  color:#666;
-  font-size:10px;
-  margin-top:4px;
-}
-
-.subject-progress{
-  width:110px;
-}
-
-.progress-text{
-  text-align:right;
-  font-size:10px;
-  color:#888;
-  margin-bottom:5px;
-}
-
-.progress{
-  height:5px;
-  background:#252525;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress div{
-  height:100%;
-  background:var(--accent);
-}
-
-.focus-box{
-  text-align:center;
-}
-
-.timer{
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  border:7px solid #252525;
-  margin:15px auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-}
-
-.timer strong{
-  font-size:27px;
-}
-
-.timer small{
-  color:#666;
-}
-
-.focus-btn{
-  width:100%;
-  padding:13px;
-  border-radius:11px;
-  background:var(--accent);
-  color:var(--accentText);
-  font-weight:bold;
-}
-
-.quick-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-
-.quick{
-  background:#111;
-  border:1px solid #222;
-  padding:16px;
-  border-radius:13px;
-  cursor:pointer;
-}
-
-.quick:hover{
-  border-color:#555;
-}
-
-.quick strong{
-  font-size:12px;
-}
-
-.quick p{
-  color:#666;
-  font-size:10px;
-  margin-top:5px;
-}
-
-/* PAGE */
-
-.page-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:20px;
-}
-
-.page-title h2{
-  font-size:28px;
-}
-
-.page-title button{
-  background:var(--accent);
-  color:var(--accentText);
-  padding:12px 17px;
-  border-radius:11px;
-  font-weight:bold;
-}
-
-.toolbar{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-
-.toolbar button{
-  background:#111;
-  color:#aaa;
-  border:1px solid #252525;
-  padding:10px 14px;
-  border-radius:10px;
-}
-
-/* SUBJECT PAGE */
-
-.subject-card{
-  background:#101010;
-  border:1px solid #242424;
-  border-radius:17px;
-  padding:18px;
-  margin-bottom:10px;
-}
-
-.subject-header{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.subject-header .subject-color{
-  width:12px;
-  height:45px;
-}
-
-.subject-header-info{
-  flex:1;
-}
-
-.subject-actions{
-  display:flex;
-  gap:6px;
-}
-
-.small-btn{
-  background:#191919;
-  color:#aaa;
-  padding:8px 10px;
-  border-radius:8px;
-}
-
-.task{
-  margin-top:12px;
-  padding:12px;
-  background:#0b0b0b;
-  border:1px solid #1f1f1f;
-  border-radius:11px;
-}
-
-.task-row{
-  display:flex;
-  justify-content:space-between;
+  grid-template-columns:1fr 110px;
   gap:10px;
 }
 
-.task-name{
-  font-size:12px;
-}
-
-.task-result{
-  color:#aaa;
-  font-size:11px;
-}
-
-.task-description{
-  color:#666;
-  font-size:10px;
-  margin-top:5px;
-}
-
-.unit{
-  margin-top:12px;
-  border:1px solid #222;
-  border-radius:13px;
-  padding:14px;
-  background:#111;
-}
-
-.unit h4{
-  margin-bottom:10px;
-}
-
-/* NOTEBOOK */
-
-.book{
-  max-width:900px;
-  margin:auto;
-  background:#e9e4d6;
-  color:#171717;
-  min-height:550px;
-  border-radius:8px 18px 18px 8px;
-  padding:45px;
-  box-shadow:-8px 0 0 #b9b29f,0 20px 60px #000;
-  position:relative;
-}
-
-.book textarea{
-  color:#171717;
-  background:transparent;
-  border:0;
-  height:420px;
-  margin:0;
-  line-height:1.8;
-  font-family:Georgia,serif;
-  font-size:17px;
-}
-
-.book-controls{
-  display:flex;
-  justify-content:space-between;
-  margin-top:10px;
-}
-
-.book-controls button{
-  background:#222;
-  color:white;
-  padding:10px 16px;
-  border-radius:9px;
-}
-
-/* HISTORY */
-
-.year{
-  background:#101010;
-  border:1px solid #252525;
-  border-radius:18px;
-  padding:22px;
-  margin-bottom:13px;
-}
-
-.year-top{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:18px;
-}
-
-.year-title{
-  font-size:18px;
-  font-weight:bold;
-}
-
-.school{
-  color:#777;
-  font-size:11px;
-  margin-top:5px;
-}
-
-.gpa{
-  font-size:24px;
-  font-weight:bold;
-}
-
-.grade-row{
-  display:flex;
-  justify-content:space-between;
-  border-top:1px solid #222;
-  padding:11px 0;
-  color:#aaa;
-  font-size:12px;
-}
-
-/* SETTINGS */
-
-.setting{
-  background:#101010;
-  border:1px solid #222;
-  padding:18px;
-  border-radius:15px;
-  margin-bottom:10px;
-}
-
-.setting-title{
-  font-weight:bold;
-  margin-bottom:5px;
-}
-
-.setting-description{
-  color:#666;
-  font-size:11px;
-  margin-bottom:12px;
-}
-
-.palette-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:8px;
-}
-
-.palette{
-  height:42px;
-  border-radius:10px;
-  border:2px solid transparent;
-  cursor:pointer;
-}
-
-.palette.selected{
-  border-color:white;
-}
-
-.color-input{
-  width:55px;
-  height:40px;
-  padding:2px;
-}
-
-/* CALCULATOR */
-
-.calculator{
-  max-width:350px;
-  margin:auto;
-  background:#101010;
-  border:1px solid #292929;
-  padding:18px;
-  border-radius:20px;
-}
-
-.calc-display{
-  width:100%;
-  height:70px;
-  background:#050505;
-  color:white;
-  border:1px solid #222;
-  border-radius:12px;
-  text-align:right;
-  font-size:28px;
-  padding:12px;
-  margin-bottom:10px;
-}
-
-.calc-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:7px;
-}
-
-.calc-grid button{
-  padding:17px 8px;
-  border-radius:10px;
-  background:#1a1a1a;
-  color:white;
-}
-
-.calc-grid button.operator{
-  background:#292929;
-}
-
-.calc-grid button.equal{
-  background:var(--accent);
-  color:var(--accentText);
-}
-
-/* MODAL */
-
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.75);
+.prefix{
   display:flex;
   align-items:center;
   justify-content:center;
+  background:#181818;
+  border:1px solid #333;
+  border-radius:12px;
+  margin-bottom:12px;
+  color:#aaa;
+  font-weight:700;
+}
+
+.idm-box{
+  margin-top:18px;
+  padding:18px;
+  background:#080808;
+  border:1px solid #333;
+  border-radius:15px;
+}
+
+.idm-label{
+  font-size:11px;
+  letter-spacing:2px;
+  color:#777;
+  margin-bottom:8px;
+}
+
+.idm{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:2px;
+  word-break:break-all;
+}
+
+.dashboard{
+  min-height:100vh;
   padding:20px;
-  z-index:100;
 }
 
-.modal-card{
-  width:min(480px,100%);
-  max-height:90vh;
-  overflow:auto;
-  background:#101010;
-  border:1px solid #303030;
-  border-radius:20px;
-  padding:23px;
-}
-
-.modal-title{
-  font-size:20px;
-  font-weight:bold;
-  margin-bottom:18px;
-}
-
-.modal-actions{
+.topbar{
   display:flex;
-  gap:8px;
-  margin-top:8px;
+  justify-content:space-between;
+  align-items:center;
+  max-width:1200px;
+  margin:auto;
+  padding:15px 0 25px;
 }
 
-.modal-actions button{
-  flex:1;
+.brand{
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.profile{
+  color:#aaa;
+  font-size:14px;
+}
+
+.hero{
+  max-width:1200px;
+  margin:0 auto 18px;
+  background:#111;
+  border:1px solid #292929;
+  border-radius:25px;
+  padding:28px;
+}
+
+.hero small{
+  color:#777;
+  letter-spacing:2px;
+}
+
+.hero h2{
+  margin-top:8px;
+  font-size:28px;
+}
+
+.hero-idm{
+  margin-top:10px;
+  color:#888;
+  font-size:13px;
+}
+
+.grid{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.tile{
+  background:#101010;
+  border:1px solid #252525;
+  border-radius:22px;
+  padding:24px;
+  min-height:150px;
+  transition:.2s;
+}
+
+.tile:hover{
+  transform:translateY(-3px);
+  border-color:#555;
+}
+
+.icon{
+  font-size:28px;
+  margin-bottom:13px;
+}
+
+.tile h3{
+  margin-bottom:7px;
+}
+
+.tile p{
+  color:#888;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.status{
+  margin-top:15px;
   padding:12px;
   border-radius:10px;
+  background:#171717;
+  color:#999;
+  font-size:13px;
 }
 
-.cancel{
-  background:#1b1b1b;
-  color:#aaa;
-}
-
-.confirm{
-  background:var(--accent);
-  color:var(--accentText);
-}
-
-.empty{
-  text-align:center;
-  padding:45px 20px;
-  color:#666;
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-  .sidebar{
-    width:210px;
-  }
-
-  .main{
-    margin-left:210px;
-    width:calc(100% - 210px);
-  }
-
-  .stats{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .dashboard-grid{
+@media(max-width:750px){
+  .grid{
     grid-template-columns:1fr;
   }
-}
 
-@media(max-width:650px){
-
-  .app{
-    display:block;
-  }
-
-  .sidebar{
-    position:relative;
-    width:100%;
-    min-height:auto;
-    border-right:0;
-    border-bottom:1px solid #222;
-  }
-
-  .brand{
-    margin-bottom:8px;
-  }
-
-  .logout{
+  .profile{
     display:none;
   }
 
-  .nav{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
+  .dashboard{
+    padding:15px;
   }
 
-  .nav button{
-    text-align:center;
-    font-size:10px;
-    padding:9px 3px;
+  .country-row{
+    grid-template-columns:1fr;
   }
 
-  .main{
-    margin:0;
-    width:100%;
-    padding:16px;
-  }
-
-  .top h2{
-    font-size:22px;
-  }
-
-  .stats{
-    gap:8px;
-  }
-
-  .stat{
-    padding:13px;
-  }
-
-  .stat-value{
-    font-size:20px;
-  }
-
-  .subject-progress{
-    width:70px;
-  }
-
-  .palette-grid{
-    grid-template-columns:repeat(4,1fr);
-  }
-
-  .book{
-    padding:25px;
-    min-height:500px;
+  .prefix{
+    height:50px;
   }
 }
 </style>
@@ -901,2794 +312,760 @@ textarea{
 
 <body>
 
-<!-- WELCOME -->
+<!-- ================= WELCOME ================= -->
 
 <section id="welcome" class="screen">
+  <div class="welcome">
 
-<div class="welcome">
+    <div class="logo">BM · BLACK METHOD</div>
 
-<div class="logo">BM · BLACK METHOD</div>
+    <h1>BLACK METHOD</h1>
 
-<h1>BLACK METHOD</h1>
+    <p class="subtitle">
+      Una herramienta virtual para organizar tus estudios,
+      estudiar con enfoque, administrar tus materias,
+      utilizar cuadernos y construir tu historial académico.
+    </p>
 
-<p class="subtitle">
-Una herramienta virtual gratuita para organizar tus estudios,
-estudiar con enfoque y construir tu historial académico.
-</p>
+    <div class="buttons">
+      <button class="btn primary" onclick="showLogin()">
+        Iniciar sesión
+      </button>
 
-<div class="buttons">
+      <button class="btn secondary" onclick="showRegister()">
+        Registrarse
+      </button>
+    </div>
 
-<button class="btn primary" onclick="showLogin()">
-Iniciar sesión
-</button>
+    <div class="features">
+      <div class="feature">📚 Materias</div>
+      <div class="feature">⏱️ Focus Mode</div>
+      <div class="feature">📓 Cuadernos</div>
+      <div class="feature">🎓 Historial</div>
+      <div class="feature">🆔 IDM</div>
+    </div>
 
-<button class="btn secondary" onclick="showRegister()">
-Registrarse
-</button>
-
-</div>
-
-<div class="features">
-<div class="feature">📚 Materias</div>
-<div class="feature">⏱️ Focus Mode</div>
-<div class="feature">📓 Cuadernos</div>
-<div class="feature">🎓 Historial académico</div>
-</div>
-
-</div>
-
+  </div>
 </section>
 
 
-<!-- REGISTER -->
+<!-- ================= REGISTER ================= -->
 
 <section id="register" class="screen hidden">
 
-<div class="card">
+  <div class="card">
 
-<h2>Crear cuenta</h2>
+    <h2>Crear cuenta</h2>
 
-<p>Configura tu identidad en Black Method.</p>
+    <p>
+      Construye tu identidad académica dentro de Black Method.
+    </p>
 
-<input id="regName" placeholder="Nombre completo">
+    <input
+      id="regName"
+      type="text"
+      placeholder="Nombre completo"
+    >
 
-<input id="regSchool" placeholder="Colegio">
+    <input
+      id="regSchool"
+      type="text"
+      placeholder="Colegio / Universidad"
+    >
 
-<select id="regLevel">
-<option value="">Nivel educativo</option>
-<option>Primaria</option>
-<option>Secundaria</option>
-<option>Universidad</option>
-</select>
+    <select id="regLevel">
+      <option value="">Nivel educativo</option>
+      <option value="Primaria">Primaria</option>
+      <option value="Secundaria">Secundaria</option>
+      <option value="Universidad">Universidad</option>
+    </select>
 
-<input id="regEmail" type="email" placeholder="Correo electrónico">
+    <div class="country-row">
 
-<input id="regPassword" type="password" placeholder="Contraseña">
+      <select id="regCountry" onchange="updatePrefix()">
+        <option value="">Selecciona tu país</option>
+      </select>
 
-<select id="regScale">
-<option value="100">Nota máxima de actividades: 0/100</option>
-<option value="20">Nota máxima de actividades: 0/20</option>
-<option value="10">Nota máxima de actividades: 0/10</option>
-</select>
+      <div class="prefix" id="prefix">
+        +--
+      </div>
 
-<select id="regGpa">
-<option value="4">GPA máximo: 4.00</option>
-<option value="5">GPA máximo: 5.00</option>
-<option value="10">GPA máximo: 10.00</option>
-<option value="20">GPA máximo: 20.00</option>
-<option value="100">GPA máximo: 100.00</option>
-</select>
+    </div>
 
-<button class="btn primary" onclick="createAccount()">
-Crear mi cuenta
-</button>
+    <select id="regScale">
+      <option value="">Escala de calificaciones</option>
+      <option value="0/100">0 / 100</option>
+      <option value="0/20">0 / 20</option>
+      <option value="0/10">0 / 10</option>
+      <option value="4.00">GPA 4.00</option>
+    </select>
 
-<button class="back" onclick="showWelcome()">
-← Volver
-</button>
+    <input
+      id="regEmail"
+      type="email"
+      placeholder="Correo electrónico"
+    >
 
-</div>
+    <input
+      id="regPassword"
+      type="password"
+      placeholder="Contraseña"
+    >
+
+    <button
+      class="btn primary"
+      onclick="createAccount()"
+    >
+      Crear mi cuenta
+    </button>
+
+    <div id="registerStatus" class="status hidden"></div>
+
+    <button
+      class="back"
+      onclick="showWelcome()"
+    >
+      ← Volver
+    </button>
+
+  </div>
 
 </section>
 
 
-<!-- LOGIN -->
+<!-- ================= LOGIN ================= -->
 
 <section id="login" class="screen hidden">
 
-<div class="card">
+  <div class="card">
 
-<h2>Bienvenido de nuevo</h2>
+    <h2>Bienvenido de nuevo</h2>
 
-<p>Entra a tu espacio de estudio.</p>
+    <p>
+      Entra nuevamente a tu espacio Black Method.
+    </p>
 
-<input id="loginEmail" type="email" placeholder="Correo electrónico">
+    <input
+      id="loginEmail"
+      type="email"
+      placeholder="Correo electrónico"
+    >
 
-<input id="loginPassword" type="password" placeholder="Contraseña">
+    <input
+      id="loginPassword"
+      type="password"
+      placeholder="Contraseña"
+    >
 
-<button class="btn primary" onclick="login()">
-Entrar
-</button>
+    <button
+      class="btn primary"
+      onclick="login()"
+    >
+      Entrar
+    </button>
 
-<button class="back" onclick="showWelcome()">
-← Volver
-</button>
+    <div id="loginStatus" class="status hidden"></div>
 
-</div>
+    <button
+      class="back"
+      onclick="showWelcome()"
+    >
+      ← Volver
+    </button>
+
+  </div>
 
 </section>
 
 
-<!-- APP -->
-
-<section id="app" class="app hidden">
-
-<aside class="sidebar">
-
-<div class="brand">
-BLACK METHOD
-</div>
-
-<div class="profile">
-
-<div class="avatar" id="avatar">
-P
-</div>
-
-<div class="profile-name" id="profileName">
-Estudiante
-</div>
-
-<div class="profile-idm" id="profileIdm">
-IDM · _7.58.000.1
-</div>
-
-</div>
-
-<nav class="nav">
-
-<button class="active" onclick="navigate('dashboard',this)">✨ Dashboard</button>
-
-<button onclick="navigate('subjects',this)">📚 Materias</button>
-
-<button onclick="navigate('focus',this)">⏱️ Focus Mode</button>
-
-<button onclick="navigate('notebooks',this)">📓 Cuadernos</button>
-
-<button onclick="navigate('books',this)">📖 Libros</button>
-
-<button onclick="navigate('history',this)">🎓 Historial</button>
-
-<button onclick="navigate('calculator',this)">🧮 Calculadora</button>
-
-<button onclick="navigate('settings',this)">⚙️ Configuración</button>
-
-</nav>
-
-<button class="logout" onclick="logout()">
-Cerrar sesión
-</button>
-
-</aside>
-
-
-<main class="main">
-
-<div class="container">
-
-<header class="top">
-
-<div>
-<div class="eyebrow" id="pageEyebrow">MÁGICO DASHBOARD</div>
-<h2 id="pageTitle">Bienvenido</h2>
-</div>
-
-<div class="top-actions">
-<button class="icon-btn" onclick="navigate('settings')">⚙️</button>
-</div>
-
-</header>
-
-
-<!-- DASHBOARD PAGE -->
-
-<section id="page-dashboard" class="page">
-
-<div class="stats">
-
-<div class="stat">
-<div class="stat-label">MATERIAS</div>
-<div class="stat-value" id="statSubjects">0</div>
-<div class="stat-sub">Este año escolar</div>
-</div>
-
-<div class="stat">
-<div class="stat-label">PROGRESO</div>
-<div class="stat-value" id="statProgress">0%</div>
-<div class="stat-sub">Calculado automáticamente</div>
-</div>
-
-<div class="stat">
-<div class="stat-label">FOCUS</div>
-<div class="stat-value" id="statFocus">0m</div>
-<div class="stat-sub">Tiempo registrado</div>
-</div>
-
-<div class="stat">
-<div class="stat-label">GPA</div>
-<div class="stat-value" id="statGpa">—</div>
-<div class="stat-sub">Año actual</div>
-</div>
-
-</div>
-
-
-<div class="dashboard-grid">
-
-<div class="panel">
-
-<div class="panel-title">
-Mis materias
-</div>
-
-<div id="dashboardSubjects"></div>
-
-</div>
-
-
-<div class="panel focus-box">
-
-<div class="panel-title">
-⏱️ Focus Mode
-</div>
-
-<div class="timer">
-<strong id="dashboardTimer">30:00</strong>
-<small id="timerStatus">LISTO</small>
-</div>
-
-<select id="dashboardFocusSubject">
-<option value="">Seleccionar materia</option>
-</select>
-
-<button class="focus-btn" onclick="startFocusFromDashboard()">
-▶ Iniciar sesión
-</button>
-
-</div>
-
-
-<div class="panel">
-
-<div class="panel-title">
-Accesos rápidos
-</div>
-
-<div class="quick-grid">
-
-<div class="quick" onclick="navigate('subjects')">
-<strong>📚 Nueva materia</strong>
-<p>Crear materia y elegir color</p>
-</div>
-
-<div class="quick" onclick="navigate('notebooks')">
-<strong>📓 Nuevo cuaderno</strong>
-<p>Escribir y guardar apuntes</p>
-</div>
-
-<div class="quick" onclick="navigate('history')">
-<strong>🎓 Nuevo año</strong>
-<p>Registrar año académico</p>
-</div>
-
-<div class="quick" onclick="navigate('calculator')">
-<strong>🧮 Calculadora</strong>
-<p>Calcular resultados</p>
-</div>
-
-</div>
-
-</div>
-
-
-<div class="panel">
-
-<div class="panel-title">
-Actividad reciente
-</div>
-
-<div id="recentActivity"></div>
-
-</div>
-
-</div>
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="dashboard hidden">
+
+  <div class="topbar">
+
+    <div class="brand">
+      BLACK METHOD
+    </div>
+
+    <div
+      class="profile"
+      id="profileText"
+    >
+      Estudiante
+    </div>
+
+  </div>
+
+  <div class="hero">
+
+    <small>MÁGICO DASHBOARD</small>
+
+    <h2 id="welcomeName">
+      Bienvenido a Black Method 🖤
+    </h2>
+
+    <div
+      class="hero-idm"
+      id="dashboardIDM"
+    >
+      IDM: —
+    </div>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="tile">
+      <div class="icon">📚</div>
+      <h3>Materias</h3>
+      <p>
+        Organiza materias, unidades, tareas,
+        actividades y calificaciones.
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">⏱️</div>
+      <h3>Focus Mode</h3>
+      <p>
+        Estudia con sesiones de concentración
+        y registra tu tiempo.
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">📓</div>
+      <h3>Cuadernos</h3>
+      <p>
+        Crea cuadernos digitales para tus materias.
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">📊</div>
+      <h3>Progreso</h3>
+      <p>
+        Observa tu progreso académico.
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">🎓</div>
+      <h3>Historial académico</h3>
+      <p>
+        Conserva años escolares,
+        colegios, materias y calificaciones.
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">🧮</div>
+      <h3>Calculadora</h3>
+      <p>
+        Calculadora integrada dentro de Black Method.
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">🆔</div>
+      <h3>Mi IDM</h3>
+      <p id="idmTile">
+        IDM: —
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">🎨</div>
+      <h3>Paletas</h3>
+      <p>
+        Personaliza la apariencia de Black Method.
+      </p>
+    </div>
+
+    <div class="tile">
+      <div class="icon">⚙️</div>
+      <h3>Configuración</h3>
+      <p>
+        Perfil, idioma, país y preferencias.
+      </p>
+    </div>
+
+  </div>
 
 </section>
-
-
-<!-- SUBJECTS PAGE -->
-
-<section id="page-subjects" class="page hidden">
-
-<div class="page-title">
-
-<h2>Materias</h2>
-
-<button onclick="openSubjectModal()">
-+ Nueva materia
-</button>
-
-</div>
-
-<div id="subjectsList"></div>
-
-</section>
-
-
-<!-- FOCUS PAGE -->
-
-<section id="page-focus" class="page hidden">
-
-<div class="panel focus-box">
-
-<div class="panel-title">
-Focus Mode
-</div>
-
-<div class="timer" style="width:220px;height:220px">
-
-<strong id="focusTimer">30:00</strong>
-
-<small id="focusStatus">
-LISTO
-</small>
-
-</div>
-
-<select id="focusSubject">
-<option value="">Seleccionar materia</option>
-</select>
-
-<select id="focusDuration">
-<option value="15">15 minutos</option>
-<option value="30" selected>30 minutos</option>
-<option value="45">45 minutos</option>
-<option value="60">60 minutos</option>
-</select>
-
-<button class="focus-btn" id="focusStartButton" onclick="toggleFocus()">
-▶ Iniciar sesión
-</button>
-
-<div id="focusHistory" style="margin-top:20px"></div>
-
-</div>
-
-</section>
-
-
-<!-- NOTEBOOKS -->
-
-<section id="page-notebooks" class="page hidden">
-
-<div class="page-title">
-
-<h2>Cuadernos</h2>
-
-<button onclick="openNotebookModal()">
-+ Nuevo cuaderno
-</button>
-
-</div>
-
-<div id="notebooksList"></div>
-
-<div id="notebookEditor" class="hidden">
-
-<div class="book">
-
-<textarea id="notebookText" placeholder="Escribe aquí tus apuntes..."></textarea>
-
-<div class="book-controls">
-
-<button onclick="previousPage()">
-← Página anterior
-</button>
-
-<span id="pageNumber">
-Página 1
-</span>
-
-<button onclick="nextPage()">
-Página siguiente →
-</button>
-
-</div>
-
-</div>
-
-<button class="focus-btn" style="max-width:900px;display:block;margin:15px auto 0" onclick="saveNotebook()">
-💾 Guardar cuaderno
-</button>
-
-</div>
-
-</section>
-
-
-<!-- BOOKS -->
-
-<section id="page-books" class="page hidden">
-
-<div class="panel">
-
-<div class="page-title">
-
-<h2>📖 Biblioteca</h2>
-
-</div>
-
-<div class="empty">
-
-📚 Tu biblioteca virtual aparecerá aquí.
-
-<br><br>
-
-Los libros podrán organizarse por materia y conservar tu progreso de lectura.
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- HISTORY -->
-
-<section id="page-history" class="page hidden">
-
-<div class="page-title">
-
-<h2>Historial académico</h2>
-
-<button onclick="openYearModal()">
-+ Nuevo año
-</button>
-
-</div>
-
-<div id="historyList"></div>
-
-</section>
-
-
-<!-- CALCULATOR -->
-
-<section id="page-calculator" class="page hidden">
-
-<div class="panel">
-
-<div class="page-title">
-<h2>Calculadora</h2>
-</div>
-
-<div class="calculator">
-
-<input
-id="calcDisplay"
-class="calc-display"
-readonly
-value="0"
->
-
-<div class="calc-grid">
-
-<button onclick="calcInput('7')">7</button>
-<button onclick="calcInput('8')">8</button>
-<button onclick="calcInput('9')">9</button>
-<button class="operator" onclick="calcInput('/')">÷</button>
-
-<button onclick="calcInput('4')">4</button>
-<button onclick="calcInput('5')">5</button>
-<button onclick="calcInput('6')">6</button>
-<button class="operator" onclick="calcInput('*')">×</button>
-
-<button onclick="calcInput('1')">1</button>
-<button onclick="calcInput('2')">2</button>
-<button onclick="calcInput('3')">3</button>
-<button class="operator" onclick="calcInput('-')">−</button>
-
-<button onclick="calcInput('0')">0</button>
-<button onclick="calcInput('.')">.</button>
-<button onclick="calculate()">=</button>
-<button class="operator" onclick="calcInput('+')">+</button>
-
-<button onclick="clearCalc()" style="grid-column:span 4">
-C
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- SETTINGS -->
-
-<section id="page-settings" class="page hidden">
-
-<div class="panel">
-
-<div class="page-title">
-<h2>Configuración</h2>
-</div>
-
-
-<div class="setting">
-
-<div class="setting-title">
-👤 Perfil
-</div>
-
-<div class="setting-description">
-Edita la información de tu perfil.
-</div>
-
-<input id="settingsName" placeholder="Nombre">
-
-<input id="settingsSchool" placeholder="Colegio">
-
-<button class="focus-btn" onclick="saveProfile()">
-Guardar perfil
-</button>
-
-</div>
-
-
-<div class="setting">
-
-<div class="setting-title">
-🪪 Identity Document Method
-</div>
-
-<div class="setting-description">
-Tu IDM identifica tu cuenta dentro de Black Method.
-</div>
-
-<strong id="settingsIdm">
-—
-</strong>
-
-</div>
-
-
-<div class="setting">
-
-<div class="setting-title">
-🎨 Paleta de colores
-</div>
-
-<div class="setting-description">
-Elige el aspecto de tu Mágico Dashboard.
-</div>
-
-<div class="palette-grid" id="paletteGrid"></div>
-
-</div>
-
-
-<div class="setting">
-
-<div class="setting-title">
-🌎 Idioma
-</div>
-
-<div class="setting-description">
-Preparado para cambiar toda la interfaz de Black Method.
-</div>
-
-<select id="languageSelect" onchange="changeLanguage()">
-<option value="es">Español</option>
-<option value="en">English</option>
-<option value="fr">Français</option>
-<option value="ru">Русский</option>
-<option value="zh">中文</option>
-<option value="ja">日本語</option>
-<option value="ko">한국어</option>
-</select>
-
-</div>
-
-
-<div class="setting">
-
-<div class="setting-title">
-🎓 Escala académica
-</div>
-
-<div class="setting-description">
-La nota de una actividad y el GPA son independientes.
-</div>
-
-<select id="settingsScale" onchange="saveAcademicSettings()">
-<option value="100">Actividades: 0/100</option>
-<option value="20">Actividades: 0/20</option>
-<option value="10">Actividades: 0/10</option>
-</select>
-
-<select id="settingsGpa" onchange="saveAcademicSettings()">
-<option value="4">GPA: 0–4.00</option>
-<option value="5">GPA: 0–5.00</option>
-<option value="10">GPA: 0–10.00</option>
-<option value="20">GPA: 0–20.00</option>
-<option value="100">GPA: 0–100</option>
-</select>
-
-</div>
-
-
-<div class="setting">
-
-<div class="setting-title">
-🖼️ Foto de perfil
-</div>
-
-<div class="setting-description">
-Selecciona una imagen desde tu dispositivo.
-</div>
-
-<input
-type="file"
-id="profileImage"
-accept="image/*"
-onchange="changeProfileImage(event)"
->
-
-</div>
-
-</div>
-
-</section>
-
-</div>
-
-</main>
-
-</section>
-
-
-<!-- MODAL -->
-
-<div id="modal" class="modal hidden">
-
-<div class="modal-card">
-
-<div id="modalContent"></div>
-
-</div>
-
-</div>
 
 
 <script>
 
-/* =========================
-   DATA
-========================= */
+/* ==================================================
+   IMPORTANTE:
+   ESTA ES LA URL DE NUESTRO BACKEND DE RENDER
+================================================== */
 
-const STORAGE_KEY="blackMethodData";
+const BACKEND_URL =
+  "https://black-method.onrender.com";
 
-let data=JSON.parse(
-localStorage.getItem(STORAGE_KEY)
-)||{
 
-user:null,
-subjects:[],
-notebooks:[],
-history:[],
-focusSessions:[],
-activities:[],
-settings:{
-scale:100,
-gpa:4,
-palette:0,
-language:"es"
+let currentUser = null;
+
+
+/* ==================================================
+   NAVEGACIÓN
+================================================== */
+
+function hideAll(){
+
+  document
+    .getElementById("welcome")
+    .classList.add("hidden");
+
+  document
+    .getElementById("register")
+    .classList.add("hidden");
+
+  document
+    .getElementById("login")
+    .classList.add("hidden");
+
+  document
+    .getElementById("dashboard")
+    .classList.add("hidden");
 }
 
-};
-
-function saveData(){
-
-localStorage.setItem(
-STORAGE_KEY,
-JSON.stringify(data)
-);
-
-}
-
-
-/* =========================
-   NAVIGATION
-========================= */
-
-const pages=[
-"dashboard",
-"subjects",
-"focus",
-"notebooks",
-"books",
-"history",
-"calculator",
-"settings"
-];
-
-function navigate(page,button){
-
-pages.forEach(p=>{
-
-const el=document.getElementById("page-"+p);
-
-if(el){
-el.classList.toggle(
-"hidden",
-p!==page
-);
-}
-
-});
-
-const titles={
-dashboard:"Bienvenido",
-subjects:"Materias",
-focus:"Focus Mode",
-notebooks:"Cuadernos",
-books:"Libros",
-history:"Historial académico",
-calculator:"Calculadora",
-settings:"Configuración"
-};
-
-document.getElementById("pageTitle").innerText=
-titles[page];
-
-document.getElementById("pageEyebrow").innerText=
-page==="dashboard"
-?"MÁGICO DASHBOARD"
-:"BLACK METHOD";
-
-document.querySelectorAll(".nav button")
-.forEach(b=>b.classList.remove("active"));
-
-if(button){
-button.classList.add("active");
-}
-
-if(page==="dashboard")renderDashboard();
-if(page==="subjects")renderSubjects();
-if(page==="focus")renderFocus();
-if(page==="notebooks")renderNotebooks();
-if(page==="history")renderHistory();
-if(page==="settings")renderSettings();
-
-}
-
-
-/* =========================
-   LOGIN / REGISTER
-========================= */
-
-function hideAuth(){
-
-document.getElementById("welcome")
-.classList.add("hidden");
-
-document.getElementById("register")
-.classList.add("hidden");
-
-document.getElementById("login")
-.classList.add("hidden");
-
-}
 
 function showWelcome(){
 
-hideAuth();
+  hideAll();
 
-document.getElementById("welcome")
-.classList.remove("hidden");
-
+  document
+    .getElementById("welcome")
+    .classList.remove("hidden");
 }
+
 
 function showRegister(){
 
-hideAuth();
+  hideAll();
 
-document.getElementById("register")
-.classList.remove("hidden");
+  document
+    .getElementById("register")
+    .classList.remove("hidden");
 
+  loadCountries();
 }
+
 
 function showLogin(){
 
-hideAuth();
+  hideAll();
 
-document.getElementById("login")
-.classList.remove("hidden");
-
-}
-
-function createAccount(){
-
-const name=
-document.getElementById("regName").value.trim();
-
-const school=
-document.getElementById("regSchool").value.trim();
-
-const level=
-document.getElementById("regLevel").value;
-
-const email=
-document.getElementById("regEmail").value.trim();
-
-const password=
-document.getElementById("regPassword").value;
-
-if(!name||!school||!level||!email||!password){
-
-alert("Completa todos los campos.");
-
-return;
-
-}
-
-const white=
-Math.floor(
-Math.random()*1000000
-)+1;
-
-const gray=
-Math.floor(
-Math.random()*900
-)+100;
-
-data.user={
-name,
-school,
-level,
-email,
-password,
-idm:`_7.58.${gray}.${white}`,
-avatar:"",
-created:new Date().toISOString()
-};
-
-data.settings.scale=
-Number(document.getElementById("regScale").value);
-
-data.settings.gpa=
-Number(document.getElementById("regGpa").value);
-
-saveData();
-
-openApp();
-
-}
-
-function login(){
-
-if(!data.user){
-
-alert(
-"No existe una cuenta guardada en este dispositivo. Regístrate primero."
-);
-
-return;
-
-}
-
-openApp();
-
-}
-
-function openApp(){
-
-document.getElementById("welcome")
-.classList.add("hidden");
-
-document.getElementById("register")
-.classList.add("hidden");
-
-document.getElementById("login")
-.classList.add("hidden");
-
-document.getElementById("app")
-.classList.remove("hidden");
-
-updateProfile();
-
-navigate("dashboard");
-
-}
-
-function logout(){
-
-document.getElementById("app")
-.classList.add("hidden");
-
-showWelcome();
-
+  document
+    .getElementById("login")
+    .classList.remove("hidden");
 }
 
 
-/* =========================
-   PROFILE
-========================= */
+/* ==================================================
+   CARGAR PAÍSES
+================================================== */
 
-function updateProfile(){
+async function loadCountries(){
 
-if(!data.user)return;
+  const countrySelect =
+    document.getElementById("regCountry");
 
-document.getElementById("profileName")
-.innerText=data.user.name;
+  if(countrySelect.options.length > 1){
+    return;
+  }
 
-document.getElementById("profileIdm")
-.innerText=
-"IDM · "+data.user.idm;
+  try{
 
-document.getElementById("settingsName").value=
-data.user.name;
+    const response =
+      await fetch(
+        BACKEND_URL + "/api/countries"
+      );
 
-document.getElementById("settingsSchool").value=
-data.user.school;
+    const countries =
+      await response.json();
 
-document.getElementById("settingsIdm").innerText=
-data.user.idm;
+    Object.keys(countries)
+      .sort()
+      .forEach(country => {
 
-const avatar=
-document.getElementById("avatar");
+        const option =
+          document.createElement("option");
 
-if(data.user.avatar){
+        option.value = country;
+        option.textContent = country;
 
-avatar.innerHTML=
-`<img src="${data.user.avatar}">`;
+        countrySelect.appendChild(option);
 
-}else{
+      });
 
-avatar.innerText=
-data.user.name.charAt(0).toUpperCase();
+  }catch(error){
 
-}
+    console.error(error);
 
-}
+    showStatus(
+      "registerStatus",
+      "No se pudieron cargar los países."
+    );
 
-function saveProfile(){
-
-data.user.name=
-document.getElementById("settingsName").value.trim();
-
-data.user.school=
-document.getElementById("settingsSchool").value.trim();
-
-saveData();
-
-updateProfile();
-
-alert("Perfil actualizado.");
-
-}
-
-function changeProfileImage(event){
-
-const file=
-event.target.files[0];
-
-if(!file)return;
-
-const reader=
-new FileReader();
-
-reader.onload=function(){
-
-data.user.avatar=
-reader.result;
-
-saveData();
-
-updateProfile();
-
-};
-
-reader.readAsDataURL(file);
-
+  }
 }
 
 
-/* =========================
-   SUBJECTS
-========================= */
+/* ==================================================
+   PREFIJO
+================================================== */
 
-function openSubjectModal(index=null){
+async function updatePrefix(){
 
-const subject=
-index!==null
-?data.subjects[index]
-:null;
+  const country =
+    document.getElementById("regCountry").value;
 
-document.getElementById("modalContent").innerHTML=`
+  const prefix =
+    document.getElementById("prefix");
 
-<div class="modal-title">
-${subject?"Editar materia":"Nueva materia"}
-</div>
+  if(!country){
 
-<input
-id="modalSubjectName"
-placeholder="Nombre de la materia"
-value="${subject?escapeHtml(subject.name):""}"
->
+    prefix.textContent = "+--";
 
-<select id="modalSubjectMode">
-<option value="normal" ${subject?.mode==="normal"?"selected":""}>
-Modo Normal
-</option>
-<option value="units" ${subject?.mode==="units"?"selected":""}>
-Modo Unidades
-</option>
-</select>
+    return;
+  }
 
-<label style="color:#777;font-size:11px">
-Color de la materia
-</label>
+  try{
 
-<input
-id="modalSubjectColor"
-type="color"
-class="color-input"
-value="${subject?.color||"#ffffff"}"
->
+    const response =
+      await fetch(
+        BACKEND_URL + "/api/countries"
+      );
 
-<div class="modal-actions">
+    const countries =
+      await response.json();
 
-<button class="cancel" onclick="closeModal()">
-Cancelar
-</button>
+    prefix.textContent =
+      "+" + countries[country];
 
-<button
-class="confirm"
-onclick="saveSubject(${index===null?"null":index})"
->
-Guardar
-</button>
+  }catch(error){
 
-</div>
-`;
+    prefix.textContent = "+--";
 
-openModal();
-
-}
-
-function saveSubject(index){
-
-const name=
-document.getElementById("modalSubjectName")
-.value.trim();
-
-const mode=
-document.getElementById("modalSubjectMode")
-.value;
-
-const color=
-document.getElementById("modalSubjectColor")
-.value;
-
-if(!name){
-
-alert("Escribe el nombre de la materia.");
-
-return;
-
-}
-
-if(index===null){
-
-data.subjects.push({
-
-id:Date.now(),
-name,
-mode,
-color,
-tasks:[],
-units:[]
-
-});
-
-}else{
-
-data.subjects[index].name=name;
-data.subjects[index].mode=mode;
-data.subjects[index].color=color;
-
-}
-
-saveData();
-
-closeModal();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function deleteSubject(index){
-
-if(!confirm("¿Eliminar esta materia y sus tareas?"))return;
-
-data.subjects.splice(index,1);
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function renderSubjects(){
-
-const box=
-document.getElementById("subjectsList");
-
-if(!data.subjects.length){
-
-box.innerHTML=`
-<div class="panel empty">
-Todavía no tienes materias.<br><br>
-Crea tu primera materia.
-</div>`;
-
-updateSubjectSelects();
-
-return;
-
-}
-
-box.innerHTML=
-data.subjects.map((s,i)=>{
-
-const totalTasks=
-s.tasks.length+
-s.units.reduce(
-(a,u)=>a+u.tasks.length,
-0
-);
-
-const completed=
-s.tasks.filter(t=>t.completed).length+
-s.units.reduce(
-(a,u)=>
-a+
-u.tasks.filter(t=>t.completed).length,
-0
-);
-
-const progress=
-totalTasks
-?Math.round(completed/totalTasks*100)
-:0;
-
-return `
-
-<div class="subject-card">
-
-<div class="subject-header">
-
-<div
-class="subject-color"
-style="background:${s.color}"
-></div>
-
-<div class="subject-header-info">
-
-<div class="subject-name">
-${escapeHtml(s.name)}
-</div>
-
-<div class="subject-meta">
-${s.mode==="units"?"Modo Unidades":"Modo Normal"}
-· ${totalTasks} actividades
-· ${progress}% progreso
-</div>
-
-</div>
-
-<div class="subject-actions">
-
-<button
-class="small-btn"
-onclick="addTask(${i})"
->
-+ Tarea
-</button>
-
-<button
-class="small-btn"
-onclick="openSubjectModal(${i})"
->
-Editar
-</button>
-
-<button
-class="small-btn"
-onclick="deleteSubject(${i})"
->
-Eliminar
-</button>
-
-</div>
-
-</div>
-
-<div style="margin-top:14px">
-
-<div class="progress">
-<div style="width:${progress}%"></div>
-</div>
-
-</div>
-
-${renderSubjectTasks(s,i)}
-
-</div>
-`;
-
-}).join("");
-
-updateSubjectSelects();
-
-}
-
-function renderSubjectTasks(s,index){
-
-if(s.mode==="normal"){
-
-if(!s.tasks.length){
-
-return `
-<div class="empty">
-No hay tareas todavía.
-</div>`;
-
-}
-
-return s.tasks.map((t,ti)=>`
-
-<div class="task">
-
-<div class="task-row">
-
-<div>
-
-<div class="task-name">
-☐ ${escapeHtml(t.name)}
-</div>
-
-<div class="task-description">
-${escapeHtml(t.description||"")}
-</div>
-
-</div>
-
-<div class="task-result">
-${t.grade!==""?t.grade+"/"+data.settings.scale:"Sin nota"}
-</div>
-
-</div>
-
-<div style="display:flex;gap:5px;margin-top:8px">
-
-<button
-class="small-btn"
-onclick="toggleTask(${index},${ti})"
->
-${t.completed?"↩️ Desmarcar":"✓ Completar"}
-</button>
-
-<button
-class="small-btn"
-onclick="gradeTask(${index},${ti})"
->
-Nota
-</button>
-
-<button
-class="small-btn"
-onclick="deleteTask(${index},${ti})"
->
-Eliminar
-</button>
-
-</div>
-
-</div>
-
-`).join("");
-
+  }
 }
 
 
-/* UNITS */
+/* ==================================================
+   REGISTRO
+================================================== */
 
-if(!s.units.length){
+async function createAccount(){
 
-return `
-<div style="margin-top:12px">
-<button
-class="small-btn"
-onclick="addUnit(${index})"
->
-+ Crear Unidad
-</button>
-</div>`;
+  const name =
+    document.getElementById("regName").value.trim();
 
-}
+  const school =
+    document.getElementById("regSchool").value.trim();
 
-return s.units.map((u,ui)=>`
+  const level =
+    document.getElementById("regLevel").value;
 
-<div class="unit">
+  const country =
+    document.getElementById("regCountry").value;
 
-<h4>
-${escapeHtml(u.name)}
-</h4>
+  const gradeScale =
+    document.getElementById("regScale").value;
 
-<div class="subject-meta">
-${u.tasks.filter(t=>t.completed).length}/${u.tasks.length}
-tareas completadas
-</div>
+  const email =
+    document.getElementById("regEmail").value.trim();
 
-${u.tasks.map((t,ti)=>`
+  const password =
+    document.getElementById("regPassword").value;
 
-<div class="task">
+  if(
+    !name ||
+    !school ||
+    !level ||
+    !country ||
+    !gradeScale ||
+    !email ||
+    !password
+  ){
 
-<div class="task-row">
+    showStatus(
+      "registerStatus",
+      "Completa todos los campos."
+    );
 
-<div class="task-name">
-${u.name} · ${escapeHtml(t.name)}
-</div>
+    return;
+  }
 
-<div class="task-result">
-${t.grade!==""?t.grade+"/"+data.settings.scale:"—"}
-</div>
+  showStatus(
+    "registerStatus",
+    "Creando tu identidad Black Method..."
+  );
 
-</div>
+  try{
 
-<div style="display:flex;gap:5px;margin-top:8px">
+    const response =
+      await fetch(
+        BACKEND_URL + "/api/register",
+        {
+          method:"POST",
 
-<button
-class="small-btn"
-onclick="toggleUnitTask(${index},${ui},${ti})"
->
-${t.completed?"↩️":"✓"}
-</button>
+          headers:{
+            "Content-Type":
+              "application/json"
+          },
 
-<button
-class="small-btn"
-onclick="gradeUnitTask(${index},${ui},${ti})"
->
-Nota
-</button>
+          body:JSON.stringify({
 
-</div>
+            name,
+            school,
+            level,
+            country,
+            gradeScale,
+            email,
+            password
 
-</div>
+          })
+        }
+      );
 
-`).join("")}
+    const data =
+      await response.json();
 
-<button
-class="small-btn"
-style="margin-top:9px"
-onclick="addUnitTask(${index},${ui})"
->
-+ Tarea
-</button>
+    if(!response.ok){
 
-</div>
+      showStatus(
+        "registerStatus",
+        data.message ||
+        "No se pudo crear la cuenta."
+      );
 
-`).join("")+
+      return;
+    }
 
-`
-<button
-class="small-btn"
-style="margin-top:10px"
-onclick="addUnit(${index})"
->
-+ Nueva Unidad
-</button>
-`;
+    currentUser = data.user;
 
-}
+    localStorage.setItem(
+      "blackMethodUser",
+      JSON.stringify(currentUser)
+    );
 
-function addTask(index){
+    openDashboard();
 
-const name=
-prompt("Nombre de la tarea:");
+  }catch(error){
 
-if(!name)return;
+    console.error(error);
 
-const description=
-prompt("Descripción (opcional):")||"";
+    showStatus(
+      "registerStatus",
+      "No se pudo conectar con Black Method."
+    );
 
-data.subjects[index].tasks.push({
-
-name,
-description,
-grade:"",
-completed:false
-
-});
-
-data.activities.unshift({
-
-text:`Nueva tarea en ${data.subjects[index].name}`,
-time:new Date().toLocaleString()
-
-});
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function toggleTask(si,ti){
-
-const task=
-data.subjects[si].tasks[ti];
-
-task.completed=!task.completed;
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function gradeTask(si,ti){
-
-const value=
-prompt(
-`Coloca la nota (0-${data.settings.scale}):`
-);
-
-if(value===null)return;
-
-const number=Number(value);
-
-if(
-isNaN(number)||
-number<0||
-number>data.settings.scale
-){
-
-alert("Nota inválida.");
-
-return;
-
-}
-
-data.subjects[si].tasks[ti].grade=number;
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function deleteTask(si,ti){
-
-data.subjects[si].tasks.splice(ti,1);
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function addUnit(index){
-
-const name=
-prompt("Nombre de la unidad:");
-
-if(!name)return;
-
-data.subjects[index].units.push({
-
-name,
-tasks:[]
-
-});
-
-saveData();
-
-renderSubjects();
-
-}
-
-function addUnitTask(si,ui){
-
-const name=
-prompt("Nombre de la tarea:");
-
-if(!name)return;
-
-data.subjects[si].units[ui].tasks.push({
-
-name,
-grade:"",
-completed:false
-
-});
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function toggleUnitTask(si,ui,ti){
-
-data.subjects[si].units[ui].tasks[ti].completed=
-!data.subjects[si].units[ui].tasks[ti].completed;
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function gradeUnitTask(si,ui,ti){
-
-const value=
-prompt(
-`Nota (0-${data.settings.scale}):`
-);
-
-if(value===null)return;
-
-const n=Number(value);
-
-if(isNaN(n)||n<0||n>data.settings.scale){
-
-alert("Nota inválida.");
-
-return;
-
-}
-
-data.subjects[si].units[ui].tasks[ti].grade=n;
-
-saveData();
-
-renderSubjects();
-
+  }
 }
 
 
-/* =========================
+/* ==================================================
+   LOGIN
+================================================== */
+
+async function login(){
+
+  const email =
+    document
+      .getElementById("loginEmail")
+      .value
+      .trim();
+
+  const password =
+    document
+      .getElementById("loginPassword")
+      .value;
+
+  if(!email || !password){
+
+    showStatus(
+      "loginStatus",
+      "Escribe tu correo y contraseña."
+    );
+
+    return;
+  }
+
+  showStatus(
+    "loginStatus",
+    "Iniciando sesión..."
+  );
+
+  try{
+
+    const response =
+      await fetch(
+        BACKEND_URL + "/api/login",
+        {
+          method:"POST",
+
+          headers:{
+            "Content-Type":
+              "application/json"
+          },
+
+          body:JSON.stringify({
+            email,
+            password
+          })
+        }
+      );
+
+    const data =
+      await response.json();
+
+    if(!response.ok){
+
+      showStatus(
+        "loginStatus",
+        data.message ||
+        "No se pudo iniciar sesión."
+      );
+
+      return;
+    }
+
+    currentUser = data.user;
+
+    localStorage.setItem(
+      "blackMethodUser",
+      JSON.stringify(currentUser)
+    );
+
+    openDashboard();
+
+  }catch(error){
+
+    console.error(error);
+
+    showStatus(
+      "loginStatus",
+      "No se pudo conectar con Black Method."
+    );
+
+  }
+}
+
+
+/* ==================================================
    DASHBOARD
-========================= */
+================================================== */
 
-function getSubjectProgress(s){
+function openDashboard(){
 
-const tasks=[
-...s.tasks,
-...s.units.flatMap(u=>u.tasks)
-];
+  hideAll();
 
-if(!tasks.length)return 0;
+  document
+    .getElementById("dashboard")
+    .classList.remove("hidden");
 
-return Math.round(
-tasks.filter(t=>t.completed).length/
-tasks.length*100
+  if(!currentUser){
+
+    const saved =
+      localStorage.getItem(
+        "blackMethodUser"
+      );
+
+    if(saved){
+
+      currentUser =
+        JSON.parse(saved);
+
+    }
+
+  }
+
+  if(!currentUser){
+    return;
+  }
+
+  document
+    .getElementById("welcomeName")
+    .textContent =
+      "Bienvenido, " +
+      currentUser.name +
+      " 🖤";
+
+  document
+    .getElementById("profileText")
+    .textContent =
+      currentUser.name +
+      " · " +
+      currentUser.level;
+
+  document
+    .getElementById("dashboardIDM")
+    .textContent =
+      "IDM: " +
+      currentUser.idm;
+
+  document
+    .getElementById("idmTile")
+    .textContent =
+      "IDM: " +
+      currentUser.idm;
+}
+
+
+/* ==================================================
+   MENSAJES
+================================================== */
+
+function showStatus(id,message){
+
+  const element =
+    document.getElementById(id);
+
+  element.textContent = message;
+
+  element.classList.remove("hidden");
+}
+
+
+/* ==================================================
+   RECUPERAR SESIÓN
+================================================== */
+
+window.addEventListener(
+  "load",
+  () => {
+
+    const saved =
+      localStorage.getItem(
+        "blackMethodUser"
+      );
+
+    if(saved){
+
+      try{
+
+        currentUser =
+          JSON.parse(saved);
+
+        openDashboard();
+
+      }catch(error){
+
+        localStorage.removeItem(
+          "blackMethodUser"
+        );
+
+      }
+
+    }
+
+  }
 );
-
-}
-
-function getOverallProgress(){
-
-if(!data.subjects.length)return 0;
-
-return Math.round(
-data.subjects.reduce(
-(a,s)=>a+getSubjectProgress(s),
-0
-)/data.subjects.length
-);
-
-}
-
-function renderDashboard(){
-
-document.getElementById("statSubjects")
-.innerText=data.subjects.length;
-
-document.getElementById("statProgress")
-.innerText=getOverallProgress()+"%";
-
-const minutes=
-data.focusSessions.reduce(
-(a,s)=>a+(s.duration||0),
-0
-);
-
-document.getElementById("statFocus")
-.innerText=minutes+"m";
-
-const latestYear=
-data.history[data.history.length-1];
-
-document.getElementById("statGpa")
-.innerText=
-latestYear
-?latestYear.gpa
-:"—";
-
-document.getElementById("dashboardSubjects")
-.innerHTML=
-data.subjects.length
-?data.subjects.map(s=>`
-
-<div class="subject">
-
-<div
-class="subject-color"
-style="background:${s.color}"
-></div>
-
-<div class="subject-info">
-
-<div class="subject-name">
-${escapeHtml(s.name)}
-</div>
-
-<div class="subject-meta">
-${s.mode==="units"?"Unidades":"Normal"}
-</div>
-
-</div>
-
-<div class="subject-progress">
-
-<div class="progress-text">
-${getSubjectProgress(s)}%
-</div>
-
-<div class="progress">
-<div style="width:${getSubjectProgress(s)}%"></div>
-</div>
-
-</div>
-
-</div>
-
-`).join("")
-:`
-<div class="empty">
-No tienes materias todavía.
-</div>
-`;
-
-updateSubjectSelects();
-
-document.getElementById("recentActivity")
-.innerHTML=
-data.activities.length
-?data.activities.slice(0,5).map(a=>`
-
-<div style="padding:10px 0;border-bottom:1px solid #222">
-
-<div style="font-size:12px">
-${escapeHtml(a.text)}
-</div>
-
-<div style="font-size:10px;color:#666;margin-top:4px">
-${escapeHtml(a.time)}
-</div>
-
-</div>
-
-`).join("")
-:`
-<div class="empty">
-Todavía no hay actividad.
-</div>
-`;
-
-}
-
-
-/* =========================
-   FOCUS MODE
-========================= */
-
-let focusTimer=null;
-
-let focusRemaining=30*60;
-
-let focusRunning=false;
-
-let focusStartedAt=null;
-
-function updateSubjectSelects(){
-
-const selects=[
-document.getElementById("dashboardFocusSubject"),
-document.getElementById("focusSubject")
-];
-
-selects.forEach(select=>{
-
-if(!select)return;
-
-const current=select.value;
-
-select.innerHTML=
-`<option value="">Seleccionar materia</option>`+
-data.subjects.map(s=>
-`<option value="${s.id}">
-${escapeHtml(s.name)}
-</option>`
-).join("");
-
-select.value=current;
-
-});
-
-}
-
-function startFocusFromDashboard(){
-
-const subject=
-document.getElementById("dashboardFocusSubject")
-.value;
-
-if(!subject){
-
-alert("Selecciona una materia.");
-
-return;
-
-}
-
-navigate("focus");
-
-document.getElementById("focusSubject").value=
-subject;
-
-toggleFocus();
-
-}
-
-function toggleFocus(){
-
-if(focusRunning){
-
-abandonFocus();
-
-return;
-
-}
-
-const subjectId=
-document.getElementById("focusSubject").value;
-
-if(!subjectId){
-
-alert("Selecciona una materia.");
-
-return;
-
-}
-
-const duration=
-Number(
-document.getElementById("focusDuration").value
-);
-
-focusRemaining=duration*60;
-
-focusRunning=true;
-
-focusStartedAt=new Date();
-
-document.getElementById("focusStartButton")
-.innerText="⚠️ Abandonar sesión";
-
-document.getElementById("focusStatus")
-.innerText="ESTUDIANDO";
-
-focusTimer=setInterval(
-updateFocusTimer,
-1000
-);
-
-updateFocusTimer();
-
-}
-
-function updateFocusTimer(){
-
-focusRemaining--;
-
-renderTimer();
-
-if(focusRemaining<=0){
-
-clearInterval(focusTimer);
-
-focusRunning=false;
-
-completeFocus();
-
-}
-
-}
-
-function renderTimer(){
-
-const min=
-Math.floor(focusRemaining/60)
-.toString()
-.padStart(2,"0");
-
-const sec=
-(focusRemaining%60)
-.toString()
-.padStart(2,"0");
-
-const text=
-`${min}:${sec}`;
-
-document.getElementById("focusTimer")
-.innerText=text;
-
-document.getElementById("dashboardTimer")
-.innerText=text;
-
-}
-
-function abandonFocus(){
-
-clearInterval(focusTimer);
-
-const subjectId=
-document.getElementById("focusSubject").value;
-
-const subject=
-data.subjects.find(
-s=>String(s.id)===String(subjectId)
-);
-
-const duration=
-Number(
-document.getElementById("focusDuration").value
-);
-
-const elapsed=
-Math.max(
-0,
-duration-Math.ceil(focusRemaining/60)
-);
-
-data.focusSessions.unshift({
-
-subject:subject?.name||"Sin materia",
-duration:elapsed,
-planned:duration,
-status:"incompleta",
-date:new Date().toLocaleString()
-
-});
-
-data.activities.unshift({
-
-text:`Sesión incompleta · ${subject?.name||"Sin materia"}`,
-time:new Date().toLocaleString()
-
-});
-
-saveData();
-
-focusRunning=false;
-
-document.getElementById("focusStartButton")
-.innerText="▶ Iniciar sesión";
-
-document.getElementById("focusStatus")
-.innerText="INCOMPLETA";
-
-renderFocus();
-
-renderDashboard();
-
-alert(
-"No has terminado tu sesión. Se marcará como incompleta."
-);
-
-}
-
-function completeFocus(){
-
-const subjectId=
-document.getElementById("focusSubject").value;
-
-const subject=
-data.subjects.find(
-s=>String(s.id)===String(subjectId)
-);
-
-const duration=
-Number(
-document.getElementById("focusDuration").value
-);
-
-data.focusSessions.unshift({
-
-subject:subject?.name||"Sin materia",
-duration,
-planned:duration,
-status:"completa",
-date:new Date().toLocaleString()
-
-});
-
-data.activities.unshift({
-
-text:`Focus completado · ${subject?.name||"Sin materia"}`,
-time:new Date().toLocaleString()
-
-});
-
-saveData();
-
-document.getElementById("focusStartButton")
-.innerText="▶ Iniciar sesión";
-
-document.getElementById("focusStatus")
-.innerText="COMPLETADA";
-
-renderFocus();
-
-renderDashboard();
-
-alert(
-`¡Sesión completada! Ahora comienza tu descanso.`
-);
-
-startBreak(duration);
-
-}
-
-function startBreak(duration){
-
-let breakMinutes=
-duration<=15
-?10
-:15;
-
-let remaining=
-breakMinutes*60;
-
-document.getElementById("focusStatus")
-.innerText=
-`DESCANSO ${breakMinutes} MIN`;
-
-const interval=
-setInterval(()=>{
-
-remaining--;
-
-if(remaining<=0){
-
-clearInterval(interval);
-
-document.getElementById("focusStatus")
-.innerText="LISTO";
-
-alert("Tu descanso terminó. ¡A estudiar!");
-
-}
-
-},1000);
-
-}
-
-function renderFocus(){
-
-const box=
-document.getElementById("focusHistory");
-
-box.innerHTML=
-data.focusSessions.length
-?data.focusSessions.slice(0,10).map(s=>`
-
-<div class="task">
-
-<div class="task-row">
-
-<div>
-<strong>${escapeHtml(s.subject)}</strong>
-<div class="task-description">
-${escapeHtml(s.date)}
-</div>
-</div>
-
-<div>
-${s.duration} min
-<br>
-<span style="color:${s.status==="completa"?"var(--success)":"var(--danger)"}">
-${s.status}
-</span>
-</div>
-
-</div>
-
-</div>
-
-`).join("")
-:`
-<div class="empty">
-No tienes sesiones registradas.
-</div>
-`;
-
-}
-
-
-/* =========================
-   NOTEBOOKS
-========================= */
-
-let currentNotebook=null;
-
-let currentPage=0;
-
-function openNotebookModal(){
-
-document.getElementById("modalContent").innerHTML=`
-
-<div class="modal-title">
-Nuevo cuaderno
-</div>
-
-<input id="notebookName" placeholder="Nombre del cuaderno">
-
-<select id="notebookSubject">
-
-<option value="">
-Sin materia
-</option>
-
-${data.subjects.map(s=>
-`<option value="${s.id}">
-${escapeHtml(s.name)}
-</option>`
-).join("")}
-
-</select>
-
-<div class="modal-actions">
-
-<button class="cancel" onclick="closeModal()">
-Cancelar
-</button>
-
-<button class="confirm" onclick="createNotebook()">
-Crear
-</button>
-
-</div>
-`;
-
-openModal();
-
-}
-
-function createNotebook(){
-
-const name=
-document.getElementById("notebookName")
-.value.trim();
-
-const subjectId=
-document.getElementById("notebookSubject")
-.value;
-
-if(!name){
-
-alert("Escribe un nombre.");
-
-return;
-
-}
-
-data.notebooks.push({
-
-id:Date.now(),
-name,
-subjectId,
-pages:[""],
-updated:new Date().toISOString()
-
-});
-
-saveData();
-
-closeModal();
-
-renderNotebooks();
-
-}
-
-function renderNotebooks(){
-
-const box=
-document.getElementById("notebooksList");
-
-if(!data.notebooks.length){
-
-box.innerHTML=`
-<div class="panel empty">
-📓 Todavía no tienes cuadernos.
-<br><br>
-Crea uno para comenzar.
-</div>`;
-
-return;
-
-}
-
-box.innerHTML=
-data.notebooks.map((n,i)=>{
-
-const subject=
-data.subjects.find(
-s=>String(s.id)===String(n.subjectId)
-);
-
-return `
-
-<div class="subject-card">
-
-<div class="subject-header">
-
-<div class="subject-color"
-style="background:${subject?.color||"#fff"}">
-</div>
-
-<div class="subject-header-info">
-
-<div class="subject-name">
-${escapeHtml(n.name)}
-</div>
-
-<div class="subject-meta">
-${subject?escapeHtml(subject.name):"Sin materia"}
-· ${n.pages.length} páginas
-</div>
-
-</div>
-
-<button
-class="small-btn"
-onclick="openNotebook(${i})"
->
-Abrir
-</button>
-
-<button
-class="small-btn"
-onclick="deleteNotebook(${i})"
->
-Eliminar
-</button>
-
-</div>
-
-</div>
-
-`;
-
-}).join("");
-
-}
-
-function openNotebook(index){
-
-currentNotebook=index;
-
-currentPage=0;
-
-document.getElementById("notebooksList")
-.classList.add("hidden");
-
-document.getElementById("notebookEditor")
-.classList.remove("hidden");
-
-loadNotebookPage();
-
-}
-
-function loadNotebookPage(){
-
-const notebook=
-data.notebooks[currentNotebook];
-
-document.getElementById("notebookText")
-.value=
-notebook.pages[currentPage]||"";
-
-document.getElementById("pageNumber")
-.innerText=
-`Página ${currentPage+1} de ${notebook.pages.length}`;
-
-}
-
-function saveNotebook(){
-
-const notebook=
-data.notebooks[currentNotebook];
-
-notebook.pages[currentPage]=
-document.getElementById("notebookText").value;
-
-notebook.updated=
-new Date().toISOString();
-
-saveData();
-
-alert("Cuaderno guardado.");
-
-}
-
-function nextPage(){
-
-saveNotebookSilent();
-
-if(currentPage===
-data.notebooks[currentNotebook].pages.length-1){
-
-data.notebooks[currentNotebook].pages.push("");
-
-}
-
-currentPage++;
-
-loadNotebookPage();
-
-}
-
-function previousPage(){
-
-if(currentPage<=0)return;
-
-saveNotebookSilent();
-
-currentPage--;
-
-loadNotebookPage();
-
-}
-
-function saveNotebookSilent(){
-
-const notebook=
-data.notebooks[currentNotebook];
-
-notebook.pages[currentPage]=
-document.getElementById("notebookText").value;
-
-notebook.updated=
-new Date().toISOString();
-
-saveData();
-
-}
-
-function deleteNotebook(index){
-
-if(!confirm("¿Eliminar este cuaderno?"))return;
-
-data.notebooks.splice(index,1);
-
-saveData();
-
-renderNotebooks();
-
-}
-
-
-/* AUTOSAVE 10 MIN */
-
-setInterval(()=>{
-
-if(
-currentNotebook!==null &&
-!document
-.getElementById("notebookEditor")
-.classList.contains("hidden")
-){
-
-saveNotebookSilent();
-
-}
-
-},10*60*1000);
-
-
-/* =========================
-   HISTORY
-========================= */
-
-function openYearModal(){
-
-document.getElementById("modalContent").innerHTML=`
-
-<div class="modal-title">
-Nuevo año académico
-</div>
-
-<input id="yearName" placeholder="Ej. Primer año - Secundaria">
-
-<input id="yearSchool" placeholder="Colegio">
-
-<input id="yearGpa" type="number" step="0.01" placeholder="GPA">
-
-<textarea
-id="yearGrades"
-placeholder="Materias y notas. Ej:
-Matemáticas: 95/100
-Lengua: 100/100
-Cívica: 98/100"
-></textarea>
-
-<div class="modal-actions">
-
-<button class="cancel" onclick="closeModal()">
-Cancelar
-</button>
-
-<button class="confirm" onclick="saveYear()">
-Guardar
-</button>
-
-</div>
-`;
-
-openModal();
-
-}
-
-function saveYear(){
-
-const name=
-document.getElementById("yearName").value.trim();
-
-const school=
-document.getElementById("yearSchool").value.trim();
-
-const gpa=
-document.getElementById("yearGpa").value;
-
-const grades=
-document.getElementById("yearGrades").value;
-
-if(!name||!school){
-
-alert("Completa el año y colegio.");
-
-return;
-
-}
-
-data.history.push({
-
-name,
-school,
-gpa:gpa||"—",
-grades,
-date:new Date().toISOString()
-
-});
-
-saveData();
-
-closeModal();
-
-renderHistory();
-
-renderDashboard();
-
-}
-
-function renderHistory(){
-
-const box=
-document.getElementById("historyList");
-
-if(!data.history.length){
-
-box.innerHTML=`
-<div class="panel empty">
-🎓 Todavía no tienes años académicos registrados.
-</div>`;
-
-return;
-
-}
-
-box.innerHTML=
-data.history.slice().reverse().map(y=>{
-
-const grades=
-y.grades
-.split("\n")
-.filter(Boolean);
-
-return `
-
-<div class="year">
-
-<div class="year-top">
-
-<div>
-
-<div class="year-title">
-${escapeHtml(y.name)}
-</div>
-
-<div class="school">
-CURSADO EN: ${escapeHtml(y.school)}
-</div>
-
-</div>
-
-<div class="gpa">
-GPA ${escapeHtml(String(y.gpa))}
-</div>
-
-</div>
-
-${grades.map(g=>{
-
-const parts=g.split(":");
-
-return `
-
-<div class="grade-row">
-
-<span>
-${escapeHtml(parts[0]||"")}
-</span>
-
-<span>
-${escapeHtml(parts.slice(1).join(":").trim())}
-</span>
-
-</div>
-
-`;
-
-}).join("")}
-
-</div>
-
-`;
-
-}).join("");
-
-}
-
-
-/* =========================
-   CALCULATOR
-========================= */
-
-function calcInput(value){
-
-const display=
-document.getElementById("calcDisplay");
-
-if(display.value==="0"){
-
-display.value=value;
-
-}else{
-
-display.value+=value;
-
-}
-
-}
-
-function clearCalc(){
-
-document.getElementById("calcDisplay")
-.value="0";
-
-}
-
-function calculate(){
-
-const display=
-document.getElementById("calcDisplay");
-
-try{
-
-const expression=
-display.value.replace(/×/g,"*");
-
-if(!/^[0-9+\-*/.() ]+$/.test(expression)){
-
-throw new Error();
-
-}
-
-display.value=
-String(Function(
-`"use strict";return (${expression})`
-)());
-
-}catch{
-
-display.value="Erro";
-
-}
-
-}
-
-
-/* =========================
-   SETTINGS / PALETTES
-========================= */
-
-const palettes=[
-
-["#050505","#ffffff","#000000"],
-["#07111f","#6eb6ff","#06101d"],
-["#101008","#e7d76b","#17170a"],
-["#100810","#ff75d1","#180b17"],
-["#07110c","#70e0a0","#08150e"],
-["#100b07","#ff9a5c","#170d08"],
-["#0a0a14","#9c9cff","#0d0d1b"],
-["#0b1010","#6de5e5","#0b1717"],
-["#120b08","#ff7777","#180c0c"],
-["#0b0d12","#a9b8ff","#0c0f18"],
-["#101010","#dddddd","#181818"],
-["#070d13","#75c9ff","#09141e"],
-["#0c0a12","#c58cff","#110b19"],
-["#0a120d","#8cffb0","#0b180f"],
-["#140b05","#ffbf69","#1b0f07"],
-["#11100b","#fff19c","#19170a"],
-["#0b1110","#81ffc4","#0c1917"],
-["#100b11","#ff9ee7","#180c16"],
-["#080d12","#82aaff","#09121b"],
-["#110d0a","#ffc47a","#181009"],
-["#0b0b0b","#ffffff","#151515"],
-["#070b10","#68a9ff","#0a111b"],
-["#0e0812","#d08cff","#160c1c"],
-["#08120d","#6dff9e","#0a190f"],
-["#130b06","#ff936d","#1a0e08"],
-["#0d0d12","#9ea7ff","#121321"],
-["#091112","#6de8e8","#0b1819"],
-["#120914","#ff7ddd","#180c1b"],
-["#0b1209","#b1ff70","#0e1a0b"],
-["#14100a","#ffe270","#1a1508"],
-["#0b0e12","#83b7ff","#0c141c"],
-["#120c0c","#ff8b8b","#190e0e"],
-["#0c0c0c","#cccccc","#171717"],
-["#080c0b","#70ffdf","#0b1715"],
-["#100812","#e28cff","#170b1b"],
-["#0b1008","#9dff70","#0e180b"]
-
-];
-
-function renderPalettes(){
-
-const grid=
-document.getElementById("paletteGrid");
-
-grid.innerHTML=
-palettes.map((p,i)=>`
-
-<div
-class="palette ${data.settings.palette===i?"selected":""}"
-style="
-background:linear-gradient(
-135deg,
-${p[0]} 50%,
-${p[1]} 50%
-)"
-onclick="applyPalette(${i})"
-title="Paleta ${i+1}"
-></div>
-
-`).join("");
-
-}
-
-function applyPalette(index){
-
-const p=palettes[index];
-
-document.documentElement.style.setProperty(
-"--bg",p[0]
-);
-
-document.documentElement.style.setProperty(
-"--accent",p[1]
-);
-
-document.documentElement.style.setProperty(
-"--accentText",
-p[2]
-);
-
-document.documentElement.style.setProperty(
-"--panel",p[2]
-);
-
-data.settings.palette=index;
-
-saveData();
-
-renderPalettes();
-
-}
-
-function renderSettings(){
-
-updateProfile();
-
-document.getElementById("settingsScale").value=
-String(data.settings.scale);
-
-document.getElementById("settingsGpa").value=
-String(data.settings.gpa);
-
-document.getElementById("languageSelect").value=
-data.settings.language;
-
-renderPalettes();
-
-}
-
-function saveAcademicSettings(){
-
-data.settings.scale=
-Number(
-document.getElementById("settingsScale").value
-);
-
-data.settings.gpa=
-Number(
-document.getElementById("settingsGpa").value
-);
-
-saveData();
-
-renderSubjects();
-
-renderDashboard();
-
-}
-
-function changeLanguage(){
-
-data.settings.language=
-document.getElementById("languageSelect").value;
-
-saveData();
-
-alert(
-"El sistema de idiomas está preparado. La traducción completa de cada pantalla será la siguiente etapa."
-);
-
-}
-
-
-/* =========================
-   MODAL
-========================= */
-
-function openModal(){
-
-document
-.getElementById("modal")
-.classList.remove("hidden");
-
-}
-
-function closeModal(){
-
-document
-.getElementById("modal")
-.classList.add("hidden");
-
-}
-
-
-/* =========================
-   UTILITIES
-========================= */
-
-function escapeHtml(value){
-
-return String(value)
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
-
-}
-
-
-/* =========================
-   STARTUP
-========================= */
-
-function loadPalette(){
-
-const index=
-data.settings?.palette||0;
-
-const p=
-palettes[index];
-
-document.documentElement
-.style
-.setProperty("--bg",p[0]);
-
-document.documentElement
-.style
-.setProperty("--accent",p[1]);
-
-document.documentElement
-.style
-.setProperty("--accentText",p[2]);
-
-document.documentElement
-.style
-.setProperty("--panel",p[2]);
-
-}
-
-loadPalette();
-
-if(data.user){
-
-/*
-  La cuenta permanece guardada
-  en este navegador.
-*/
-
-}
 
 </script>
 
