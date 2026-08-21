@@ -38,7 +38,7 @@ const countryPrefixes = {
   Italia: "39",
   Portugal: "351",
   Alemania: "49",
-  Reino Unido: "44"
+  "Reino Unido": "44"
 };
 
 // ===============================
