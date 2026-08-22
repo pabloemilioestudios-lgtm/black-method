@@ -11,1819 +11,2388 @@ app.use(express.json({ limit: "5mb" }));
 
 const PORT = process.env.PORT || 3000;
 
-// ======================================================
-// BASE DE DATOS
-// ======================================================
+// ============================================================
+// BASE DE DATOS LOCAL
+// ============================================================
 
-const DATA_DIR = path.join(__dirname, "data");
-const DB_FILE = path.join(DATA_DIR, "database.json");
-
-if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-}
+const DATA_FILE = path.join(__dirname, "black-method-data.json");
 
 let db = {
-    users: [],
-    subjects: [],
-    tasks: [],
-    notebooks: [],
-    focusSessions: [],
-    academicHistory: [],
-    activities: []
+  users: []
 };
 
 function loadDatabase() {
-    try {
-        if (fs.existsSync(DB_FILE)) {
-            const raw = fs.readFileSync(DB_FILE, "utf8");
+  try {
+    if (fs.existsSync(DATA_FILE)) {
+      const data = fs.readFileSync(DATA_FILE, "utf8");
+      db = JSON.parse(data);
 
-            if (raw.trim()) {
-                const saved = JSON.parse(raw);
-
-                db = {
-                    users: saved.users || [],
-                    subjects: saved.subjects || [],
-                    tasks: saved.tasks || [],
-                    notebooks: saved.notebooks || [],
-                    focusSessions: saved.focusSessions || [],
-                    academicHistory: saved.academicHistory || [],
-                    activities: saved.activities || []
-                };
-            }
-        }
-    } catch (error) {
-        console.error("Error cargando base de datos:", error);
+      if (!db.users) {
+        db.users = [];
+      }
     }
+  } catch (error) {
+    console.error("Error cargando base de datos:", error);
+    db = { users: [] };
+  }
 }
 
 function saveDatabase() {
-    try {
-        fs.writeFileSync(
-            DB_FILE,
-            JSON.stringify(db, null, 2),
-            "utf8"
-        );
-    } catch (error) {
-        console.error("Error guardando base de datos:", error);
-    }
+  try {
+    fs.writeFileSync(
+      DATA_FILE,
+      JSON.stringify(db, null, 2),
+      "utf8"
+    );
+  } catch (error) {
+    console.error("Error guardando base de datos:", error);
+  }
 }
 
 loadDatabase();
 
-// ======================================================
+// ============================================================
 // PAÍSES
-// ======================================================
+// ============================================================
 
 const countryPrefixes = {
-    "Venezuela": "58",
-    "Estados Unidos": "1",
-    "Colombia": "57",
-    "México": "52",
-    "España": "34",
-    "Argentina": "54",
-    "Chile": "56",
-    "Perú": "51",
-    "Ecuador": "593",
-    "Bolivia": "591",
-    "Brasil": "55",
-    "Panamá": "507",
-    "Uruguay": "598",
-    "Paraguay": "595",
-    "Costa Rica": "506",
-    "Guatemala": "502",
-    "Honduras": "504",
-    "Nicaragua": "505",
-    "El Salvador": "503",
-    "Canadá": "1",
-    "Francia": "33",
-    "Italia": "39",
-    "Portugal": "351",
-    "Alemania": "49",
-    "Reino Unido": "44"
+  Venezuela: "58",
+  "Estados Unidos": "1",
+  Colombia: "57",
+  México: "52",
+  España: "34",
+  Argentina: "54",
+  Chile: "56",
+  Perú: "51",
+  Ecuador: "593",
+  Bolivia: "591",
+  Brasil: "55",
+  Panamá: "507",
+  Uruguay: "598",
+  Paraguay: "595",
+  "Costa Rica": "506",
+  Guatemala: "502",
+  Honduras: "504",
+  Nicaragua: "505",
+  "El Salvador": "503",
+  Canadá: "1",
+  Francia: "33",
+  Italia: "39",
+  Portugal: "351",
+  Alemania: "49",
+  "Reino Unido": "44",
+  Japón: "81",
+  China: "86",
+  Australia: "61",
+  India: "91",
+  Rusia: "7",
+  Corea del Sur: "82",
+  Turquía: "90",
+  Países Bajos: "31",
+  Bélgica: "32",
+  Suiza: "41",
+  Suecia: "46",
+  Noruega: "47",
+  Dinamarca: "45",
+  Finlandia: "358",
+  Irlanda: "353",
+  Nueva Zelanda: "64",
+  Sudáfrica: "27",
+  Marruecos: "212",
+  Egipto: "20",
+  Israel: "972"
 };
 
-// ======================================================
-// UTILIDADES
-// ======================================================
+// ============================================================
+// PALETAS
+// ============================================================
 
-function id() {
-    return crypto.randomUUID();
+const palettes = [
+  {
+    id: "purple",
+    name: "Épico Púrpura",
+    primary: "#8b5cf6",
+    secondary: "#6366f1"
+  },
+  {
+    id: "ocean",
+    name: "Océano Profundo",
+    primary: "#3b82f6",
+    secondary: "#06b6d4"
+  },
+  {
+    id: "emerald",
+    name: "Bosque Esmeralda",
+    primary: "#22c55e",
+    secondary: "#14b8a6"
+  },
+  {
+    id: "gold",
+    name: "Amanecer Dorado",
+    primary: "#f59e0b",
+    secondary: "#f97316"
+  },
+  {
+    id: "pink",
+    name: "Rosa Neón",
+    primary: "#ec4899",
+    secondary: "#f43f5e"
+  },
+  {
+    id: "minimal",
+    name: "Minimalista Oscuro",
+    primary: "#94a3b8",
+    secondary: "#64748b"
+  },
+  {
+    id: "red",
+    name: "Rojo Intenso",
+    primary: "#ef4444",
+    secondary: "#dc2626"
+  },
+  {
+    id: "cyan",
+    name: "Cian Digital",
+    primary: "#06b6d4",
+    secondary: "#3b82f6"
+  },
+  {
+    id: "violet",
+    name: "Violeta",
+    primary: "#7c3aed",
+    secondary: "#a855f7"
+  },
+  {
+    id: "indigo",
+    name: "Índigo",
+    primary: "#4f46e5",
+    secondary: "#6366f1"
+  },
+  {
+    id: "lime",
+    name: "Lima",
+    primary: "#84cc16",
+    secondary: "#22c55e"
+  },
+  {
+    id: "teal",
+    name: "Turquesa",
+    primary: "#14b8a6",
+    secondary: "#06b6d4"
+  },
+  {
+    id: "orange",
+    name: "Naranja",
+    primary: "#f97316",
+    secondary: "#f59e0b"
+  },
+  {
+    id: "magenta",
+    name: "Magenta",
+    primary: "#d946ef",
+    secondary: "#ec4899"
+  },
+  {
+    id: "sky",
+    name: "Cielo",
+    primary: "#0ea5e9",
+    secondary: "#38bdf8"
+  },
+  {
+    id: "blue",
+    name: "Azul",
+    primary: "#2563eb",
+    secondary: "#3b82f6"
+  },
+  {
+    id: "green",
+    name: "Verde",
+    primary: "#16a34a",
+    secondary: "#22c55e"
+  },
+  {
+    id: "yellow",
+    name: "Amarillo",
+    primary: "#eab308",
+    secondary: "#f59e0b"
+  },
+  {
+    id: "rose",
+    name: "Rosa",
+    primary: "#f43f5e",
+    secondary: "#fb7185"
+  },
+  {
+    id: "lavender",
+    name: "Lavanda",
+    primary: "#a78bfa",
+    secondary: "#c4b5fd"
+  },
+  {
+    id: "aqua",
+    name: "Aqua",
+    primary: "#22d3ee",
+    secondary: "#06b6d4"
+  },
+  {
+    id: "forest",
+    name: "Bosque",
+    primary: "#15803d",
+    secondary: "#166534"
+  },
+  {
+    id: "midnight",
+    name: "Medianoche",
+    primary: "#334155",
+    secondary: "#475569"
+  },
+  {
+    id: "electric",
+    name: "Eléctrico",
+    primary: "#2563eb",
+    secondary: "#7c3aed"
+  },
+  {
+    id: "sunset",
+    name: "Atardecer",
+    primary: "#f97316",
+    secondary: "#ec4899"
+  },
+  {
+    id: "ice",
+    name: "Hielo",
+    primary: "#67e8f9",
+    secondary: "#60a5fa"
+  },
+  {
+    id: "ruby",
+    name: "Rubí",
+    primary: "#be123c",
+    secondary: "#e11d48"
+  },
+  {
+    id: "sapphire",
+    name: "Zafiro",
+    primary: "#1d4ed8",
+    secondary: "#2563eb"
+  },
+  {
+    id: "amethyst",
+    name: "Amatista",
+    primary: "#9333ea",
+    secondary: "#7e22ce"
+  },
+  {
+    id: "neon",
+    name: "Neón",
+    primary: "#a3e635",
+    secondary: "#22d3ee"
+  },
+  {
+    id: "monochrome",
+    name: "Monocromático",
+    primary: "#ffffff",
+    secondary: "#a3a3a3"
+  }
+];
+
+// ============================================================
+// FUNCIONES AUXILIARES
+// ============================================================
+
+function createId() {
+  return crypto.randomUUID();
 }
 
 function now() {
-    return new Date().toISOString();
+  return new Date().toISOString();
 }
 
 function normalizeEmail(email) {
-    return String(email || "")
-        .trim()
-        .toLowerCase();
+  return String(email || "")
+    .trim()
+    .toLowerCase();
 }
 
 function hashPassword(password) {
-    return crypto
-        .createHash("sha256")
-        .update(String(password))
-        .digest("hex");
+  const salt = crypto.randomBytes(16).toString("hex");
+
+  const hash = crypto
+    .scryptSync(password, salt, 64)
+    .toString("hex");
+
+  return `${salt}:${hash}`;
+}
+
+function verifyPassword(password, storedPassword) {
+  try {
+    const parts = String(storedPassword).split(":");
+
+    if (parts.length !== 2) {
+      return password === storedPassword;
+    }
+
+    const salt = parts[0];
+    const originalHash = parts[1];
+
+    const hash = crypto
+      .scryptSync(password, salt, 64)
+      .toString("hex");
+
+    return crypto.timingSafeEqual(
+      Buffer.from(hash, "hex"),
+      Buffer.from(originalHash, "hex")
+    );
+  } catch {
+    return false;
+  }
 }
 
 function generateIDM(country) {
-    const prefix = countryPrefixes[country];
+  const prefix = countryPrefixes[country];
 
-    if (!prefix) {
-        throw new Error("País no válido");
+  if (!prefix) {
+    throw new Error("País no válido");
+  }
+
+  const blackNumber =
+    Math.floor(Math.random() * 9) + 1;
+
+  const grayNumber =
+    Math.floor(Math.random() * 900) + 100;
+
+  const characters =
+    "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+  let whiteNumber = "";
+
+  do {
+    whiteNumber = "";
+
+    for (let i = 0; i < 5; i++) {
+      whiteNumber +=
+        characters[
+          Math.floor(
+            Math.random() * characters.length
+          )
+        ];
     }
 
-    const blackNumber =
-        Math.floor(Math.random() * 9) + 1;
+  } while (
+    db.users.some(
+      user =>
+        user.idm &&
+        user.idm.endsWith(whiteNumber)
+    )
+  );
 
-    const grayNumber =
-        Math.floor(Math.random() * 900) + 100;
-
-    let whiteNumber;
-
-    do {
-        whiteNumber =
-            Math.floor(Math.random() * 900000) + 100000;
-    } while (
-        db.users.some(user =>
-            user.idm &&
-            user.idm.endsWith(String(whiteNumber))
-        )
-    );
-
-    return `_${blackNumber}.${prefix}.${grayNumber}.${whiteNumber}`;
+  return `_${blackNumber}.${prefix}.${grayNumber}.${whiteNumber}`;
 }
 
 function publicUser(user) {
-    return {
+  return {
+    id: user.id,
+    name: user.name,
+    school: user.school,
+    level: user.level,
+    country: user.country,
+    countryPrefix: user.countryPrefix,
+    gradeScale: user.gradeScale,
+    email: user.email,
+    idm: user.idm,
+    settings: user.settings,
+    subjects: user.subjects || [],
+    notebooks: user.notebooks || [],
+    focusSessions: user.focusSessions || [],
+    academicHistory: user.academicHistory || []
+  };
+}
+
+function findUser(userId) {
+  return db.users.find(
+    user => user.id === userId
+  );
+}
+
+// ============================================================
+// DATOS POR DEFECTO DE USUARIO
+// ============================================================
+
+function defaultSettings() {
+  return {
+    language: "es",
+    theme: "dark",
+    palette: "purple",
+
+    timezone: "America/Caracas",
+
+    dateFormat: "DD/MM/YYYY",
+    timeFormat: "12",
+    unitSystem: "metric",
+
+    notifications: {
+      general: true,
+      tasks: true,
+      focus: true,
+      academic: true
+    },
+
+    profilePhoto: null,
+
+    twoFactor: false
+  };
+}
+
+// ============================================================
+// SERVIDOR
+// ============================================================
+
+app.get("/", (req, res) => {
+  res.json({
+    app: "Black Method",
+    status: "online",
+    version: "2.0.0",
+    message: "Black Method Backend funciona correctamente 🖤"
+  });
+});
+
+// ============================================================
+// HEALTH CHECK
+// ============================================================
+
+app.get("/api/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "Black Method Backend funciona correctamente 🖤",
+    users: db.users.length
+  });
+});
+
+// ============================================================
+// PAÍSES
+// ============================================================
+
+app.get("/api/countries", (req, res) => {
+  res.json(countryPrefixes);
+});
+
+// ============================================================
+// PALETAS
+// ============================================================
+
+app.get("/api/palettes", (req, res) => {
+  res.json({
+    success: true,
+    palettes
+  });
+});
+
+// ============================================================
+// REGISTRO
+// ============================================================
+
+app.post("/api/register", (req, res) => {
+  try {
+    const {
+      name,
+      school,
+      level,
+      country,
+      gradeScale,
+      email,
+      password
+    } = req.body;
+
+    if (
+      !name ||
+      !school ||
+      !level ||
+      !country ||
+      !gradeScale ||
+      !email ||
+      !password
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Completa todos los campos."
+      });
+    }
+
+    if (!countryPrefixes[country]) {
+      return res.status(400).json({
+        success: false,
+        message: "País no válido."
+      });
+    }
+
+    if (String(password).length < 6) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "La contraseña debe tener al menos 6 caracteres."
+      });
+    }
+
+    const normalizedEmail =
+      normalizeEmail(email);
+
+    if (
+      db.users.some(
+        user =>
+          user.email === normalizedEmail
+      )
+    ) {
+      return res.status(409).json({
+        success: false,
+        message:
+          "Ese correo ya está registrado."
+      });
+    }
+
+    const user = {
+      id: createId(),
+
+      name: String(name).trim(),
+      school: String(school).trim(),
+      level: String(level).trim(),
+
+      country,
+      countryPrefix:
+        `+${countryPrefixes[country]}`,
+
+      gradeScale,
+
+      email: normalizedEmail,
+
+      password:
+        hashPassword(String(password)),
+
+      idm: generateIDM(country),
+
+      createdAt: now(),
+      updatedAt: now(),
+
+      subjects: [],
+      notebooks: [],
+      focusSessions: [],
+      academicHistory: [],
+
+      settings: defaultSettings()
+    };
+
+    db.users.push(user);
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Cuenta creada correctamente.",
+      user: publicUser(user)
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message:
+        "Error interno del servidor."
+    });
+  }
+});
+
+// ============================================================
+// LOGIN
+// ============================================================
+
+app.post("/api/login", (req, res) => {
+  const {
+    email,
+    password
+  } = req.body;
+
+  const normalizedEmail =
+    normalizeEmail(email);
+
+  const user =
+    db.users.find(
+      user =>
+        user.email ===
+        normalizedEmail
+    );
+
+  if (
+    !user ||
+    !verifyPassword(
+      String(password || ""),
+      user.password
+    )
+  ) {
+    return res.status(401).json({
+      success: false,
+      message:
+        "Correo o contraseña incorrectos."
+    });
+  }
+
+  res.json({
+    success: true,
+    message:
+      "Inicio de sesión correcto.",
+    user: publicUser(user)
+  });
+});
+
+// ============================================================
+// OBTENER USUARIO
+// ============================================================
+
+app.get("/api/user/:id", (req, res) => {
+  const user =
+    findUser(req.params.id);
+
+  if (!user) {
+    return res.status(404).json({
+      success: false,
+      message:
+        "Usuario no encontrado."
+    });
+  }
+
+  res.json({
+    success: true,
+    user: publicUser(user)
+  });
+});
+
+// ============================================================
+// ACTUALIZAR PERFIL
+// ============================================================
+
+app.put("/api/user/:id/profile", (req, res) => {
+  const user =
+    findUser(req.params.id);
+
+  if (!user) {
+    return res.status(404).json({
+      success: false,
+      message:
+        "Usuario no encontrado."
+    });
+  }
+
+  const {
+    name,
+    school,
+    level
+  } = req.body;
+
+  if (name !== undefined) {
+    user.name =
+      String(name).trim();
+  }
+
+  if (school !== undefined) {
+    user.school =
+      String(school).trim();
+  }
+
+  if (level !== undefined) {
+    user.level =
+      String(level).trim();
+  }
+
+  user.updatedAt = now();
+
+  saveDatabase();
+
+  res.json({
+    success: true,
+    message:
+      "Perfil actualizado.",
+    user: publicUser(user)
+  });
+});
+
+// ============================================================
+// CONFIGURACIÓN
+// ============================================================
+
+app.get(
+  "/api/user/:id/settings",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    res.json({
+      success: true,
+      settings:
+        user.settings
+    });
+  }
+);
+
+app.put(
+  "/api/user/:id/settings",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const allowedFields = [
+      "language",
+      "theme",
+      "palette",
+      "timezone",
+      "dateFormat",
+      "timeFormat",
+      "unitSystem"
+    ];
+
+    allowedFields.forEach(field => {
+      if (req.body[field] !== undefined) {
+        user.settings[field] =
+          req.body[field];
+      }
+    });
+
+    if (
+      req.body.notifications !==
+      undefined
+    ) {
+      user.settings.notifications = {
+        ...user.settings.notifications,
+        ...req.body.notifications
+      };
+    }
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Configuración actualizada.",
+      settings:
+        user.settings
+    });
+  }
+);
+
+// ============================================================
+// FOTO DE PERFIL
+// ============================================================
+
+app.put(
+  "/api/user/:id/profile-photo",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const {
+      photo
+    } = req.body;
+
+    if (!photo) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "No se recibió ninguna fotografía."
+      });
+    }
+
+    if (
+      !String(photo).startsWith(
+        "data:image/"
+      )
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "El archivo debe ser una imagen."
+      });
+    }
+
+    if (
+      String(photo).length >
+      4_000_000
+    ) {
+      return res.status(413).json({
+        success: false,
+        message:
+          "La fotografía es demasiado grande."
+      });
+    }
+
+    user.settings.profilePhoto =
+      photo;
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Foto de perfil actualizada.",
+      profilePhoto:
+        photo
+    });
+  }
+);
+
+// ============================================================
+// ELIMINAR FOTO
+// ============================================================
+
+app.delete(
+  "/api/user/:id/profile-photo",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    user.settings.profilePhoto =
+      null;
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Foto de perfil eliminada."
+    });
+  }
+);
+
+// ============================================================
+// CAMBIAR CONTRASEÑA
+// ============================================================
+
+app.put(
+  "/api/user/:id/password",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const {
+      currentPassword,
+      newPassword
+    } = req.body;
+
+    if (
+      !currentPassword ||
+      !newPassword
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Completa todos los campos."
+      });
+    }
+
+    if (
+      !verifyPassword(
+        String(currentPassword),
+        user.password
+      )
+    ) {
+      return res.status(401).json({
+        success: false,
+        message:
+          "La contraseña actual es incorrecta."
+      });
+    }
+
+    if (
+      String(newPassword).length < 6
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "La nueva contraseña debe tener al menos 6 caracteres."
+      });
+    }
+
+    user.password =
+      hashPassword(
+        String(newPassword)
+      );
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Contraseña actualizada correctamente."
+    });
+  }
+);
+
+// ============================================================
+// MATERIAS
+// ============================================================
+
+// Obtener materias
+app.get(
+  "/api/user/:id/subjects",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    res.json({
+      success: true,
+      subjects:
+        user.subjects
+    });
+  }
+);
+
+// Crear materia
+app.post(
+  "/api/user/:id/subjects",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const {
+      name,
+      color,
+      mode,
+      description
+    } = req.body;
+
+    if (!name) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "La materia necesita un nombre."
+      });
+    }
+
+    const subject = {
+      id: createId(),
+
+      name:
+        String(name).trim(),
+
+      color:
+        color || "#8b5cf6",
+
+      mode:
+        mode || "normal",
+
+      description:
+        description || "",
+
+      progress: 0,
+
+      tasks: [],
+
+      units: [],
+
+      createdAt: now(),
+      updatedAt: now()
+    };
+
+    user.subjects.push(subject);
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Materia creada correctamente.",
+      subject
+    });
+  }
+);
+
+// Editar materia
+app.put(
+  "/api/user/:id/subjects/:subjectId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const subject =
+      user.subjects.find(
+        item =>
+          item.id ===
+          req.params.subjectId
+      );
+
+    if (!subject) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Materia no encontrada."
+      });
+    }
+
+    const {
+      name,
+      color,
+      mode,
+      description,
+      progress
+    } = req.body;
+
+    if (name !== undefined) {
+      subject.name =
+        String(name).trim();
+    }
+
+    if (color !== undefined) {
+      subject.color = color;
+    }
+
+    if (mode !== undefined) {
+      subject.mode = mode;
+    }
+
+    if (description !== undefined) {
+      subject.description =
+        description;
+    }
+
+    if (progress !== undefined) {
+      subject.progress =
+        Math.max(
+          0,
+          Math.min(
+            100,
+            Number(progress)
+          )
+        );
+    }
+
+    subject.updatedAt = now();
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Materia actualizada.",
+      subject
+    });
+  }
+);
+
+// Eliminar materia
+app.delete(
+  "/api/user/:id/subjects/:subjectId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const index =
+      user.subjects.findIndex(
+        item =>
+          item.id ===
+          req.params.subjectId
+      );
+
+    if (index === -1) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Materia no encontrada."
+      });
+    }
+
+    user.subjects.splice(
+      index,
+      1
+    );
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Materia eliminada."
+    });
+  }
+);
+
+// ============================================================
+// TAREAS
+// ============================================================
+
+// Crear tarea
+app.post(
+  "/api/user/:id/subjects/:subjectId/tasks",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const subject =
+      user.subjects.find(
+        item =>
+          item.id ===
+          req.params.subjectId
+      );
+
+    if (!subject) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Materia no encontrada."
+      });
+    }
+
+    const {
+      title,
+      description,
+      grade,
+      dueDate
+    } = req.body;
+
+    if (!title) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "La tarea necesita un nombre."
+      });
+    }
+
+    const task = {
+      id: createId(),
+
+      title:
+        String(title).trim(),
+
+      description:
+        description || "",
+
+      grade:
+        grade !== undefined
+          ? Number(grade)
+          : null,
+
+      dueDate:
+        dueDate || null,
+
+      completed: false,
+
+      createdAt: now(),
+      updatedAt: now()
+    };
+
+    subject.tasks.push(task);
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Tarea creada.",
+      task
+    });
+  }
+);
+
+// Actualizar tarea
+app.put(
+  "/api/user/:id/subjects/:subjectId/tasks/:taskId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const subject =
+      user.subjects.find(
+        item =>
+          item.id ===
+          req.params.subjectId
+      );
+
+    if (!subject) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Materia no encontrada."
+      });
+    }
+
+    const task =
+      subject.tasks.find(
+        item =>
+          item.id ===
+          req.params.taskId
+      );
+
+    if (!task) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Tarea no encontrada."
+      });
+    }
+
+    const {
+      title,
+      description,
+      grade,
+      dueDate,
+      completed
+    } = req.body;
+
+    if (title !== undefined) {
+      task.title =
+        String(title).trim();
+    }
+
+    if (description !== undefined) {
+      task.description =
+        description;
+    }
+
+    if (grade !== undefined) {
+      task.grade =
+        grade === null
+          ? null
+          : Number(grade);
+    }
+
+    if (dueDate !== undefined) {
+      task.dueDate =
+        dueDate;
+    }
+
+    if (completed !== undefined) {
+      task.completed =
+        Boolean(completed);
+    }
+
+    task.updatedAt = now();
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Tarea actualizada.",
+      task
+    });
+  }
+);
+
+// Eliminar tarea
+app.delete(
+  "/api/user/:id/subjects/:subjectId/tasks/:taskId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const subject =
+      user.subjects.find(
+        item =>
+          item.id ===
+          req.params.subjectId
+      );
+
+    if (!subject) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Materia no encontrada."
+      });
+    }
+
+    const index =
+      subject.tasks.findIndex(
+        item =>
+          item.id ===
+          req.params.taskId
+      );
+
+    if (index === -1) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Tarea no encontrada."
+      });
+    }
+
+    subject.tasks.splice(
+      index,
+      1
+    );
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Tarea eliminada."
+    });
+  }
+);
+
+// ============================================================
+// CUADERNOS
+// ============================================================
+
+// Obtener cuadernos
+app.get(
+  "/api/user/:id/notebooks",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    res.json({
+      success: true,
+      notebooks:
+        user.notebooks
+    });
+  }
+);
+
+// Crear cuaderno
+app.post(
+  "/api/user/:id/notebooks",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const {
+      name,
+      subjectId
+    } = req.body;
+
+    if (!name) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "El cuaderno necesita un nombre."
+      });
+    }
+
+    const notebook = {
+      id: createId(),
+
+      name:
+        String(name).trim(),
+
+      subjectId:
+        subjectId || null,
+
+      pages: [],
+
+      createdAt: now(),
+      updatedAt: now()
+    };
+
+    user.notebooks.push(
+      notebook
+    );
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Cuaderno creado.",
+      notebook
+    });
+  }
+);
+
+// Actualizar cuaderno
+app.put(
+  "/api/user/:id/notebooks/:notebookId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const notebook =
+      user.notebooks.find(
+        item =>
+          item.id ===
+          req.params.notebookId
+      );
+
+    if (!notebook) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Cuaderno no encontrado."
+      });
+    }
+
+    if (req.body.name !== undefined) {
+      notebook.name =
+        String(req.body.name).trim();
+    }
+
+    if (
+      req.body.subjectId !==
+      undefined
+    ) {
+      notebook.subjectId =
+        req.body.subjectId;
+    }
+
+    notebook.updatedAt = now();
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Cuaderno actualizado.",
+      notebook
+    });
+  }
+);
+
+// Eliminar cuaderno
+app.delete(
+  "/api/user/:id/notebooks/:notebookId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const index =
+      user.notebooks.findIndex(
+        item =>
+          item.id ===
+          req.params.notebookId
+      );
+
+    if (index === -1) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Cuaderno no encontrado."
+      });
+    }
+
+    user.notebooks.splice(
+      index,
+      1
+    );
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Cuaderno eliminado."
+    });
+  }
+);
+
+// ============================================================
+// PÁGINAS DE CUADERNO
+// ============================================================
+
+// Crear página
+app.post(
+  "/api/user/:id/notebooks/:notebookId/pages",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const notebook =
+      user.notebooks.find(
+        item =>
+          item.id ===
+          req.params.notebookId
+      );
+
+    if (!notebook) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Cuaderno no encontrado."
+      });
+    }
+
+    const page = {
+      id: createId(),
+
+      number:
+        notebook.pages.length + 1,
+
+      content:
+        req.body.content || "",
+
+      title:
+        req.body.title || "",
+
+      createdAt: now(),
+      updatedAt: now()
+    };
+
+    notebook.pages.push(page);
+
+    notebook.updatedAt = now();
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Página creada.",
+      page
+    });
+  }
+);
+
+// Editar página
+app.put(
+  "/api/user/:id/notebooks/:notebookId/pages/:pageId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const notebook =
+      user.notebooks.find(
+        item =>
+          item.id ===
+          req.params.notebookId
+      );
+
+    if (!notebook) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Cuaderno no encontrado."
+      });
+    }
+
+    const page =
+      notebook.pages.find(
+        item =>
+          item.id ===
+          req.params.pageId
+      );
+
+    if (!page) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Página no encontrada."
+      });
+    }
+
+    if (
+      req.body.content !==
+      undefined
+    ) {
+      page.content =
+        req.body.content;
+    }
+
+    if (
+      req.body.title !==
+      undefined
+    ) {
+      page.title =
+        req.body.title;
+    }
+
+    page.updatedAt = now();
+
+    notebook.updatedAt = now();
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Página guardada.",
+      page
+    });
+  }
+);
+
+// ============================================================
+// FOCUS MODE
+// ============================================================
+
+// Obtener sesiones
+app.get(
+  "/api/user/:id/focus",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    res.json({
+      success: true,
+      sessions:
+        user.focusSessions
+    });
+  }
+);
+
+// Crear sesión
+app.post(
+  "/api/user/:id/focus",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const {
+      subjectId,
+      minutes,
+      completed,
+      abandoned
+    } = req.body;
+
+    const session = {
+      id: createId(),
+
+      subjectId:
+        subjectId || null,
+
+      minutes:
+        Number(minutes || 0),
+
+      completed:
+        Boolean(completed),
+
+      abandoned:
+        Boolean(abandoned),
+
+      startedAt:
+        req.body.startedAt ||
+        now(),
+
+      endedAt:
+        req.body.endedAt ||
+        now(),
+
+      createdAt: now()
+    };
+
+    user.focusSessions.push(
+      session
+    );
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Sesión de Focus Mode guardada.",
+      session
+    });
+  }
+);
+
+// ============================================================
+// HISTORIAL ACADÉMICO
+// ============================================================
+
+// Obtener historial
+app.get(
+  "/api/user/:id/academic-history",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    res.json({
+      success: true,
+      history:
+        user.academicHistory
+    });
+  }
+);
+
+// Crear año académico
+app.post(
+  "/api/user/:id/academic-history",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const {
+      year,
+      grade,
+      institution,
+      gpa,
+      subjects
+    } = req.body;
+
+    const record = {
+      id: createId(),
+
+      year:
+        year || "",
+
+      grade:
+        grade || "",
+
+      institution:
+        institution || "",
+
+      gpa:
+        gpa || "",
+
+      subjects:
+        Array.isArray(subjects)
+          ? subjects
+          : [],
+
+      createdAt: now(),
+      updatedAt: now()
+    };
+
+    user.academicHistory.push(
+      record
+    );
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message:
+        "Historial académico guardado.",
+      record
+    });
+  }
+);
+
+// Actualizar año académico
+app.put(
+  "/api/user/:id/academic-history/:recordId",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const record =
+      user.academicHistory.find(
+        item =>
+          item.id ===
+          req.params.recordId
+      );
+
+    if (!record) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Registro no encontrado."
+      });
+    }
+
+    const fields = [
+      "year",
+      "grade",
+      "institution",
+      "gpa",
+      "subjects"
+    ];
+
+    fields.forEach(field => {
+      if (
+        req.body[field] !==
+        undefined
+      ) {
+        record[field] =
+          req.body[field];
+      }
+    });
+
+    record.updatedAt = now();
+
+    user.updatedAt = now();
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Historial actualizado.",
+      record
+    });
+  }
+);
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+
+app.get(
+  "/api/user/:id/dashboard",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const subjects =
+      user.subjects || [];
+
+    let totalTasks = 0;
+    let completedTasks = 0;
+
+    subjects.forEach(subject => {
+
+      const tasks =
+        subject.tasks || [];
+
+      totalTasks +=
+        tasks.length;
+
+      completedTasks +=
+        tasks.filter(
+          task =>
+            task.completed
+        ).length;
+    });
+
+    let totalFocusMinutes = 0;
+
+    (user.focusSessions || [])
+      .forEach(session => {
+
+        totalFocusMinutes +=
+          Number(
+            session.minutes || 0
+          );
+      });
+
+    const averageProgress =
+      subjects.length
+        ? Math.round(
+            subjects.reduce(
+              (sum, subject) =>
+                sum +
+                Number(
+                  subject.progress || 0
+                ),
+              0
+            ) /
+            subjects.length
+          )
+        : 0;
+
+    res.json({
+      success: true,
+
+      dashboard: {
+        progress:
+          averageProgress,
+
+        activeSubjects:
+          subjects.length,
+
+        pendingTasks:
+          totalTasks -
+          completedTasks,
+
+        completedTasks,
+
+        totalTasks,
+
+        focusMinutes:
+          totalFocusMinutes,
+
+        focusHours:
+          Math.floor(
+            totalFocusMinutes / 60
+          ),
+
+        focusRemainingMinutes:
+          totalFocusMinutes % 60,
+
+        subjects
+      }
+    });
+  }
+);
+
+// ============================================================
+// ACTIVIDAD RECIENTE
+// ============================================================
+
+app.get(
+  "/api/user/:id/activity",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    const activities = [];
+
+    user.subjects.forEach(
+      subject => {
+
+        subject.tasks.forEach(
+          task => {
+
+            activities.push({
+              id: task.id,
+              type:
+                task.completed
+                  ? "task_completed"
+                  : "task",
+              title:
+                task.title,
+              subject:
+                subject.name,
+              date:
+                task.updatedAt
+            });
+          }
+        );
+      }
+    );
+
+    user.focusSessions.forEach(
+      session => {
+
+        activities.push({
+          id: session.id,
+          type:
+            "focus",
+          title:
+            "Sesión de Focus Mode",
+          subject:
+            session.subjectId,
+          date:
+            session.createdAt,
+          minutes:
+            session.minutes
+        });
+      }
+    );
+
+    activities.sort(
+      (a, b) =>
+        new Date(b.date) -
+        new Date(a.date)
+    );
+
+    res.json({
+      success: true,
+      activities:
+        activities.slice(0, 20)
+    });
+  }
+);
+
+// ============================================================
+// EXPORTAR DATOS
+// ============================================================
+
+app.get(
+  "/api/user/:id/export",
+  (req, res) => {
+
+    const user =
+      findUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    res.json({
+      success: true,
+
+      data: {
         id: user.id,
         name: user.name,
         school: user.school,
         level: user.level,
         country: user.country,
-        countryPrefix: user.countryPrefix,
-        gradeScale: user.gradeScale,
+        gradeScale:
+          user.gradeScale,
         email: user.email,
         idm: user.idm,
-        settings: user.settings
-    };
-}
-
-function getUser(userId) {
-    return db.users.find(
-        user => user.id === userId
-    );
-}
-
-function requireUser(req, res) {
-    const userId =
-        req.headers["x-user-id"] ||
-        req.body.userId ||
-        req.query.userId;
-
-    if (!userId) {
-        res.status(401).json({
-            success: false,
-            message: "Usuario no identificado."
-        });
-
-        return null;
-    }
-
-    const user = getUser(userId);
-
-    if (!user) {
-        res.status(401).json({
-            success: false,
-            message: "Usuario no encontrado."
-        });
-
-        return null;
-    }
-
-    return user;
-}
-
-function addActivity(userId, type, title, description = "") {
-    const activity = {
-        id: id(),
-        userId,
-        type,
-        title,
-        description,
-        createdAt: now()
-    };
-
-    db.activities.unshift(activity);
-
-    // Mantener solo las últimas 100 actividades por usuario
-    const userActivities =
-        db.activities.filter(
-            item => item.userId === userId
-        );
-
-    if (userActivities.length > 100) {
-        const remove =
-            userActivities.slice(100);
-
-        remove.forEach(item => {
-            const index =
-                db.activities.findIndex(
-                    x => x.id === item.id
-                );
-
-            if (index !== -1) {
-                db.activities.splice(index, 1);
-            }
-        });
-    }
-
-    saveDatabase();
-
-    return activity;
-}
-
-// ======================================================
-// ROOT
-// ======================================================
-
-app.get("/", (req, res) => {
-    res.json({
-        app: "Black Method",
-        status: "online",
-        version: "2.0.0",
-        database: true,
-        message: "Black Method Backend funciona correctamente 🖤"
-    });
-});
-
-// ======================================================
-// HEALTH CHECK
-// ======================================================
-
-app.get("/api/test", (req, res) => {
-    res.json({
-        success: true,
-        message: "Black Method Backend funciona correctamente 🖤",
-        time: now()
-    });
-});
-
-// ======================================================
-// PAÍSES
-// ======================================================
-
-app.get("/api/countries", (req, res) => {
-    res.json(countryPrefixes);
-});
-
-// ======================================================
-// REGISTRO
-// ======================================================
-
-app.post("/api/register", (req, res) => {
-    try {
-        const {
-            name,
-            school,
-            level,
-            country,
-            gradeScale,
-            email,
-            password
-        } = req.body;
-
-        if (
-            !name ||
-            !school ||
-            !level ||
-            !country ||
-            !gradeScale ||
-            !email ||
-            !password
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: "Completa todos los campos."
-            });
-        }
-
-        if (!countryPrefixes[country]) {
-            return res.status(400).json({
-                success: false,
-                message: "País no válido."
-            });
-        }
-
-        if (String(password).length < 4) {
-            return res.status(400).json({
-                success: false,
-                message: "La contraseña debe tener al menos 4 caracteres."
-            });
-        }
-
-        const normalizedEmail =
-            normalizeEmail(email);
-
-        const exists =
-            db.users.some(
-                user => user.email === normalizedEmail
-            );
-
-        if (exists) {
-            return res.status(409).json({
-                success: false,
-                message: "Ese correo ya está registrado."
-            });
-        }
-
-        const user = {
-            id: id(),
-            name: String(name).trim(),
-            school: String(school).trim(),
-            level,
-            country,
-            countryPrefix:
-                `+${countryPrefixes[country]}`,
-            gradeScale,
-            email: normalizedEmail,
-
-            passwordHash:
-                hashPassword(password),
-
-            idm: generateIDM(country),
-
-            createdAt: now(),
-
-            settings: {
-                language: "es",
-                theme: "black",
-                palette: "Aurora",
-                profilePhoto: null
-            }
-        };
-
-        db.users.push(user);
-
-        saveDatabase();
-
-        addActivity(
-            user.id,
-            "account",
-            "Cuenta creada",
-            "Bienvenido a Black Method"
-        );
-
-        return res.status(201).json({
-            success: true,
-            message: "Cuenta creada correctamente.",
-            user: publicUser(user)
-        });
-
-    } catch (error) {
-        console.error(error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Error interno del servidor."
-        });
-    }
-});
-
-// ======================================================
-// LOGIN
-// ======================================================
-
-app.post("/api/login", (req, res) => {
-    try {
-        const {
-            email,
-            password
-        } = req.body;
-
-        const normalizedEmail =
-            normalizeEmail(email);
-
-        const passwordHash =
-            hashPassword(password);
-
-        const user =
-            db.users.find(
-                item =>
-                    item.email === normalizedEmail &&
-                    item.passwordHash === passwordHash
-            );
-
-        if (!user) {
-            return res.status(401).json({
-                success: false,
-                message: "Correo o contraseña incorrectos."
-            });
-        }
-
-        addActivity(
-            user.id,
-            "login",
-            "Inicio de sesión",
-            "Se inició sesión en Black Method"
-        );
-
-        return res.json({
-            success: true,
-            message: "Inicio de sesión correcto.",
-            user: publicUser(user)
-        });
-
-    } catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            success: false,
-            message: "Error interno del servidor."
-        });
-    }
-});
-
-// ======================================================
-// PERFIL
-// ======================================================
-
-app.get("/api/user/:id", (req, res) => {
-    const user =
-        getUser(req.params.id);
-
-    if (!user) {
-        return res.status(404).json({
-            success: false,
-            message: "Usuario no encontrado."
-        });
-    }
-
-    res.json({
-        success: true,
-        user: publicUser(user)
-    });
-});
-
-// ======================================================
-// DASHBOARD
-// ======================================================
-
-app.get("/api/dashboard", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const subjects =
-        db.subjects.filter(
-            subject =>
-                subject.userId === user.id
-        );
-
-    const tasks =
-        db.tasks.filter(
-            task =>
-                task.userId === user.id
-        );
-
-    const completedTasks =
-        tasks.filter(
-            task => task.completed
-        );
-
-    const pendingTasks =
-        tasks.filter(
-            task => !task.completed
-        );
-
-    const sessions =
-        db.focusSessions.filter(
-            session =>
-                session.userId === user.id
-        );
-
-    const totalFocusSeconds =
-        sessions.reduce(
-            (total, session) =>
-                total + (session.durationSeconds || 0),
-            0
-        );
-
-    const progress =
-        tasks.length === 0
-            ? 0
-            : Math.round(
-                (completedTasks.length /
-                    tasks.length) * 100
-            );
-
-    const recentActivities =
-        db.activities
-            .filter(
-                activity =>
-                    activity.userId === user.id
-            )
-            .slice(0, 10);
-
-    res.json({
-        success: true,
-
-        user: publicUser(user),
-
-        statistics: {
-            progress,
-            subjects: subjects.length,
-            pendingTasks: pendingTasks.length,
-            completedTasks: completedTasks.length,
-            focusSeconds: totalFocusSeconds
-        },
-
-        subjects,
-
-        recentActivities
-    });
-});
-
-// ======================================================
-// MATERIAS
-// ======================================================
-
-// OBTENER MATERIAS
-
-app.get("/api/subjects", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const subjects =
-        db.subjects.filter(
-            subject =>
-                subject.userId === user.id
-        );
-
-    res.json({
-        success: true,
-        subjects
-    });
-});
-
-// CREAR MATERIA
-
-app.post("/api/subjects", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const {
-        name,
-        color,
-        icon,
-        mode
-    } = req.body;
-
-    if (!name || !String(name).trim()) {
-        return res.status(400).json({
-            success: false,
-            message: "Escribe el nombre de la materia."
-        });
-    }
-
-    const subject = {
-        id: id(),
-        userId: user.id,
-        name: String(name).trim(),
-        color: color || "#6c63ff",
-        icon: icon || "📚",
-        mode: mode || "normal",
-
-        progress: 0,
-
-        units: [],
-        tasksCount: 0,
-        completedTasks: 0,
-
-        createdAt: now(),
-        updatedAt: now()
-    };
-
-    db.subjects.push(subject);
-
-    saveDatabase();
-
-    addActivity(
-        user.id,
-        "subject",
-        "Nueva materia",
-        subject.name
-    );
-
-    res.status(201).json({
-        success: true,
-        message: "Materia creada correctamente.",
-        subject
-    });
-});
-
-// ACTUALIZAR MATERIA
-
-app.put("/api/subjects/:id", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const subject =
-        db.subjects.find(
-            item =>
-                item.id === req.params.id &&
-                item.userId === user.id
-        );
-
-    if (!subject) {
-        return res.status(404).json({
-            success: false,
-            message: "Materia no encontrada."
-        });
-    }
-
-    const {
-        name,
-        color,
-        icon,
-        mode
-    } = req.body;
-
-    if (name !== undefined) {
-        subject.name =
-            String(name).trim();
-    }
-
-    if (color !== undefined) {
-        subject.color = color;
-    }
-
-    if (icon !== undefined) {
-        subject.icon = icon;
-    }
-
-    if (mode !== undefined) {
-        subject.mode = mode;
-    }
-
-    subject.updatedAt = now();
-
-    saveDatabase();
-
-    res.json({
-        success: true,
-        message: "Materia actualizada.",
-        subject
-    });
-});
-
-// ELIMINAR MATERIA
-
-app.delete("/api/subjects/:id", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const index =
-        db.subjects.findIndex(
-            item =>
-                item.id === req.params.id &&
-                item.userId === user.id
-        );
-
-    if (index === -1) {
-        return res.status(404).json({
-            success: false,
-            message: "Materia no encontrada."
-        });
-    }
-
-    const subject =
-        db.subjects[index];
-
-    db.subjects.splice(index, 1);
-
-    db.tasks =
-        db.tasks.filter(
-            task =>
-                task.subjectId !== subject.id
-        );
-
-    db.notebooks =
-        db.notebooks.filter(
-            notebook =>
-                notebook.subjectId !== subject.id
-        );
-
-    saveDatabase();
-
-    res.json({
-        success: true,
-        message: "Materia eliminada."
-    });
-});
-
-// ======================================================
-// TAREAS
-// ======================================================
-
-// OBTENER TAREAS
-
-app.get("/api/tasks", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    let tasks =
-        db.tasks.filter(
-            task =>
-                task.userId === user.id
-        );
-
-    if (req.query.subjectId) {
-        tasks =
-            tasks.filter(
-                task =>
-                    task.subjectId ===
-                    req.query.subjectId
-            );
-    }
-
-    res.json({
-        success: true,
-        tasks
-    });
-});
-
-// CREAR TAREA
-
-app.post("/api/tasks", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const {
-        subjectId,
-        title,
-        description,
-        unit,
-        grade,
-        maxGrade
-    } = req.body;
-
-    if (!subjectId || !title) {
-        return res.status(400).json({
-            success: false,
-            message: "La materia y el nombre de la tarea son obligatorios."
-        });
-    }
-
-    const subject =
-        db.subjects.find(
-            item =>
-                item.id === subjectId &&
-                item.userId === user.id
-        );
-
-    if (!subject) {
-        return res.status(404).json({
-            success: false,
-            message: "Materia no encontrada."
-        });
-    }
-
-    const task = {
-        id: id(),
-        userId: user.id,
-        subjectId,
-
-        title: String(title).trim(),
-        description:
-            description || "",
-
-        unit:
-            unit || null,
-
-        grade:
-            grade !== undefined &&
-            grade !== ""
-                ? Number(grade)
-                : null,
-
-        maxGrade:
-            maxGrade !== undefined &&
-            maxGrade !== ""
-                ? Number(maxGrade)
-                : null,
-
-        completed: false,
-
-        createdAt: now(),
-        updatedAt: now(),
-        completedAt: null
-    };
-
-    db.tasks.push(task);
-
-    updateSubjectProgress(
-        subject.id,
-        user.id
-    );
-
-    saveDatabase();
-
-    addActivity(
-        user.id,
-        "task",
-        "Nueva tarea",
-        `${task.title} · ${subject.name}`
-    );
-
-    res.status(201).json({
-        success: true,
-        message: "Tarea creada correctamente.",
-        task
-    });
-});
-
-// COMPLETAR / ACTUALIZAR TAREA
-
-app.put("/api/tasks/:id", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const task =
-        db.tasks.find(
-            item =>
-                item.id === req.params.id &&
-                item.userId === user.id
-        );
-
-    if (!task) {
-        return res.status(404).json({
-            success: false,
-            message: "Tarea no encontrada."
-        });
-    }
-
-    const {
-        title,
-        description,
-        unit,
-        grade,
-        maxGrade,
-        completed
-    } = req.body;
-
-    if (title !== undefined) {
-        task.title =
-            String(title).trim();
-    }
-
-    if (description !== undefined) {
-        task.description =
-            description;
-    }
-
-    if (unit !== undefined) {
-        task.unit = unit;
-    }
-
-    if (grade !== undefined) {
-        task.grade =
-            grade === ""
-                ? null
-                : Number(grade);
-    }
-
-    if (maxGrade !== undefined) {
-        task.maxGrade =
-            maxGrade === ""
-                ? null
-                : Number(maxGrade);
-    }
-
-    if (completed !== undefined) {
-        task.completed =
-            Boolean(completed);
-
-        task.completedAt =
-            task.completed
-                ? now()
-                : null;
-    }
-
-    task.updatedAt = now();
-
-    updateSubjectProgress(
-        task.subjectId,
-        user.id
-    );
-
-    saveDatabase();
-
-    if (task.completed) {
-        addActivity(
-            user.id,
-            "task",
-            "Tarea completada",
-            task.title
-        );
-    }
-
-    res.json({
-        success: true,
-        task
-    });
-});
-
-// ELIMINAR TAREA
-
-app.delete("/api/tasks/:id", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const index =
-        db.tasks.findIndex(
-            item =>
-                item.id === req.params.id &&
-                item.userId === user.id
-        );
-
-    if (index === -1) {
-        return res.status(404).json({
-            success: false,
-            message: "Tarea no encontrada."
-        });
-    }
-
-    const task =
-        db.tasks[index];
-
-    db.tasks.splice(index, 1);
-
-    updateSubjectProgress(
-        task.subjectId,
-        user.id
-    );
-
-    saveDatabase();
-
-    res.json({
-        success: true,
-        message: "Tarea eliminada."
-    });
-});
-
-// ======================================================
-// PROGRESO DE MATERIAS
-// ======================================================
-
-function updateSubjectProgress(
-    subjectId,
-    userId
-) {
-    const subject =
-        db.subjects.find(
-            item =>
-                item.id === subjectId &&
-                item.userId === userId
-        );
-
-    if (!subject) return;
-
-    const tasks =
-        db.tasks.filter(
-            task =>
-                task.subjectId === subjectId &&
-                task.userId === userId
-        );
-
-    const completed =
-        tasks.filter(
-            task => task.completed
-        );
-
-    subject.tasksCount =
-        tasks.length;
-
-    subject.completedTasks =
-        completed.length;
-
-    subject.progress =
-        tasks.length === 0
-            ? 0
-            : Math.round(
-                (completed.length /
-                    tasks.length) * 100
-            );
-
-    subject.updatedAt = now();
-}
-
-// ======================================================
-// CUADERNOS
-// ======================================================
-
-// LISTAR CUADERNOS
-
-app.get("/api/notebooks", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const notebooks =
-        db.notebooks.filter(
-            notebook =>
-                notebook.userId === user.id
-        );
-
-    res.json({
-        success: true,
-        notebooks
-    });
-});
-
-// CREAR CUADERNO
-
-app.post("/api/notebooks", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const {
-        subjectId,
-        name,
-        color
-    } = req.body;
-
-    if (!name) {
-        return res.status(400).json({
-            success: false,
-            message: "El cuaderno necesita un nombre."
-        });
-    }
-
-    if (subjectId) {
-        const subject =
-            db.subjects.find(
-                item =>
-                    item.id === subjectId &&
-                    item.userId === user.id
-            );
-
-        if (!subject) {
-            return res.status(404).json({
-                success: false,
-                message: "Materia no encontrada."
-            });
-        }
-    }
-
-    const notebook = {
-        id: id(),
-        userId: user.id,
-        subjectId: subjectId || null,
-
-        name: String(name).trim(),
-
-        color:
-            color || "#6c63ff",
-
-        pages: [
-            {
-                id: id(),
-                number: 1,
-                content: "",
-                createdAt: now(),
-                updatedAt: now()
-            }
-        ],
-
-        createdAt: now(),
-        updatedAt: now()
-    };
-
-    db.notebooks.push(notebook);
-
-    saveDatabase();
-
-    addActivity(
-        user.id,
-        "notebook",
-        "Cuaderno creado",
-        notebook.name
-    );
-
-    res.status(201).json({
-        success: true,
-        notebook
-    });
-});
-
-// OBTENER CUADERNO
-
-app.get("/api/notebooks/:id", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const notebook =
-        db.notebooks.find(
-            item =>
-                item.id === req.params.id &&
-                item.userId === user.id
-        );
-
-    if (!notebook) {
-        return res.status(404).json({
-            success: false,
-            message: "Cuaderno no encontrado."
-        });
-    }
-
-    res.json({
-        success: true,
-        notebook
-    });
-});
-
-// ACTUALIZAR CUADERNO
-
-app.put("/api/notebooks/:id", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const notebook =
-        db.notebooks.find(
-            item =>
-                item.id === req.params.id &&
-                item.userId === user.id
-        );
-
-    if (!notebook) {
-        return res.status(404).json({
-            success: false,
-            message: "Cuaderno no encontrado."
-        });
-    }
-
-    if (req.body.name !== undefined) {
-        notebook.name =
-            String(req.body.name).trim();
-    }
-
-    if (req.body.color !== undefined) {
-        notebook.color =
-            req.body.color;
-    }
-
-    notebook.updatedAt = now();
-
-    saveDatabase();
-
-    res.json({
-        success: true,
-        notebook
-    });
-});
-
-// GUARDAR PÁGINA DEL CUADERNO
-
-app.put(
-    "/api/notebooks/:id/pages/:pageId",
-    (req, res) => {
-
-        const user =
-            requireUser(req, res);
-
-        if (!user) return;
-
-        const notebook =
-            db.notebooks.find(
-                item =>
-                    item.id === req.params.id &&
-                    item.userId === user.id
-            );
-
-        if (!notebook) {
-            return res.status(404).json({
-                success: false,
-                message: "Cuaderno no encontrado."
-            });
-        }
-
-        const page =
-            notebook.pages.find(
-                item =>
-                    item.id === req.params.pageId
-            );
-
-        if (!page) {
-            return res.status(404).json({
-                success: false,
-                message: "Página no encontrada."
-            });
-        }
-
-        if (req.body.content !== undefined) {
-            page.content =
-                String(req.body.content);
-        }
-
-        page.updatedAt = now();
-        notebook.updatedAt = now();
-
-        saveDatabase();
-
-        res.json({
-            success: true,
-            message: "Página guardada.",
-            page
-        });
-    }
-);
-
-// CREAR PÁGINA
-
-app.post(
-    "/api/notebooks/:id/pages",
-    (req, res) => {
-
-        const user =
-            requireUser(req, res);
-
-        if (!user) return;
-
-        const notebook =
-            db.notebooks.find(
-                item =>
-                    item.id === req.params.id &&
-                    item.userId === user.id
-            );
-
-        if (!notebook) {
-            return res.status(404).json({
-                success: false,
-                message: "Cuaderno no encontrado."
-            });
-        }
-
-        const page = {
-            id: id(),
-            number:
-                notebook.pages.length + 1,
-            content:
-                req.body.content || "",
-            createdAt: now(),
-            updatedAt: now()
-        };
-
-        notebook.pages.push(page);
-
-        notebook.updatedAt = now();
-
-        saveDatabase();
-
-        res.status(201).json({
-            success: true,
-            page
-        });
-    }
-);
-
-// ELIMINAR CUADERNO
-
-app.delete("/api/notebooks/:id", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const index =
-        db.notebooks.findIndex(
-            item =>
-                item.id === req.params.id &&
-                item.userId === user.id
-        );
-
-    if (index === -1) {
-        return res.status(404).json({
-            success: false,
-            message: "Cuaderno no encontrado."
-        });
-    }
-
-    db.notebooks.splice(index, 1);
-
-    saveDatabase();
-
-    res.json({
-        success: true,
-        message: "Cuaderno eliminado."
-    });
-});
-
-// ======================================================
-// FOCUS MODE
-// ======================================================
-
-// LISTAR SESIONES
-
-app.get("/api/focus", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const sessions =
-        db.focusSessions.filter(
-            session =>
-                session.userId === user.id
-        );
-
-    const totalSeconds =
-        sessions.reduce(
-            (total, session) =>
-                total +
-                (session.durationSeconds || 0),
-            0
-        );
-
-    res.json({
-        success: true,
-        sessions,
-        totalSeconds
-    });
-});
-
-// GUARDAR SESIÓN
-
-app.post("/api/focus", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const {
-        subjectId,
-        durationSeconds,
-        plannedMinutes,
-        completed
-    } = req.body;
-
-    if (!durationSeconds) {
-        return res.status(400).json({
-            success: false,
-            message: "La sesión no tiene duración."
-        });
-    }
-
-    const subject =
-        subjectId
-            ? db.subjects.find(
-                item =>
-                    item.id === subjectId &&
-                    item.userId === user.id
-            )
-            : null;
-
-    const session = {
-        id: id(),
-        userId: user.id,
-        subjectId:
-            subjectId || null,
-
-        subjectName:
-            subject
-                ? subject.name
-                : "Estudio general",
-
-        durationSeconds:
-            Number(durationSeconds),
-
-        plannedMinutes:
-            Number(plannedMinutes || 0),
-
-        completed:
-            Boolean(completed),
-
-        createdAt: now()
-    };
-
-    db.focusSessions.push(session);
-
-    saveDatabase();
-
-    addActivity(
-        user.id,
-        "focus",
-        session.completed
-            ? "Sesión de Focus Mode completada"
-            : "Sesión de Focus Mode",
-        `${Math.round(session.durationSeconds / 60)} minutos`
-    );
-
-    res.status(201).json({
-        success: true,
-        session
-    });
-});
-
-// ======================================================
-// HISTORIAL ACADÉMICO
-// ======================================================
-
-// OBTENER HISTORIAL
-
-app.get("/api/academic-history", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const history =
-        db.academicHistory.filter(
-            item =>
-                item.userId === user.id
-        );
-
-    res.json({
-        success: true,
-        history
-    });
-});
-
-// CREAR AÑO ACADÉMICO
-
-app.post("/api/academic-history", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const {
-        year,
-        level,
-        school,
-        gpa,
-        subjects
-    } = req.body;
-
-    const record = {
-        id: id(),
-        userId: user.id,
-
-        year:
-            year || "",
-
-        level:
-            level || "",
-
-        school:
-            school || user.school,
-
-        gpa:
-            gpa !== undefined
-                ? gpa
-                : null,
 
         subjects:
-            Array.isArray(subjects)
-                ? subjects
-                : [],
-
-        createdAt: now(),
-        updatedAt: now()
-    };
-
-    db.academicHistory.push(record);
-
-    saveDatabase();
-
-    addActivity(
-        user.id,
-        "academic",
-        "Historial académico actualizado",
-        `${record.year} · ${record.level}`
-    );
-
-    res.status(201).json({
-        success: true,
-        record
-    });
-});
-
-// ACTUALIZAR HISTORIAL
-
-app.put(
-    "/api/academic-history/:id",
-    (req, res) => {
-
-        const user =
-            requireUser(req, res);
-
-        if (!user) return;
-
-        const record =
-            db.academicHistory.find(
-                item =>
-                    item.id === req.params.id &&
-                    item.userId === user.id
-            );
-
-        if (!record) {
-            return res.status(404).json({
-                success: false,
-                message: "Registro académico no encontrado."
-            });
-        }
-
-        const allowed = [
-            "year",
-            "level",
-            "school",
-            "gpa",
-            "subjects"
-        ];
-
-        allowed.forEach(field => {
-            if (
-                req.body[field] !== undefined
-            ) {
-                record[field] =
-                    req.body[field];
-            }
-        });
-
-        record.updatedAt = now();
-
-        saveDatabase();
-
-        res.json({
-            success: true,
-            record
-        });
-    }
-);
-
-// ======================================================
-// CONFIGURACIÓN
-// ======================================================
-
-app.put("/api/settings", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const {
-        language,
-        theme,
-        palette,
-        profilePhoto
-    } = req.body;
-
-    if (language !== undefined) {
-        user.settings.language =
-            language;
-    }
-
-    if (theme !== undefined) {
-        user.settings.theme =
-            theme;
-    }
-
-    if (palette !== undefined) {
-        user.settings.palette =
-            palette;
-    }
-
-    if (profilePhoto !== undefined) {
-        user.settings.profilePhoto =
-            profilePhoto;
-    }
-
-    saveDatabase();
-
-    res.json({
-        success: true,
-        settings: user.settings
-    });
-});
-
-// ======================================================
-// ACTIVIDAD RECIENTE
-// ======================================================
-
-app.get("/api/activities", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const activities =
-        db.activities
-            .filter(
-                item =>
-                    item.userId === user.id
-            )
-            .slice(0, 50);
-
-    res.json({
-        success: true,
-        activities
-    });
-});
-
-// ======================================================
-// ESTADÍSTICAS
-// ======================================================
-
-app.get("/api/statistics", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    const subjects =
-        db.subjects.filter(
-            item =>
-                item.userId === user.id
-        );
-
-    const tasks =
-        db.tasks.filter(
-            item =>
-                item.userId === user.id
-        );
-
-    const completedTasks =
-        tasks.filter(
-            item => item.completed
-        );
-
-    const sessions =
-        db.focusSessions.filter(
-            item =>
-                item.userId === user.id
-        );
-
-    const focusSeconds =
-        sessions.reduce(
-            (total, item) =>
-                total +
-                Number(item.durationSeconds || 0),
-            0
-        );
-
-    const progress =
-        tasks.length
-            ? Math.round(
-                completedTasks.length /
-                tasks.length *
-                100
-            )
-            : 0;
-
-    res.json({
-        success: true,
-
-        progress,
-
-        subjects:
-            subjects.length,
-
-        tasks:
-            tasks.length,
-
-        completedTasks:
-            completedTasks.length,
-
-        pendingTasks:
-            tasks.length -
-            completedTasks.length,
-
-        focusSeconds,
-
-        focusMinutes:
-            Math.floor(
-                focusSeconds / 60
-            ),
-
-        focusHours:
-            Math.floor(
-                focusSeconds / 3600
-            )
-    });
-});
-
-// ======================================================
-// EXPORTAR DATOS DEL USUARIO
-// ======================================================
-
-app.get("/api/export", (req, res) => {
-    const user =
-        requireUser(req, res);
-
-    if (!user) return;
-
-    res.json({
-        success: true,
-
-        user: publicUser(user),
-
-        subjects:
-            db.subjects.filter(
-                item =>
-                    item.userId === user.id
-            ),
-
-        tasks:
-            db.tasks.filter(
-                item =>
-                    item.userId === user.id
-            ),
+          user.subjects,
 
         notebooks:
-            db.notebooks.filter(
-                item =>
-                    item.userId === user.id
-            ),
+          user.notebooks,
 
         focusSessions:
-            db.focusSessions.filter(
-                item =>
-                    item.userId === user.id
-            ),
+          user.focusSessions,
 
         academicHistory:
-            db.academicHistory.filter(
-                item =>
-                    item.userId === user.id
-            )
+          user.academicHistory,
+
+        settings:
+          user.settings,
+
+        exportedAt:
+          now()
+      }
     });
-});
+  }
+);
 
-// ======================================================
-// 404
-// ======================================================
+// ============================================================
+// ELIMINAR CUENTA
+// ============================================================
 
-app.use((req, res) => {
-    res.status(404).json({
+app.delete(
+  "/api/user/:id",
+  (req, res) => {
+
+    const index =
+      db.users.findIndex(
+        user =>
+          user.id ===
+          req.params.id
+      );
+
+    if (index === -1) {
+      return res.status(404).json({
         success: false,
-        message: "Ruta no encontrada.",
-        path: req.originalUrl
+        message:
+          "Usuario no encontrado."
+      });
+    }
+
+    db.users.splice(
+      index,
+      1
+    );
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message:
+        "Cuenta eliminada correctamente."
     });
-});
+  }
+);
 
-// ======================================================
-// ERRORES
-// ======================================================
+// ============================================================
+// ERROR 404
+// ============================================================
 
-app.use((error, req, res, next) => {
-    console.error(error);
+app.use(
+  (req, res) => {
+
+    res.status(404).json({
+      success: false,
+      message:
+        "Ruta no encontrada.",
+      path:
+        req.originalUrl
+    });
+  }
+);
+
+// ============================================================
+// ERRORES GENERALES
+// ============================================================
+
+app.use(
+  (error, req, res, next) => {
+
+    console.error(
+      "Error:",
+      error
+    );
 
     res.status(500).json({
-        success: false,
-        message: "Error interno del servidor."
+      success: false,
+      message:
+        "Error interno del servidor."
     });
-});
+  }
+);
 
-// ======================================================
-// SERVIDOR
-// ======================================================
+// ============================================================
+// INICIAR SERVIDOR
+// ============================================================
 
-app.listen(PORT, "0.0.0.0", () => {
+app.listen(
+  PORT,
+  "0.0.0.0",
+  () => {
+
     console.log(
-        `🖤 Black Method Backend ejecutándose en el puerto ${PORT}`
+      "=========================================="
     );
 
     console.log(
-        `📁 Base de datos: ${DB_FILE}`
+      "      BLACK METHOD BACKEND"
     );
 
     console.log(
-        `🌐 API: http://localhost:${PORT}`
+      "=========================================="
     );
-});
+
+    console.log(
+      `Servidor ejecutándose en puerto ${PORT}`
+    );
+
+    console.log(
+      `Usuarios registrados: ${db.users.length}`
+    );
+
+    console.log(
+      "Backend listo 🖤"
+    );
+
+    console.log(
+      "=========================================="
+    );
+  }
+);
