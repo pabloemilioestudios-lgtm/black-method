@@ -86,7 +86,7 @@ const countryPrefixes = {
   Australia: "61",
   India: "91",
   Rusia: "7",
-  Corea del Sur: "82",
+  "Corea del Sur": "82",
   Turquía: "90",
   Países Bajos: "31",
   Bélgica: "32",
