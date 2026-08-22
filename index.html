@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
 <title>Black Method</title>
 
 <style>
@@ -12,17 +13,81 @@
   padding:0;
 }
 
+:root{
+  --bg:#050505;
+  --panel:#101010;
+  --panel2:#151515;
+  --panel3:#1b1b1b;
+  --border:#292929;
+  --border2:#383838;
+  --text:#fff;
+  --muted:#8d8d8d;
+  --muted2:#666;
+  --accent:#fff;
+  --accentText:#000;
+  --danger:#ff5555;
+  --success:#66d98b;
+  --warning:#e9c66b;
+  --radius:20px;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#050505;
-  color:#fff;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
   min-height:100vh;
+  overflow-x:hidden;
+}
+
+button,
+input,
+select,
+textarea{
+  font:inherit;
 }
 
 button{
   cursor:pointer;
   border:0;
-  font-weight:700;
+}
+
+button:disabled{
+  cursor:not-allowed;
+  opacity:.5;
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 15px;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:#666;
+  box-shadow:0 0 0 3px rgba(255,255,255,.05);
+}
+
+textarea{
+  resize:vertical;
+  min-height:120px;
+}
+
+select option{
+  background:#151515;
+  color:#fff;
 }
 
 .hidden{
@@ -37,22 +102,27 @@ button{
   padding:25px;
 }
 
+/* =========================
+   WELCOME
+========================= */
+
 .welcome{
   width:min(1000px,100%);
   text-align:center;
 }
 
 .logo{
-  font-size:14px;
+  font-size:13px;
   letter-spacing:6px;
   color:#888;
   margin-bottom:30px;
 }
 
-h1{
-  font-size:clamp(45px,9vw,90px);
-  letter-spacing:-5px;
-  margin-bottom:20px;
+.welcome h1{
+  font-size:clamp(48px,9vw,95px);
+  letter-spacing:-6px;
+  line-height:.95;
+  margin-bottom:24px;
 }
 
 .subtitle{
@@ -71,20 +141,38 @@ h1{
 }
 
 .btn{
-  padding:15px 30px;
-  border-radius:14px;
-  font-size:16px;
+  padding:14px 25px;
+  border-radius:13px;
+  font-size:15px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
 }
 
 .primary{
-  background:#fff;
-  color:#000;
+  background:var(--accent);
+  color:var(--accentText);
 }
 
 .secondary{
-  background:#151515;
+  background:var(--panel2);
   color:#fff;
-  border:1px solid #333;
+  border:1px solid var(--border2);
+}
+
+.danger{
+  background:#351313;
+  color:#ff8a8a;
+  border:1px solid #5a2222;
+}
+
+.small-btn{
+  padding:9px 13px;
+  border-radius:10px;
+  font-size:13px;
 }
 
 .features{
@@ -103,8 +191,12 @@ h1{
   color:#aaa;
 }
 
+/* =========================
+   AUTH
+========================= */
+
 .card{
-  width:min(460px,100%);
+  width:min(480px,100%);
   background:#101010;
   border:1px solid #292929;
   border-radius:25px;
@@ -117,26 +209,10 @@ h1{
   margin-bottom:8px;
 }
 
-.card p{
+.card > p{
   color:#888;
   margin-bottom:22px;
-}
-
-input,
-select{
-  width:100%;
-  padding:15px;
-  margin-bottom:12px;
-  border-radius:12px;
-  border:1px solid #333;
-  background:#181818;
-  color:white;
-  outline:none;
-}
-
-select option{
-  background:#181818;
-  color:white;
+  line-height:1.5;
 }
 
 .card .btn{
@@ -151,9 +227,24 @@ select option{
   margin:18px auto 0;
 }
 
+.back:hover{
+  color:#fff;
+}
+
+.form-group{
+  margin-bottom:12px;
+}
+
+.form-label{
+  display:block;
+  font-size:12px;
+  color:#888;
+  margin:0 0 7px 2px;
+}
+
 .country-row{
   display:grid;
-  grid-template-columns:1fr 110px;
+  grid-template-columns:1fr 105px;
   gap:10px;
 }
 
@@ -164,9 +255,32 @@ select option{
   background:#181818;
   border:1px solid #333;
   border-radius:12px;
-  margin-bottom:12px;
   color:#aaa;
   font-weight:700;
+}
+
+.status{
+  margin-top:15px;
+  padding:12px;
+  border-radius:10px;
+  background:#171717;
+  color:#aaa;
+  font-size:13px;
+  line-height:1.45;
+}
+
+.status.success{
+  color:var(--success);
+  border:1px solid rgba(102,217,139,.2);
+}
+
+.status.error{
+  color:#ff8585;
+  border:1px solid rgba(255,85,85,.2);
+}
+
+.status.warning{
+  color:var(--warning);
 }
 
 .idm-box{
@@ -191,37 +305,147 @@ select option{
   word-break:break-all;
 }
 
-.dashboard{
+/* =========================
+   APP LAYOUT
+========================= */
+
+#app{
   min-height:100vh;
-  padding:20px;
 }
 
-.topbar{
+.app-shell{
+  min-height:100vh;
   display:flex;
-  justify-content:space-between;
-  align-items:center;
-  max-width:1200px;
-  margin:auto;
-  padding:15px 0 25px;
 }
 
-.brand{
-  font-weight:900;
+.sidebar{
+  width:255px;
+  flex-shrink:0;
+  background:#090909;
+  border-right:1px solid #222;
+  min-height:100vh;
+  padding:22px 15px;
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar-brand{
+  padding:7px 10px 25px;
+}
+
+.sidebar-brand strong{
   letter-spacing:3px;
+  font-size:16px;
 }
 
-.profile{
-  color:#aaa;
-  font-size:14px;
+.sidebar-brand small{
+  display:block;
+  margin-top:6px;
+  color:#666;
+  font-size:10px;
+  letter-spacing:2px;
 }
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nav-button{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:transparent;
+  color:#888;
+  padding:12px;
+  border-radius:12px;
+  text-align:left;
+  transition:.2s;
+}
+
+.nav-button:hover{
+  background:#151515;
+  color:#fff;
+}
+
+.nav-button.active{
+  background:#fff;
+  color:#000;
+}
+
+.nav-icon{
+  width:23px;
+  text-align:center;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+}
+
+.main{
+  margin-left:255px;
+  width:calc(100% - 255px);
+  min-height:100vh;
+  padding:22px;
+}
+
+.mobile-topbar{
+  display:none;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.page-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.page-header h1{
+  font-size:32px;
+  letter-spacing:-1.5px;
+}
+
+.page-header p{
+  color:#777;
+  margin-top:6px;
+}
+
+.header-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
 
 .hero{
-  max-width:1200px;
-  margin:0 auto 18px;
-  background:#111;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(255,255,255,.08),transparent 30%),
+    #111;
   border:1px solid #292929;
   border-radius:25px;
-  padding:28px;
+  padding:30px;
+  margin-bottom:18px;
+  overflow:hidden;
 }
 
 .hero small{
@@ -230,73 +454,700 @@ select option{
 }
 
 .hero h2{
-  margin-top:8px;
-  font-size:28px;
+  margin-top:9px;
+  font-size:clamp(25px,4vw,36px);
+  letter-spacing:-1px;
 }
 
 .hero-idm{
-  margin-top:10px;
-  color:#888;
+  margin-top:11px;
+  color:#777;
   font-size:13px;
 }
 
-.grid{
-  max-width:1200px;
-  margin:auto;
+.stats-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.stat-card{
+  background:#101010;
+  border:1px solid #252525;
+  border-radius:18px;
+  padding:20px;
+}
+
+.stat-card small{
+  color:#666;
+}
+
+.stat-value{
+  font-size:28px;
+  font-weight:900;
+  margin-top:9px;
+}
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
   gap:17px;
 }
 
-.tile{
+.panel{
   background:#101010;
   border:1px solid #252525;
-  border-radius:22px;
-  padding:24px;
-  min-height:150px;
+  border-radius:20px;
+  padding:22px;
+}
+
+.panel-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:17px;
+}
+
+.panel-title h3{
+  font-size:18px;
+}
+
+.panel-title span{
+  color:#666;
+  font-size:12px;
+}
+
+.empty{
+  color:#666;
+  border:1px dashed #303030;
+  border-radius:13px;
+  padding:22px;
+  text-align:center;
+  font-size:13px;
+}
+
+/* =========================
+   SUBJECTS
+========================= */
+
+.subject-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.subject-card{
+  background:#101010;
+  border:1px solid #292929;
+  border-radius:18px;
+  padding:19px;
+  position:relative;
+  overflow:hidden;
+}
+
+.subject-color{
+  height:4px;
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  background:#fff;
+}
+
+.subject-card h3{
+  margin-top:7px;
+  margin-bottom:6px;
+}
+
+.subject-card p{
+  color:#777;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.subject-actions{
+  display:flex;
+  gap:7px;
+  margin-top:15px;
+}
+
+.progress{
+  height:7px;
+  border-radius:99px;
+  background:#242424;
+  overflow:hidden;
+  margin-top:14px;
+}
+
+.progress-bar{
+  height:100%;
+  background:#fff;
+  border-radius:99px;
+  width:0%;
+  transition:.3s;
+}
+
+/* =========================
+   TASKS
+========================= */
+
+.task-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.task{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  background:#151515;
+  border:1px solid #242424;
+  border-radius:13px;
+}
+
+.task-check{
+  width:20px;
+  height:20px;
+  accent-color:#fff;
+}
+
+.task-info{
+  flex:1;
+  min-width:0;
+}
+
+.task-info strong{
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.task-info small{
+  display:block;
+  color:#666;
+  margin-top:3px;
+}
+
+.task.completed strong{
+  text-decoration:line-through;
+  color:#666;
+}
+
+.task-actions{
+  display:flex;
+  gap:5px;
+}
+
+/* =========================
+   FOCUS
+========================= */
+
+.focus-container{
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:17px;
+}
+
+.timer-panel{
+  text-align:center;
+  padding:45px 25px;
+}
+
+.timer{
+  font-size:clamp(65px,12vw,125px);
+  font-weight:900;
+  letter-spacing:-6px;
+  line-height:1;
+  margin:25px 0;
+  font-variant-numeric:tabular-nums;
+}
+
+.timer-state{
+  color:#777;
+  margin-bottom:20px;
+}
+
+.timer-controls{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.duration-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+
+.duration{
+  background:#181818;
+  color:#aaa;
+  border:1px solid #292929;
+  padding:12px 5px;
+  border-radius:11px;
+}
+
+.duration.active{
+  background:#fff;
+  color:#000;
+}
+
+/* =========================
+   NOTEBOOKS
+========================= */
+
+.notebook-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.notebook{
+  min-height:170px;
+  background:linear-gradient(135deg,#151515,#0d0d0d);
+  border:1px solid #292929;
+  border-radius:18px;
+  padding:20px;
+  cursor:pointer;
   transition:.2s;
 }
 
-.tile:hover{
+.notebook:hover{
   transform:translateY(-3px);
   border-color:#555;
 }
 
-.icon{
-  font-size:28px;
-  margin-bottom:13px;
+.notebook-icon{
+  font-size:30px;
+  margin-bottom:22px;
 }
 
-.tile h3{
-  margin-bottom:7px;
+.notebook small{
+  color:#666;
 }
 
-.tile p{
+.notebook h3{
+  margin-top:5px;
+}
+
+/* =========================
+   NOTEBOOK EDITOR
+========================= */
+
+.notebook-editor{
+  max-width:950px;
+  margin:auto;
+}
+
+.paper{
+  min-height:600px;
+  background:#f3f3f3;
+  color:#111;
+  border-radius:5px;
+  padding:45px;
+  box-shadow:0 20px 70px rgba(0,0,0,.5);
+}
+
+.paper input,
+.paper textarea{
+  background:transparent;
+  color:#111;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+
+.paper-title{
+  font-size:30px;
+  font-weight:900;
+  border-bottom:2px solid #111!important;
+  margin-bottom:20px;
+}
+
+.paper-content{
+  min-height:450px;
+  line-height:1.8;
+}
+
+/* =========================
+   HISTORY
+========================= */
+
+.history-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.history-item{
+  background:#101010;
+  border:1px solid #292929;
+  border-radius:17px;
+  padding:19px;
+}
+
+.history-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+
+.history-head h3{
+  font-size:18px;
+}
+
+.history-head small{
+  color:#666;
+}
+
+.history-school{
   color:#888;
-  font-size:14px;
-  line-height:1.5;
+  margin-top:4px;
 }
 
-.status{
+.grades{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
   margin-top:15px;
-  padding:12px;
+}
+
+.grade{
+  background:#181818;
   border-radius:10px;
+  padding:10px;
+}
+
+.grade small{
+  display:block;
+  color:#666;
+}
+
+.grade strong{
+  display:block;
+  margin-top:3px;
+}
+
+/* =========================
+   SETTINGS
+========================= */
+
+.settings-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.setting-card{
+  background:#101010;
+  border:1px solid #292929;
+  border-radius:18px;
+  padding:20px;
+}
+
+.setting-card h3{
+  margin-bottom:6px;
+}
+
+.setting-card p{
+  color:#777;
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:16px;
+}
+
+/* =========================
+   PALETTES
+========================= */
+
+.palette-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:9px;
+}
+
+.palette{
+  height:80px;
+  border-radius:13px;
+  border:2px solid transparent;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+
+.palette.active{
+  border-color:#fff;
+}
+
+.palette span{
+  position:absolute;
+  bottom:7px;
+  left:8px;
+  color:#fff;
+  font-size:11px;
+  text-shadow:0 1px 5px #000;
+}
+
+/* =========================
+   IDM
+========================= */
+
+.idm-large{
+  text-align:center;
+  padding:45px 20px;
+}
+
+.idm-large .idm{
+  font-size:clamp(28px,6vw,55px);
+  margin:25px 0;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(8px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:100;
+}
+
+.modal-card{
+  width:min(520px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#101010;
+  border:1px solid #333;
+  border-radius:22px;
+  padding:25px;
+  box-shadow:0 30px 100px #000;
+}
+
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.close{
+  width:35px;
+  height:35px;
+  border-radius:10px;
+  background:#1c1c1c;
+  color:#aaa;
+  font-size:18px;
+}
+
+.modal-actions{
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+  margin-top:18px;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast-container{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:300;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.toast{
+  min-width:240px;
+  max-width:360px;
   background:#171717;
-  color:#999;
+  color:#fff;
+  border:1px solid #333;
+  border-radius:13px;
+  padding:13px 15px;
+  box-shadow:0 15px 50px #000;
+  animation:toastIn .2s ease;
   font-size:13px;
 }
 
-@media(max-width:750px){
-  .grid{
+@keyframes toastIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* =========================
+   CALCULATOR
+========================= */
+
+.calculator{
+  max-width:390px;
+  margin:auto;
+}
+
+.calc-display{
+  background:#080808;
+  border:1px solid #292929;
+  border-radius:16px;
+  padding:20px;
+  min-height:90px;
+  text-align:right;
+  font-size:32px;
+  font-weight:800;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+
+.calc-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+
+.calc-btn{
+  height:60px;
+  border-radius:13px;
+  background:#181818;
+  color:#fff;
+  border:1px solid #252525;
+  font-size:18px;
+}
+
+.calc-btn.operator{
+  background:#262626;
+}
+
+.calc-btn.equal{
+  background:#fff;
+  color:#000;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1000px){
+  .stats-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .subject-grid,
+  .notebook-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .dashboard-grid,
+  .focus-container{
     grid-template-columns:1fr;
   }
 
-  .profile{
-    display:none;
+  .palette-grid{
+    grid-template-columns:repeat(4,1fr);
+  }
+}
+
+@media(max-width:750px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+    box-shadow:20px 0 50px #000;
   }
 
-  .dashboard{
-    padding:15px;
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+    padding:75px 14px 20px;
+  }
+
+  .mobile-topbar{
+    display:flex;
+    position:fixed;
+    left:0;
+    right:0;
+    top:0;
+    height:60px;
+    z-index:40;
+    background:rgba(8,8,8,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #222;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 15px;
+  }
+
+  .mobile-menu{
+    width:40px;
+    height:40px;
+    background:#181818;
+    color:#fff;
+    border-radius:10px;
+    font-size:20px;
+  }
+
+  .mobile-brand{
+    font-weight:900;
+    letter-spacing:2px;
+  }
+
+  .page-header{
+    flex-direction:column;
+  }
+
+  .stats-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .subject-grid,
+  .notebook-grid,
+  .settings-grid{
+    grid-template-columns:1fr;
+  }
+
+  .grades{
+    grid-template-columns:1fr;
+  }
+
+  .palette-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .hero{
+    padding:22px;
+  }
+
+  .timer-panel{
+    padding:30px 15px;
+  }
+
+  .paper{
+    padding:25px 18px;
+    min-height:500px;
   }
 
   .country-row{
@@ -307,12 +1158,45 @@ select option{
     height:50px;
   }
 }
+
+@media(max-width:450px){
+  .screen{
+    padding:15px;
+  }
+
+  .card{
+    padding:22px;
+  }
+
+  .stats-grid{
+    grid-template-columns:1fr;
+  }
+
+  .duration-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .palette-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .page-header h1{
+    font-size:27px;
+  }
+
+  .timer{
+    font-size:62px;
+    letter-spacing:-3px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- ================= WELCOME ================= -->
+<!-- =========================================================
+     WELCOME
+========================================================= -->
 
 <section id="welcome" class="screen">
   <div class="welcome">
@@ -349,7 +1233,9 @@ select option{
 </section>
 
 
-<!-- ================= REGISTER ================= -->
+<!-- =========================================================
+     REGISTER
+========================================================= -->
 
 <section id="register" class="screen hidden">
 
@@ -361,24 +1247,31 @@ select option{
       Construye tu identidad académica dentro de Black Method.
     </p>
 
-    <input
-      id="regName"
-      type="text"
-      placeholder="Nombre completo"
-    >
+    <div class="form-group">
+      <input
+        id="regName"
+        type="text"
+        placeholder="Nombre completo"
+        autocomplete="name"
+      >
+    </div>
 
-    <input
-      id="regSchool"
-      type="text"
-      placeholder="Colegio / Universidad"
-    >
+    <div class="form-group">
+      <input
+        id="regSchool"
+        type="text"
+        placeholder="Colegio / Universidad"
+      >
+    </div>
 
-    <select id="regLevel">
-      <option value="">Nivel educativo</option>
-      <option value="Primaria">Primaria</option>
-      <option value="Secundaria">Secundaria</option>
-      <option value="Universidad">Universidad</option>
-    </select>
+    <div class="form-group">
+      <select id="regLevel">
+        <option value="">Nivel educativo</option>
+        <option value="Primaria">Primaria</option>
+        <option value="Secundaria">Secundaria</option>
+        <option value="Universidad">Universidad</option>
+      </select>
+    </div>
 
     <div class="country-row">
 
@@ -392,27 +1285,36 @@ select option{
 
     </div>
 
-    <select id="regScale">
-      <option value="">Escala de calificaciones</option>
-      <option value="0/100">0 / 100</option>
-      <option value="0/20">0 / 20</option>
-      <option value="0/10">0 / 10</option>
-      <option value="4.00">GPA 4.00</option>
-    </select>
+    <div class="form-group">
+      <select id="regScale">
+        <option value="">Escala de calificaciones</option>
+        <option value="0/100">0 / 100</option>
+        <option value="0/20">0 / 20</option>
+        <option value="0/10">0 / 10</option>
+        <option value="4.00">GPA 4.00</option>
+      </select>
+    </div>
 
-    <input
-      id="regEmail"
-      type="email"
-      placeholder="Correo electrónico"
-    >
+    <div class="form-group">
+      <input
+        id="regEmail"
+        type="email"
+        placeholder="Correo electrónico"
+        autocomplete="email"
+      >
+    </div>
 
-    <input
-      id="regPassword"
-      type="password"
-      placeholder="Contraseña"
-    >
+    <div class="form-group">
+      <input
+        id="regPassword"
+        type="password"
+        placeholder="Contraseña"
+        autocomplete="new-password"
+      >
+    </div>
 
     <button
+      id="registerButton"
       class="btn primary"
       onclick="createAccount()"
     >
@@ -433,7 +1335,9 @@ select option{
 </section>
 
 
-<!-- ================= LOGIN ================= -->
+<!-- =========================================================
+     LOGIN
+========================================================= -->
 
 <section id="login" class="screen hidden">
 
@@ -445,19 +1349,26 @@ select option{
       Entra nuevamente a tu espacio Black Method.
     </p>
 
-    <input
-      id="loginEmail"
-      type="email"
-      placeholder="Correo electrónico"
-    >
+    <div class="form-group">
+      <input
+        id="loginEmail"
+        type="email"
+        placeholder="Correo electrónico"
+        autocomplete="email"
+      >
+    </div>
 
-    <input
-      id="loginPassword"
-      type="password"
-      placeholder="Contraseña"
-    >
+    <div class="form-group">
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Contraseña"
+        autocomplete="current-password"
+      >
+    </div>
 
     <button
+      id="loginButton"
       class="btn primary"
       onclick="login()"
     >
@@ -478,228 +1389,1365 @@ select option{
 </section>
 
 
-<!-- ================= DASHBOARD ================= -->
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
 
-<section id="dashboard" class="dashboard hidden">
+<div id="app" class="hidden">
 
-  <div class="topbar">
+  <div class="app-shell">
 
-    <div class="brand">
-      BLACK METHOD
+    <!-- SIDEBAR -->
+
+    <aside id="sidebar" class="sidebar">
+
+      <div class="sidebar-brand">
+        <strong>BLACK METHOD</strong>
+        <small>STUDY SYSTEM</small>
+      </div>
+
+      <nav class="nav">
+
+        <button
+          class="nav-button active"
+          data-page="dashboardPage"
+          onclick="navigate('dashboardPage',this)"
+        >
+          <span class="nav-icon">⌂</span>
+          Dashboard
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="subjectsPage"
+          onclick="navigate('subjectsPage',this)"
+        >
+          <span class="nav-icon">📚</span>
+          Materias
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="focusPage"
+          onclick="navigate('focusPage',this)"
+        >
+          <span class="nav-icon">⏱</span>
+          Focus Mode
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="notebooksPage"
+          onclick="navigate('notebooksPage',this)"
+        >
+          <span class="nav-icon">📓</span>
+          Cuadernos
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="historyPage"
+          onclick="navigate('historyPage',this)"
+        >
+          <span class="nav-icon">🎓</span>
+          Historial
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="idmPage"
+          onclick="navigate('idmPage',this)"
+        >
+          <span class="nav-icon">🆔</span>
+          Mi IDM
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="calculatorPage"
+          onclick="navigate('calculatorPage',this)"
+        >
+          <span class="nav-icon">🧮</span>
+          Calculadora
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="palettePage"
+          onclick="navigate('palettePage',this)"
+        >
+          <span class="nav-icon">🎨</span>
+          Paletas
+        </button>
+
+        <button
+          class="nav-button"
+          data-page="settingsPage"
+          onclick="navigate('settingsPage',this)"
+        >
+          <span class="nav-icon">⚙</span>
+          Configuración
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <button
+          class="nav-button"
+          onclick="logout()"
+        >
+          <span class="nav-icon">↪</span>
+          Cerrar sesión
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- MOBILE TOPBAR -->
+
+    <div class="mobile-topbar">
+
+      <button
+        class="mobile-menu"
+        onclick="toggleSidebar()"
+      >
+        ☰
+      </button>
+
+      <div class="mobile-brand">
+        BLACK METHOD
+      </div>
+
+      <div style="width:40px"></div>
+
     </div>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+      <!-- =====================================================
+           DASHBOARD
+      ====================================================== -->
+
+      <section id="dashboardPage" class="page app-page">
+
+        <div class="hero">
+
+          <small>MÁGICO DASHBOARD</small>
+
+          <h2 id="welcomeName">
+            Bienvenido a Black Method 🖤
+          </h2>
+
+          <div
+            class="hero-idm"
+            id="dashboardIDM"
+          >
+            IDM: —
+          </div>
+
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <small>Materias</small>
+            <div
+              class="stat-value"
+              id="statSubjects"
+            >
+              0
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <small>Tareas</small>
+            <div
+              class="stat-value"
+              id="statTasks"
+            >
+              0
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <small>Completadas</small>
+            <div
+              class="stat-value"
+              id="statCompleted"
+            >
+              0
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <small>Minutos Focus</small>
+            <div
+              class="stat-value"
+              id="statFocus"
+            >
+              0
+            </div>
+          </div>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="panel">
+
+            <div class="panel-title">
+              <h3>Actividad reciente</h3>
+
+              <button
+                class="btn secondary small-btn"
+                onclick="navigate('focusPage')"
+              >
+                Focus
+              </button>
+            </div>
+
+            <div
+              id="recentActivity"
+              class="empty"
+            >
+              Todavía no hay actividad registrada.
+            </div>
+
+          </div>
+
+          <div class="panel">
+
+            <div class="panel-title">
+              <h3>Acciones rápidas</h3>
+            </div>
+
+            <div class="buttons" style="margin-top:0;justify-content:stretch">
+
+              <button
+                class="btn primary"
+                style="width:100%"
+                onclick="openSubjectModal()"
+              >
+                + Materia
+              </button>
+
+              <button
+                class="btn secondary"
+                style="width:100%"
+                onclick="openNotebookModal()"
+              >
+                + Cuaderno
+              </button>
+
+              <button
+                class="btn secondary"
+                style="width:100%"
+                onclick="navigate('focusPage')"
+              >
+                Iniciar Focus
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           SUBJECTS
+      ====================================================== -->
+
+      <section id="subjectsPage" class="page app-page hidden">
+
+        <div class="page-header">
+
+          <div>
+            <h1>Materias</h1>
+            <p>Organiza tus materias y tareas.</p>
+          </div>
+
+          <div class="header-actions">
+
+            <button
+              class="btn primary"
+              onclick="openSubjectModal()"
+            >
+              + Crear materia
+            </button>
+
+          </div>
+
+        </div>
+
+        <div
+          id="subjectsContainer"
+          class="subject-grid"
+        ></div>
+
+      </section>
+
+
+      <!-- =====================================================
+           FOCUS
+      ====================================================== -->
+
+      <section id="focusPage" class="page app-page hidden">
+
+        <div class="page-header">
+
+          <div>
+            <h1>Focus Mode</h1>
+            <p>Concéntrate y registra tu tiempo de estudio.</p>
+          </div>
+
+        </div>
+
+        <div class="focus-container">
+
+          <div class="panel timer-panel">
+
+            <div
+              id="focusSubjectLabel"
+              style="color:#777"
+            >
+              Selecciona una materia
+            </div>
+
+            <div
+              id="timer"
+              class="timer"
+            >
+              15:00
+            </div>
+
+            <div
+              id="timerState"
+              class="timer-state"
+            >
+              Preparado para estudiar
+            </div>
+
+            <div class="timer-controls">
+
+              <button
+                class="btn primary"
+                id="startFocusButton"
+                onclick="startFocus()"
+              >
+                Iniciar
+              </button>
+
+              <button
+                class="btn secondary"
+                onclick="pauseFocus()"
+              >
+                Pausar
+              </button>
+
+              <button
+                class="btn secondary"
+                onclick="resetFocus()"
+              >
+                Reiniciar
+              </button>
+
+            </div>
+
+            <div class="duration-grid">
+
+              <button
+                class="duration active"
+                data-minutes="15"
+                onclick="setFocusDuration(15,this)"
+              >
+                15 min
+              </button>
+
+              <button
+                class="duration"
+                data-minutes="30"
+                onclick="setFocusDuration(30,this)"
+              >
+                30 min
+              </button>
+
+              <button
+                class="duration"
+                data-minutes="45"
+                onclick="setFocusDuration(45,this)"
+              >
+                45 min
+              </button>
+
+              <button
+                class="duration"
+                data-minutes="60"
+                onclick="setFocusDuration(60,this)"
+              >
+                60 min
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="panel">
+
+            <div class="panel-title">
+              <h3>Materia</h3>
+            </div>
+
+            <select id="focusSubject">
+              <option value="">Selecciona una materia</option>
+            </select>
+
+            <div
+              class="panel-title"
+              style="margin-top:25px"
+            >
+              <h3>Sesiones</h3>
+            </div>
+
+            <div
+              id="focusHistory"
+              class="empty"
+            >
+              No hay sesiones todavía.
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           NOTEBOOKS
+      ====================================================== -->
+
+      <section id="notebooksPage" class="page app-page hidden">
+
+        <div class="page-header">
+
+          <div>
+            <h1>Cuadernos</h1>
+            <p>Tu espacio digital para escribir y guardar apuntes.</p>
+          </div>
+
+          <button
+            class="btn primary"
+            onclick="openNotebookModal()"
+          >
+            + Crear cuaderno
+          </button>
+
+        </div>
+
+        <div
+          id="notebooksContainer"
+          class="notebook-grid"
+        ></div>
+
+      </section>
+
+
+      <!-- =====================================================
+           NOTEBOOK EDITOR
+      ====================================================== -->
+
+      <section
+        id="notebookEditorPage"
+        class="page app-page hidden"
+      >
+
+        <div class="page-header">
+
+          <div>
+            <h1 id="editorNotebookName">
+              Cuaderno
+            </h1>
+
+            <p>
+              Los cambios se guardan automáticamente.
+            </p>
+          </div>
+
+          <div class="header-actions">
+
+            <button
+              class="btn secondary"
+              onclick="saveNotebook()"
+            >
+              Guardar
+            </button>
+
+            <button
+              class="btn secondary"
+              onclick="navigate('notebooksPage')"
+            >
+              ← Volver
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="notebook-editor">
+
+          <div class="paper">
+
+            <input
+              id="paperTitle"
+              class="paper-title"
+              placeholder="Título del cuaderno"
+              oninput="markNotebookChanged()"
+            >
+
+            <textarea
+              id="paperContent"
+              class="paper-content"
+              placeholder="Comienza a escribir..."
+              oninput="markNotebookChanged()"
+            ></textarea>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           HISTORY
+      ====================================================== -->
+
+      <section id="historyPage" class="page app-page hidden">
+
+        <div class="page-header">
+
+          <div>
+            <h1>Historial académico</h1>
+            <p>Conserva tus años académicos y calificaciones.</p>
+          </div>
+
+          <button
+            class="btn primary"
+            onclick="openHistoryModal()"
+          >
+            + Agregar año
+          </button>
+
+        </div>
+
+        <div
+          id="historyContainer"
+          class="history-list"
+        ></div>
+
+      </section>
+
+
+      <!-- =====================================================
+           IDM
+      ====================================================== -->
+
+      <section id="idmPage" class="page app-page hidden">
+
+        <div class="panel idm-large">
+
+          <small style="color:#666;letter-spacing:3px">
+            IDENTITY DOCUMENT METHOD
+          </small>
+
+          <div
+            id="largeIDM"
+            class="idm"
+          >
+            —
+          </div>
+
+          <p style="color:#777;max-width:600px;margin:auto;line-height:1.7">
+            Tu IDM identifica tu espacio académico dentro de
+            Black Method.
+          </p>
+
+          <div class="buttons">
+
+            <button
+              class="btn secondary"
+              onclick="copyIDM()"
+            >
+              Copiar IDM
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           CALCULATOR
+      ====================================================== -->
+
+      <section id="calculatorPage" class="page app-page hidden">
+
+        <div class="page-header">
+
+          <div>
+            <h1>Calculadora</h1>
+            <p>Calculadora integrada de Black Method.</p>
+          </div>
+
+        </div>
+
+        <div class="panel calculator">
+
+          <div
+            id="calcDisplay"
+            class="calc-display"
+          >
+            0
+          </div>
+
+          <div class="calc-grid">
+
+            <button class="calc-btn operator" onclick="calcClear()">AC</button>
+            <button class="calc-btn operator" onclick="calcDelete()">⌫</button>
+            <button class="calc-btn operator" onclick="calcInput('%')">%</button>
+            <button class="calc-btn operator" onclick="calcInput('/')">÷</button>
+
+            <button class="calc-btn" onclick="calcInput('7')">7</button>
+            <button class="calc-btn" onclick="calcInput('8')">8</button>
+            <button class="calc-btn" onclick="calcInput('9')">9</button>
+            <button class="calc-btn operator" onclick="calcInput('*')">×</button>
+
+            <button class="calc-btn" onclick="calcInput('4')">4</button>
+            <button class="calc-btn" onclick="calcInput('5')">5</button>
+            <button class="calc-btn" onclick="calcInput('6')">6</button>
+            <button class="calc-btn operator" onclick="calcInput('-')">−</button>
+
+            <button class="calc-btn" onclick="calcInput('1')">1</button>
+            <button class="calc-btn" onclick="calcInput('2')">2</button>
+            <button class="calc-btn" onclick="calcInput('3')">3</button>
+            <button class="calc-btn operator" onclick="calcInput('+')">+</button>
+
+            <button
+              class="calc-btn"
+              style="grid-column:span 2"
+              onclick="calcInput('0')"
+            >
+              0
+            </button>
+
+            <button class="calc-btn" onclick="calcInput('.')">.</button>
+
+            <button
+              class="calc-btn equal"
+              onclick="calcResult()"
+            >
+              =
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           PALETTES
+      ====================================================== -->
+
+      <section id="palettePage" class="page app-page hidden">
+
+        <div class="page-header">
+
+          <div>
+            <h1>Paletas</h1>
+            <p>Personaliza el aspecto de Black Method.</p>
+          </div>
+
+        </div>
+
+        <div
+          id="paletteGrid"
+          class="palette-grid"
+        ></div>
+
+      </section>
+
+
+      <!-- =====================================================
+           SETTINGS
+      ====================================================== -->
+
+      <section id="settingsPage" class="page app-page hidden">
+
+        <div class="page-header">
+
+          <div>
+            <h1>Configuración</h1>
+            <p>Administra tu perfil y preferencias.</p>
+          </div>
+
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="setting-card">
+
+            <h3>Perfil</h3>
+
+            <p>
+              Información principal de tu cuenta.
+            </p>
+
+            <input
+              id="settingsName"
+              placeholder="Nombre"
+            >
+
+            <input
+              id="settingsSchool"
+              placeholder="Colegio / Universidad"
+            >
+
+            <button
+              class="btn primary"
+              onclick="saveProfileSettings()"
+            >
+              Guardar perfil
+            </button>
+
+          </div>
+
+          <div class="setting-card">
+
+            <h3>Preferencias</h3>
+
+            <p>
+              Configuración local de la aplicación.
+            </p>
+
+            <select id="settingsLanguage">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+
+            <select id="settingsScale">
+              <option value="0/100">0 / 100</option>
+              <option value="0/20">0 / 20</option>
+              <option value="0/10">0 / 10</option>
+              <option value="4.00">GPA 4.00</option>
+            </select>
+
+            <button
+              class="btn primary"
+              onclick="savePreferences()"
+            >
+              Guardar preferencias
+            </button>
+
+          </div>
+
+          <div class="setting-card">
+
+            <h3>Servidor</h3>
+
+            <p>
+              Comprueba la conexión con el backend.
+            </p>
+
+            <button
+              class="btn secondary"
+              onclick="testBackend()"
+            >
+              Comprobar conexión
+            </button>
+
+            <div
+              id="backendStatus"
+              class="status hidden"
+            ></div>
+
+          </div>
+
+          <div class="setting-card">
+
+            <h3>Sesión</h3>
+
+            <p>
+              Puedes cerrar tu sesión de Black Method desde aquí.
+            </p>
+
+            <button
+              class="btn danger"
+              onclick="logout()"
+            >
+              Cerrar sesión
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     SUBJECT MODAL
+========================================================= -->
+
+div id="subjectModal" class="modal hidden">
+
+  <div class="modal-card">
+
+    <div class="modal-head">
+
+      <h2 id="subjectModalTitle">
+        Crear materia
+      </h2>
+
+      <button
+        class="close"
+        onclick="closeModal('subjectModal')"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <input
+      id="subjectName"
+      placeholder="Nombre de la materia"
+    >
+
+    <select id="subjectMode">
+      <option value="normal">Modo normal</option>
+      <option value="units">Modo unidades</option>
+    </select>
+
+    <input
+      id="subjectColor"
+      type="color"
+      value="#ffffff"
+      style="height:52px;padding:5px"
+    >
 
     <div
-      class="profile"
-      id="profileText"
-    >
-      Estudiante
+      id="subjectModalStatus"
+      class="status hidden"
+    ></div>
+
+    <div class="modal-actions">
+
+      <button
+        class="btn secondary"
+        onclick="closeModal('subjectModal')"
+      >
+        Cancelar
+      </button>
+
+      <button
+        class="btn primary"
+        onclick="saveSubject()"
+      >
+        Guardar
+      </button>
+
     </div>
 
   </div>
 
-  <div class="hero">
+</div>
 
-    <small>MÁGICO DASHBOARD</small>
 
-    <h2 id="welcomeName">
-      Bienvenido a Black Method 🖤
-    </h2>
+<!-- =========================================================
+     TASK MODAL
+========================================================= -->
+
+<div id="taskModal" class="modal hidden">
+
+  <div class="modal-card">
+
+    <div class="modal-head">
+
+      <h2>
+        Nueva tarea
+      </h2>
+
+      <button
+        class="close"
+        onclick="closeModal('taskModal')"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <input
+      id="taskName"
+      placeholder="Nombre de la tarea"
+    >
+
+    <input
+      id="taskGrade"
+      type="number"
+      min="0"
+      placeholder="Nota"
+    >
+
+    <input
+      id="taskMaxGrade"
+      type="number"
+      min="1"
+      placeholder="Nota máxima"
+    >
 
     <div
-      class="hero-idm"
-      id="dashboardIDM"
+      id="taskModalStatus"
+      class="status hidden"
+    ></div>
+
+    <div class="modal-actions">
+
+      <button
+        class="btn secondary"
+        onclick="closeModal('taskModal')"
+      >
+        Cancelar
+      </button>
+
+      <button
+        class="btn primary"
+        onclick="saveTask()"
+      >
+        Guardar tarea
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     NOTEBOOK MODAL
+========================================================= -->
+
+<div id="notebookModal" class="modal hidden">
+
+  <div class="modal-card">
+
+    <div class="modal-head">
+
+      <h2>
+        Crear cuaderno
+      </h2>
+
+      <button
+        class="close"
+        onclick="closeModal('notebookModal')"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <input
+      id="notebookName"
+      placeholder="Nombre del cuaderno"
     >
-      IDM: —
+
+    <select id="notebookSubject">
+      <option value="">Sin materia</option>
+    </select>
+
+    <div
+      id="notebookModalStatus"
+      class="status hidden"
+    ></div>
+
+    <div class="modal-actions">
+
+      <button
+        class="btn secondary"
+        onclick="closeModal('notebookModal')"
+      >
+        Cancelar
+      </button>
+
+      <button
+        class="btn primary"
+        onclick="saveNotebookNew()"
+      >
+        Crear
+      </button>
+
     </div>
 
   </div>
 
-  <div class="grid">
+</div>
 
-    <div class="tile">
-      <div class="icon">📚</div>
-      <h3>Materias</h3>
-      <p>
-        Organiza materias, unidades, tareas,
-        actividades y calificaciones.
-      </p>
+
+<!-- =========================================================
+     HISTORY MODAL
+========================================================= -->
+
+<div id="historyModal" class="modal hidden">
+
+  <div class="modal-card">
+
+    <div class="modal-head">
+
+      <h2>
+        Año académico
+      </h2>
+
+      <button
+        class="close"
+        onclick="closeModal('historyModal')"
+      >
+        ×
+      </button>
+
     </div>
 
-    <div class="tile">
-      <div class="icon">⏱️</div>
-      <h3>Focus Mode</h3>
-      <p>
-        Estudia con sesiones de concentración
-        y registra tu tiempo.
-      </p>
-    </div>
+    <input
+      id="historyYear"
+      placeholder="Ej. Primer año secundaria"
+    >
 
-    <div class="tile">
-      <div class="icon">📓</div>
-      <h3>Cuadernos</h3>
-      <p>
-        Crea cuadernos digitales para tus materias.
-      </p>
-    </div>
+    <input
+      id="historySchool"
+      placeholder="Institución"
+    >
 
-    <div class="tile">
-      <div class="icon">📊</div>
-      <h3>Progreso</h3>
-      <p>
-        Observa tu progreso académico.
-      </p>
-    </div>
+    <input
+      id="historyGPA"
+      placeholder="GPA"
+    >
 
-    <div class="tile">
-      <div class="icon">🎓</div>
-      <h3>Historial académico</h3>
-      <p>
-        Conserva años escolares,
-        colegios, materias y calificaciones.
-      </p>
-    </div>
+    <textarea
+      id="historyGrades"
+      placeholder="Materias y calificaciones. Ejemplo:
+Matemáticas — 95/100
+Lengua — 100/100
+Cívica — 98/100"
+    ></textarea>
 
-    <div class="tile">
-      <div class="icon">🧮</div>
-      <h3>Calculadora</h3>
-      <p>
-        Calculadora integrada dentro de Black Method.
-      </p>
-    </div>
+    <div
+      id="historyModalStatus"
+      class="status hidden"
+    ></div>
 
-    <div class="tile">
-      <div class="icon">🆔</div>
-      <h3>Mi IDM</h3>
-      <p id="idmTile">
-        IDM: —
-      </p>
-    </div>
+    <div class="modal-actions">
 
-    <div class="tile">
-      <div class="icon">🎨</div>
-      <h3>Paletas</h3>
-      <p>
-        Personaliza la apariencia de Black Method.
-      </p>
-    </div>
+      <button
+        class="btn secondary"
+        onclick="closeModal('historyModal')"
+      >
+        Cancelar
+      </button>
 
-    <div class="tile">
-      <div class="icon">⚙️</div>
-      <h3>Configuración</h3>
-      <p>
-        Perfil, idioma, país y preferencias.
-      </p>
+      <button
+        class="btn primary"
+        onclick="saveHistory()"
+      >
+        Guardar
+      </button>
+
     </div>
 
   </div>
 
-</section>
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+  id="toastContainer"
+  class="toast-container"
+></div>
 
 
 <script>
 
-/* ==================================================
-   IMPORTANTE:
-   ESTA ES LA URL DE NUESTRO BACKEND DE RENDER
-================================================== */
+/* =========================================================
+   BLACK METHOD FRONTEND
+========================================================= */
 
-const BACKEND_URL =
-  "https://black-method.onrender.com";
-
+const BACKEND_URL = "https://black-method.onrender.com";
 
 let currentUser = null;
 
+let state = {
+  subjects: [],
+  notebooks: [],
+  focusSessions: [],
+  academicHistory: [],
+  tasks: [],
+  settings: {
+    language: "es",
+    palette: "Black"
+  }
+};
 
-/* ==================================================
-   NAVEGACIÓN
-================================================== */
+let editingSubjectId = null;
+let currentNotebookId = null;
+let focusTimer = null;
+let focusDuration = 15 * 60;
+let focusRemaining = 15 * 60;
+let focusRunning = false;
+let focusPaused = false;
+let focusStartedAt = null;
+let focusSubjectId = null;
+let autoSaveTimer = null;
 
-function hideAll(){
+let calcExpression = "";
 
-  document
-    .getElementById("welcome")
-    .classList.add("hidden");
 
-  document
-    .getElementById("register")
-    .classList.add("hidden");
+/* =========================================================
+   UTILS
+========================================================= */
 
-  document
-    .getElementById("login")
-    .classList.add("hidden");
-
-  document
-    .getElementById("dashboard")
-    .classList.add("hidden");
+function $(id){
+  return document.getElementById(id);
 }
 
+function escapeHTML(value){
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function toast(message){
+  const container = $("toastContainer");
+
+  const element = document.createElement("div");
+  element.className = "toast";
+  element.textContent = message;
+
+  container.appendChild(element);
+
+  setTimeout(() => {
+    element.remove();
+  },3500);
+}
+
+function showStatus(id,message,type=""){
+  const element = $(id);
+
+  if(!element) return;
+
+  element.textContent = message;
+  element.classList.remove("hidden","success","error","warning");
+
+  if(type){
+    element.classList.add(type);
+  }
+}
+
+function hideStatus(id){
+  const element = $(id);
+
+  if(element){
+    element.classList.add("hidden");
+  }
+}
+
+async function api(path,options={}){
+  const response = await fetch(
+    BACKEND_URL + path,
+    {
+      ...options,
+      headers:{
+        "Content-Type":"application/json",
+        ...(options.headers || {})
+      }
+    }
+  );
+
+  let data = {};
+
+  try{
+    data = await response.json();
+  }catch{
+    data = {};
+  }
+
+  if(!response.ok){
+    throw new Error(
+      data.message ||
+      `Error ${response.status}`
+    );
+  }
+
+  return data;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function hideAuthScreens(){
+  $("welcome").classList.add("hidden");
+  $("register").classList.add("hidden");
+  $("login").classList.add("hidden");
+}
 
 function showWelcome(){
-
-  hideAll();
-
-  document
-    .getElementById("welcome")
-    .classList.remove("hidden");
+  $("app").classList.add("hidden");
+  hideAuthScreens();
+  $("welcome").classList.remove("hidden");
 }
 
-
 function showRegister(){
-
-  hideAll();
-
-  document
-    .getElementById("register")
-    .classList.remove("hidden");
-
+  $("app").classList.add("hidden");
+  hideAuthScreens();
+  $("register").classList.remove("hidden");
   loadCountries();
 }
 
-
 function showLogin(){
+  $("app").classList.add("hidden");
+  hideAuthScreens();
+  $("login").classList.remove("hidden");
+}
 
-  hideAll();
+function navigate(pageId,button=null){
 
-  document
-    .getElementById("login")
-    .classList.remove("hidden");
+  document.querySelectorAll(".app-page")
+    .forEach(page => {
+      page.classList.add("hidden");
+    });
+
+  const page = $(pageId);
+
+  if(!page){
+    return;
+  }
+
+  page.classList.remove("hidden");
+
+  document.querySelectorAll(".nav-button[data-page]")
+    .forEach(item => {
+      item.classList.remove("active");
+    });
+
+  if(button){
+    button.classList.add("active");
+  }else{
+    const matching = document.querySelector(
+      `.nav-button[data-page="${pageId}"]`
+    );
+
+    if(matching){
+      matching.classList.add("active");
+    }
+  }
+
+  closeSidebar();
+
+  if(pageId === "dashboardPage"){
+    renderDashboard();
+  }
+
+  if(pageId === "subjectsPage"){
+    renderSubjects();
+  }
+
+  if(pageId === "focusPage"){
+    renderFocus();
+  }
+
+  if(pageId === "notebooksPage"){
+    renderNotebooks();
+  }
+
+  if(pageId === "historyPage"){
+    renderHistory();
+  }
+
+  if(pageId === "idmPage"){
+    renderIDM();
+  }
+
+  if(pageId === "palettePage"){
+    renderPalettes();
+  }
+
+  if(pageId === "settingsPage"){
+    renderSettings();
+  }
+}
+
+function toggleSidebar(){
+  $("sidebar").classList.toggle("open");
+}
+
+function closeSidebar(){
+  $("sidebar").classList.remove("open");
 }
 
 
-/* ==================================================
-   CARGAR PAÍSES
-================================================== */
+/* =========================================================
+   COUNTRIES
+========================================================= */
 
 async function loadCountries(){
 
-  const countrySelect =
-    document.getElementById("regCountry");
+  const select = $("regCountry");
 
-  if(countrySelect.options.length > 1){
+  if(select.options.length > 1){
     return;
   }
 
   try{
 
-    const response =
-      await fetch(
-        BACKEND_URL + "/api/countries"
-      );
+    const data = await api("/api/countries");
 
-    const countries =
-      await response.json();
-
-    Object.keys(countries)
-      .sort()
+    Object.keys(data)
+      .sort((a,b) => a.localeCompare(b,"es"))
       .forEach(country => {
 
         const option =
           document.createElement("option");
 
         option.value = country;
-        option.textContent = country;
+        option.textContent =
+          `${country} (+${data[country]})`;
 
-        countrySelect.appendChild(option);
+        select.appendChild(option);
 
       });
 
@@ -709,79 +2757,50 @@ async function loadCountries(){
 
     showStatus(
       "registerStatus",
-      "No se pudieron cargar los países."
+      "No se pudieron cargar los países. Comprueba que el backend esté funcionando.",
+      "error"
     );
 
   }
 }
 
-
-/* ==================================================
-   PREFIJO
-================================================== */
-
 async function updatePrefix(){
 
-  const country =
-    document.getElementById("regCountry").value;
-
-  const prefix =
-    document.getElementById("prefix");
+  const country = $("regCountry").value;
 
   if(!country){
-
-    prefix.textContent = "+--";
-
+    $("prefix").textContent = "+--";
     return;
   }
 
   try{
 
-    const response =
-      await fetch(
-        BACKEND_URL + "/api/countries"
-      );
+    const countries = await api("/api/countries");
 
-    const countries =
-      await response.json();
-
-    prefix.textContent =
+    $("prefix").textContent =
       "+" + countries[country];
 
   }catch(error){
 
-    prefix.textContent = "+--";
+    $("prefix").textContent = "+--";
 
   }
 }
 
 
-/* ==================================================
-   REGISTRO
-================================================== */
+/* =========================================================
+   REGISTER
+========================================================= */
 
 async function createAccount(){
 
-  const name =
-    document.getElementById("regName").value.trim();
-
-  const school =
-    document.getElementById("regSchool").value.trim();
-
-  const level =
-    document.getElementById("regLevel").value;
-
-  const country =
-    document.getElementById("regCountry").value;
-
-  const gradeScale =
-    document.getElementById("regScale").value;
-
-  const email =
-    document.getElementById("regEmail").value.trim();
-
-  const password =
-    document.getElementById("regPassword").value;
+  const name = $("regName").value.trim();
+  const school = $("regSchool").value.trim();
+  const level = $("regLevel").value;
+  const country = $("regCountry").value;
+  const gradeScale = $("regScale").value;
+  const email = $("regEmail").value.trim();
+  const password = $("regPassword").value;
 
   if(
     !name ||
@@ -792,14 +2811,27 @@ async function createAccount(){
     !email ||
     !password
   ){
-
     showStatus(
       "registerStatus",
-      "Completa todos los campos."
+      "Completa todos los campos.",
+      "error"
     );
-
     return;
   }
+
+  if(password.length < 6){
+    showStatus(
+      "registerStatus",
+      "La contraseña debe tener al menos 6 caracteres.",
+      "error"
+    );
+    return;
+  }
+
+  const button = $("registerButton");
+
+  button.disabled = true;
+  button.textContent = "Creando...";
 
   showStatus(
     "registerStatus",
@@ -808,53 +2840,47 @@ async function createAccount(){
 
   try{
 
-    const response =
-      await fetch(
-        BACKEND_URL + "/api/register",
-        {
-          method:"POST",
-
-          headers:{
-            "Content-Type":
-              "application/json"
-          },
-
-          body:JSON.stringify({
-
-            name,
-            school,
-            level,
-            country,
-            gradeScale,
-            email,
-            password
-
-          })
-        }
-      );
-
-    const data =
-      await response.json();
-
-    if(!response.ok){
-
-      showStatus(
-        "registerStatus",
-        data.message ||
-        "No se pudo crear la cuenta."
-      );
-
-      return;
-    }
+    const data = await api(
+      "/api/register",
+      {
+        method:"POST",
+        body:JSON.stringify({
+          name,
+          school,
+          level,
+          country,
+          gradeScale,
+          email,
+          password
+        })
+      }
+    );
 
     currentUser = data.user;
+
+    hydrateStateFromUser(currentUser);
 
     localStorage.setItem(
       "blackMethodUser",
       JSON.stringify(currentUser)
     );
 
-    openDashboard();
+    localStorage.setItem(
+      "blackMethodState_" + currentUser.id,
+      JSON.stringify(state)
+    );
+
+    showStatus(
+      "registerStatus",
+      "Cuenta creada correctamente.",
+      "success"
+    );
+
+    toast("Cuenta creada correctamente 🖤");
+
+    setTimeout(() => {
+      openApp();
+    },500);
 
   }catch(error){
 
@@ -862,39 +2888,44 @@ async function createAccount(){
 
     showStatus(
       "registerStatus",
-      "No se pudo conectar con Black Method."
+      error.message ||
+      "No se pudo crear la cuenta.",
+      "error"
     );
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "Crear mi cuenta";
 
   }
 }
 
 
-/* ==================================================
+/* =========================================================
    LOGIN
-================================================== */
+========================================================= */
 
 async function login(){
 
-  const email =
-    document
-      .getElementById("loginEmail")
-      .value
-      .trim();
-
-  const password =
-    document
-      .getElementById("loginPassword")
-      .value;
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
 
   if(!email || !password){
 
     showStatus(
       "loginStatus",
-      "Escribe tu correo y contraseña."
+      "Escribe tu correo y contraseña.",
+      "error"
     );
 
     return;
   }
+
+  const button = $("loginButton");
+
+  button.disabled = true;
+  button.textContent = "Entrando...";
 
   showStatus(
     "loginStatus",
@@ -903,46 +2934,29 @@ async function login(){
 
   try{
 
-    const response =
-      await fetch(
-        BACKEND_URL + "/api/login",
-        {
-          method:"POST",
-
-          headers:{
-            "Content-Type":
-              "application/json"
-          },
-
-          body:JSON.stringify({
-            email,
-            password
-          })
-        }
-      );
-
-    const data =
-      await response.json();
-
-    if(!response.ok){
-
-      showStatus(
-        "loginStatus",
-        data.message ||
-        "No se pudo iniciar sesión."
-      );
-
-      return;
-    }
+    const data = await api(
+      "/api/login",
+      {
+        method:"POST",
+        body:JSON.stringify({
+          email,
+          password
+        })
+      }
+    );
 
     currentUser = data.user;
+
+    hydrateStateFromUser(currentUser);
 
     localStorage.setItem(
       "blackMethodUser",
       JSON.stringify(currentUser)
     );
 
-    openDashboard();
+    toast("Sesión iniciada 🖤");
+
+    openApp();
 
   }catch(error){
 
@@ -950,95 +2964,2174 @@ async function login(){
 
     showStatus(
       "loginStatus",
-      "No se pudo conectar con Black Method."
+      error.message ||
+      "No se pudo iniciar sesión.",
+      "error"
+    );
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "Entrar";
+
+  }
+}
+
+
+/* =========================================================
+   USER STATE
+========================================================= */
+
+function hydrateStateFromUser(user){
+
+  const saved =
+    localStorage.getItem(
+      "blackMethodState_" + user.id
+    );
+
+  if(saved){
+
+    try{
+
+      const parsed = JSON.parse(saved);
+
+      state = {
+        subjects:Array.isArray(parsed.subjects)
+          ? parsed.subjects
+          : [],
+
+        notebooks:Array.isArray(parsed.notebooks)
+          ? parsed.notebooks
+          : [],
+
+        focusSessions:Array.isArray(parsed.focusSessions)
+          ? parsed.focusSessions
+          : [],
+
+        academicHistory:Array.isArray(parsed.academicHistory)
+          ? parsed.academicHistory
+          : [],
+
+        tasks:Array.isArray(parsed.tasks)
+          ? parsed.tasks
+          : [],
+
+        settings:{
+          language:"es",
+          palette:"Black",
+          ...(parsed.settings || {})
+        }
+      };
+
+      applyPalette(state.settings.palette);
+
+      return;
+
+    }catch(error){
+      console.error(error);
+    }
+  }
+
+  state = {
+    subjects:[],
+    notebooks:[],
+    focusSessions:[],
+    academicHistory:[],
+    tasks:[],
+    settings:{
+      language:
+        user.settings?.language || "es",
+
+      palette:
+        user.settings?.palette || "Black"
+    }
+  };
+
+  applyPalette(state.settings.palette);
+}
+
+function saveLocalState(){
+
+  if(!currentUser){
+    return;
+  }
+
+  localStorage.setItem(
+    "blackMethodState_" + currentUser.id,
+    JSON.stringify(state)
+  );
+}
+
+
+/* =========================================================
+   OPEN APP
+========================================================= */
+
+function openApp(){
+
+  hideAuthScreens();
+
+  $("app").classList.remove("hidden");
+
+  updateUserInterface();
+
+  navigate("dashboardPage");
+
+  renderDashboard();
+}
+
+function updateUserInterface(){
+
+  if(!currentUser){
+    return;
+  }
+
+  $("welcomeName").textContent =
+    `Bienvenido, ${currentUser.name} 🖤`;
+
+  $("dashboardIDM").textContent =
+    `IDM: ${currentUser.idm}`;
+
+  $("largeIDM").textContent =
+    currentUser.idm;
+
+  $("profileText") &&
+    ($("profileText").textContent =
+      `${currentUser.name} · ${currentUser.level}`);
+
+  $("settingsName").value =
+    currentUser.name || "";
+
+  $("settingsSchool").value =
+    currentUser.school || "";
+
+  $("settingsScale").value =
+    currentUser.gradeScale || "0/100";
+
+  $("settingsLanguage").value =
+    state.settings.language || "es";
+}
+
+function logout(){
+
+  if(focusRunning){
+    pauseFocus();
+  }
+
+  currentUser = null;
+
+  localStorage.removeItem("blackMethodUser");
+
+  $("app").classList.add("hidden");
+
+  showWelcome();
+
+  toast("Sesión cerrada.");
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function renderDashboard(){
+
+  updateUserInterface();
+
+  $("statSubjects").textContent =
+    state.subjects.length;
+
+  $("statTasks").textContent =
+    state.tasks.length;
+
+  $("statCompleted").textContent =
+    state.tasks.filter(task => task.completed).length;
+
+  $("statFocus").textContent =
+    Math.round(
+      state.focusSessions.reduce(
+        (total,session) =>
+          total + Number(session.duration || 0),
+        0
+      )
+    );
+
+  const activities = [];
+
+  state.focusSessions
+    .slice()
+    .reverse()
+    .slice(0,5)
+    .forEach(session => {
+
+      const subject =
+        state.subjects.find(
+          item => item.id === session.subjectId
+        );
+
+      activities.push({
+        date:session.date,
+        text:
+          `Focus · ${subject?.name || "Sin materia"} · ${Math.round(session.duration || 0)} min`
+      });
+
+    });
+
+  state.tasks
+    .filter(task => task.completed)
+    .slice()
+    .reverse()
+    .slice(0,5)
+    .forEach(task => {
+
+      activities.push({
+        date:task.completedAt || task.createdAt,
+        text:`Tarea completada · ${task.name}`
+      });
+
+    });
+
+  activities.sort(
+    (a,b) =>
+      new Date(b.date || 0) -
+      new Date(a.date || 0)
+  );
+
+  const container = $("recentActivity");
+
+  if(!activities.length){
+
+    container.className = "empty";
+
+    container.innerHTML =
+      "Todavía no hay actividad registrada.";
+
+    return;
+  }
+
+  container.className = "task-list";
+
+  container.innerHTML =
+    activities
+      .slice(0,7)
+      .map(item => `
+        <div class="task">
+          <div class="task-info">
+            <strong>${escapeHTML(item.text)}</strong>
+            <small>
+              ${formatDate(item.date)}
+            </small>
+          </div>
+        </div>
+      `)
+      .join("");
+}
+
+
+/* =========================================================
+   SUBJECTS
+========================================================= */
+
+function openSubjectModal(id=null){
+
+  editingSubjectId = id;
+
+  $("subjectModalTitle").textContent =
+    id ? "Editar materia" : "Crear materia";
+
+  if(id){
+
+    const subject =
+      state.subjects.find(
+        item => item.id === id
+      );
+
+    if(!subject){
+      return;
+    }
+
+    $("subjectName").value =
+      subject.name;
+
+    $("subjectMode").value =
+      subject.mode || "normal";
+
+    $("subjectColor").value =
+      subject.color || "#ffffff";
+
+  }else{
+
+    $("subjectName").value = "";
+    $("subjectMode").value = "normal";
+    $("subjectColor").value = "#ffffff";
+
+  }
+
+  hideStatus("subjectModalStatus");
+
+  openModal("subjectModal");
+}
+
+function saveSubject(){
+
+  const name =
+    $("subjectName").value.trim();
+
+  const mode =
+    $("subjectMode").value;
+
+  const color =
+    $("subjectColor").value;
+
+  if(!name){
+
+    showStatus(
+      "subjectModalStatus",
+      "Escribe el nombre de la materia.",
+      "error"
+    );
+
+    return;
+  }
+
+  if(editingSubjectId){
+
+    const subject =
+      state.subjects.find(
+        item => item.id === editingSubjectId
+      );
+
+    if(subject){
+
+      subject.name = name;
+      subject.mode = mode;
+      subject.color = color;
+
+    }
+
+    toast("Materia actualizada.");
+
+  }else{
+
+    state.subjects.push({
+      id:cryptoId(),
+      name,
+      mode,
+      color,
+      createdAt:new Date().toISOString()
+    });
+
+    toast("Materia creada.");
+
+  }
+
+  saveLocalState();
+
+  closeModal("subjectModal");
+
+  renderSubjects();
+  renderFocus();
+  renderDashboard();
+}
+
+function renderSubjects(){
+
+  const container =
+    $("subjectsContainer");
+
+  if(!state.subjects.length){
+
+    container.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        No tienes materias todavía.<br>
+        Crea tu primera materia para comenzar.
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML =
+    state.subjects
+      .map(subject => {
+
+        const tasks =
+          state.tasks.filter(
+            task => task.subjectId === subject.id
+          );
+
+        const completed =
+          tasks.filter(
+            task => task.completed
+          ).length;
+
+        const progress =
+          tasks.length
+            ? Math.round(
+                completed / tasks.length * 100
+              )
+            : 0;
+
+        return `
+          <article class="subject-card">
+
+            <div
+              class="subject-color"
+              style="background:${escapeHTML(subject.color || "#fff")}"
+            ></div>
+
+            <h3>
+              ${escapeHTML(subject.name)}
+            </h3>
+
+            <p>
+              ${subject.mode === "units"
+                ? "Modo unidades"
+                : "Modo normal"}
+              · ${tasks.length} tarea(s)
+            </p>
+
+            <div class="progress">
+              <div
+                class="progress-bar"
+                style="width:${progress}%"
+              ></div>
+            </div>
+
+            <p style="margin-top:7px">
+              ${progress}% completado
+            </p>
+
+            <div class="subject-actions">
+
+              <button
+                class="btn secondary small-btn"
+                onclick="openTaskModal('${subject.id}')"
+              >
+                + Tarea
+              </button>
+
+              <button
+                class="btn secondary small-btn"
+                onclick="openSubjectModal('${subject.id}')"
+              >
+                Editar
+              </button>
+
+              <button
+                class="btn danger small-btn"
+                onclick="deleteSubject('${subject.id}')"
+              >
+                ×
+              </button>
+
+            </div>
+
+            ${
+              tasks.length
+              ? `
+                <div style="margin-top:15px">
+                  ${tasks.map(renderTask).join("")}
+                </div>
+              `
+              : ""
+            }
+
+          </article>
+        `;
+      })
+      .join("");
+}
+
+function renderTask(task){
+
+  return `
+    <div class="task ${task.completed ? "completed" : ""}">
+
+      <input
+        class="task-check"
+        type="checkbox"
+        ${task.completed ? "checked" : ""}
+        onchange="toggleTask('${task.id}')"
+      >
+
+      <div class="task-info">
+
+        <strong>
+          ${escapeHTML(task.name)}
+        </strong>
+
+        <small>
+          ${
+            task.grade !== null &&
+            task.grade !== undefined &&
+            task.maxGrade
+              ? `${task.grade}/${task.maxGrade}`
+              : "Sin calificación"
+          }
+        </small>
+
+      </div>
+
+      <div class="task-actions">
+
+        <button
+          class="close"
+          onclick="deleteTask('${task.id}')"
+          title="Eliminar"
+        >
+          ×
+        </button>
+
+      </div>
+
+    </div>
+  `;
+}
+
+function deleteSubject(id){
+
+  const subject =
+    state.subjects.find(
+      item => item.id === id
+    );
+
+  if(!subject){
+    return;
+  }
+
+  if(!confirm(
+    `¿Eliminar la materia "${subject.name}"?`
+  )){
+    return;
+  }
+
+  state.subjects =
+    state.subjects.filter(
+      item => item.id !== id
+    );
+
+  state.tasks =
+    state.tasks.filter(
+      task => task.subjectId !== id
+    );
+
+  saveLocalState();
+
+  renderSubjects();
+  renderFocus();
+  renderDashboard();
+
+  toast("Materia eliminada.");
+}
+
+
+/* =========================================================
+   TASKS
+========================================================= */
+
+let currentTaskSubjectId = null;
+
+function openTaskModal(subjectId){
+
+  currentTaskSubjectId = subjectId;
+
+  $("taskName").value = "";
+  $("taskGrade").value = "";
+  $("taskMaxGrade").value =
+    currentUser?.gradeScale === "0/20"
+      ? 20
+      : currentUser?.gradeScale === "0/10"
+        ? 10
+        : 100;
+
+  hideStatus("taskModalStatus");
+
+  openModal("taskModal");
+}
+
+function saveTask(){
+
+  if(!currentTaskSubjectId){
+    return;
+  }
+
+  const name =
+    $("taskName").value.trim();
+
+  const gradeRaw =
+    $("taskGrade").value;
+
+  const maxGradeRaw =
+    $("taskMaxGrade").value;
+
+  if(!name){
+
+    showStatus(
+      "taskModalStatus",
+      "Escribe el nombre de la tarea.",
+      "error"
+    );
+
+    return;
+  }
+
+  const grade =
+    gradeRaw === ""
+      ? null
+      : Number(gradeRaw);
+
+  const maxGrade =
+    maxGradeRaw === ""
+      ? null
+      : Number(maxGradeRaw);
+
+  if(
+    grade !== null &&
+    (
+      !Number.isFinite(grade) ||
+      !Number.isFinite(maxGrade) ||
+      maxGrade <= 0 ||
+      grade < 0 ||
+      grade > maxGrade
+    )
+  ){
+
+    showStatus(
+      "taskModalStatus",
+      "La calificación no es válida.",
+      "error"
+    );
+
+    return;
+  }
+
+  state.tasks.push({
+    id:cryptoId(),
+    subjectId:currentTaskSubjectId,
+    name,
+    grade,
+    maxGrade,
+    completed:false,
+    createdAt:new Date().toISOString()
+  });
+
+  saveLocalState();
+
+  closeModal("taskModal");
+
+  renderSubjects();
+  renderDashboard();
+
+  toast("Tarea creada.");
+}
+
+function toggleTask(id){
+
+  const task =
+    state.tasks.find(
+      item => item.id === id
+    );
+
+  if(!task){
+    return;
+  }
+
+  task.completed =
+    !task.completed;
+
+  task.completedAt =
+    task.completed
+      ? new Date().toISOString()
+      : null;
+
+  saveLocalState();
+
+  renderSubjects();
+  renderDashboard();
+
+  toast(
+    task.completed
+      ? "Tarea completada ✓"
+      : "Tarea marcada como pendiente."
+  );
+}
+
+function deleteTask(id){
+
+  state.tasks =
+    state.tasks.filter(
+      item => item.id !== id
+    );
+
+  saveLocalState();
+
+  renderSubjects();
+  renderDashboard();
+
+  toast("Tarea eliminada.");
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+function renderFocus(){
+
+  const select =
+    $("focusSubject");
+
+  const previous =
+    select.value;
+
+  select.innerHTML =
+    `<option value="">Selecciona una materia</option>` +
+    state.subjects
+      .map(subject =>
+        `<option value="${subject.id}">
+          ${escapeHTML(subject.name)}
+        </option>`
+      )
+      .join("");
+
+  if(
+    state.subjects.some(
+      subject => subject.id === previous
+    )
+  ){
+    select.value = previous;
+  }
+
+  renderFocusHistory();
+
+  updateTimerDisplay();
+}
+
+function setFocusDuration(minutes,button){
+
+  if(focusRunning){
+    toast("Pausa o termina la sesión antes de cambiar el tiempo.");
+    return;
+  }
+
+  focusDuration =
+    minutes * 60;
+
+  focusRemaining =
+    focusDuration;
+
+  document.querySelectorAll(".duration")
+    .forEach(item => {
+      item.classList.remove("active");
+    });
+
+  if(button){
+    button.classList.add("active");
+  }
+
+  updateTimerDisplay();
+
+  $("timerState").textContent =
+    `${minutes} minutos preparados`;
+}
+
+function startFocus(){
+
+  if(focusRunning){
+    return;
+  }
+
+  const subjectId =
+    $("focusSubject").value;
+
+  if(!subjectId){
+
+    toast("Selecciona una materia primero.");
+    return;
+  }
+
+  focusSubjectId =
+    subjectId;
+
+  if(focusRemaining <= 0){
+    focusRemaining =
+      focusDuration;
+  }
+
+  focusRunning = true;
+  focusPaused = false;
+  focusStartedAt =
+    focusStartedAt ||
+    new Date().toISOString();
+
+  $("timerState").textContent =
+    "Sesión en curso";
+
+  $("startFocusButton").textContent =
+    "En curso";
+
+  focusTimer =
+    setInterval(() => {
+
+      focusRemaining--;
+
+      updateTimerDisplay();
+
+      if(focusRemaining <= 0){
+
+        completeFocus();
+
+      }
+
+    },1000);
+}
+
+function pauseFocus(){
+
+  if(!focusRunning){
+    return;
+  }
+
+  clearInterval(focusTimer);
+
+  focusTimer = null;
+  focusRunning = false;
+  focusPaused = true;
+
+  $("timerState").textContent =
+    "Sesión pausada";
+
+  $("startFocusButton").textContent =
+    "Reanudar";
+}
+
+function resetFocus(){
+
+  clearInterval(focusTimer);
+
+  focusTimer = null;
+  focusRunning = false;
+  focusPaused = false;
+  focusStartedAt = null;
+  focusSubjectId = null;
+
+  focusRemaining =
+    focusDuration;
+
+  $("startFocusButton").textContent =
+    "Iniciar";
+
+  $("timerState").textContent =
+    "Preparado para estudiar";
+
+  $("focusSubjectLabel").textContent =
+    "Selecciona una materia";
+
+  updateTimerDisplay();
+}
+
+function completeFocus(){
+
+  clearInterval(focusTimer);
+
+  focusTimer = null;
+  focusRunning = false;
+
+  const durationMinutes =
+    Math.round(
+      focusDuration / 60
+    );
+
+  state.focusSessions.push({
+    id:cryptoId(),
+    subjectId:focusSubjectId,
+    duration:durationMinutes,
+    date:new Date().toISOString(),
+    completed:true
+  });
+
+  saveLocalState();
+
+  $("timerState").textContent =
+    "Sesión completada 🎉";
+
+  $("startFocusButton").textContent =
+    "Iniciar";
+
+  focusRemaining = 0;
+
+  updateTimerDisplay();
+  renderFocusHistory();
+  renderDashboard();
+
+  toast(
+    `Focus completado: ${durationMinutes} minutos 🖤`
+  );
+
+  setTimeout(() => {
+
+    alert(
+      "¡Sesión completada!\n\nAhora puedes tomar un descanso."
+    );
+
+  },100);
+}
+
+function updateTimerDisplay(){
+
+  const minutes =
+    Math.floor(
+      focusRemaining / 60
+    );
+
+  const seconds =
+    focusRemaining % 60;
+
+  $("timer").textContent =
+    `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+  const subject =
+    state.subjects.find(
+      item => item.id === focusSubjectId
+    );
+
+  if(subject){
+    $("focusSubjectLabel").textContent =
+      subject.name;
+  }
+}
+
+function renderFocusHistory(){
+
+  const container =
+    $("focusHistory");
+
+  if(!state.focusSessions.length){
+
+    container.className = "empty";
+
+    container.textContent =
+      "No hay sesiones todavía.";
+
+    return;
+  }
+
+  container.className = "task-list";
+
+  container.innerHTML =
+    state.focusSessions
+      .slice()
+      .reverse()
+      .slice(0,10)
+      .map(session => {
+
+        const subject =
+          state.subjects.find(
+            item =>
+              item.id === session.subjectId
+          );
+
+        return `
+          <div class="task">
+
+            <div class="task-info">
+
+              <strong>
+                ${escapeHTML(subject?.name || "Sin materia")}
+              </strong>
+
+              <small>
+                ${session.duration} min ·
+                ${formatDate(session.date)}
+              </small>
+
+            </div>
+
+          </div>
+        `;
+
+      })
+      .join("");
+}
+
+
+/* =========================================================
+   NOTEBOOKS
+========================================================= */
+
+function openNotebookModal(){
+
+  $("notebookName").value = "";
+
+  const select =
+    $("notebookSubject");
+
+  select.innerHTML =
+    `<option value="">Sin materia</option>` +
+    state.subjects
+      .map(subject =>
+        `<option value="${subject.id}">
+          ${escapeHTML(subject.name)}
+        </option>`
+      )
+      .join("");
+
+  hideStatus("notebookModalStatus");
+
+  openModal("notebookModal");
+}
+
+function saveNotebookNew(){
+
+  const name =
+    $("notebookName").value.trim();
+
+  const subjectId =
+    $("notebookSubject").value || null;
+
+  if(!name){
+
+    showStatus(
+      "notebookModalStatus",
+      "Escribe el nombre del cuaderno.",
+      "error"
+    );
+
+    return;
+  }
+
+  const notebook = {
+    id:cryptoId(),
+    name,
+    subjectId,
+    title:name,
+    content:"",
+    createdAt:new Date().toISOString(),
+    updatedAt:new Date().toISOString()
+  };
+
+  state.notebooks.push(notebook);
+
+  saveLocalState();
+
+  closeModal("notebookModal");
+
+  renderNotebooks();
+
+  toast("Cuaderno creado.");
+}
+
+function renderNotebooks(){
+
+  const container =
+    $("notebooksContainer");
+
+  if(!state.notebooks.length){
+
+    container.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        No tienes cuadernos todavía.<br>
+        Crea tu primer cuaderno.
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML =
+    state.notebooks
+      .map(notebook => {
+
+        const subject =
+          state.subjects.find(
+            item =>
+              item.id === notebook.subjectId
+          );
+
+        return `
+          <article
+            class="notebook"
+            onclick="openNotebook('${notebook.id}')"
+          >
+
+            <div class="notebook-icon">
+              📓
+            </div>
+
+            <small>
+              ${escapeHTML(subject?.name || "General")}
+            </small>
+
+            <h3>
+              ${escapeHTML(notebook.name)}
+            </h3>
+
+            <small>
+              ${formatDate(notebook.updatedAt)}
+            </small>
+
+          </article>
+        `;
+
+      })
+      .join("");
+}
+
+function openNotebook(id){
+
+  const notebook =
+    state.notebooks.find(
+      item => item.id === id
+    );
+
+  if(!notebook){
+    return;
+  }
+
+  currentNotebookId =
+    id;
+
+  $("editorNotebookName").textContent =
+    notebook.name;
+
+  $("paperTitle").value =
+    notebook.title || notebook.name;
+
+  $("paperContent").value =
+    notebook.content || "";
+
+  navigate("notebookEditorPage");
+}
+
+function markNotebookChanged(){
+
+  clearTimeout(autoSaveTimer);
+
+  autoSaveTimer =
+    setTimeout(() => {
+
+      saveNotebook(true);
+
+    },10000);
+}
+
+function saveNotebook(silent=false){
+
+  if(!currentNotebookId){
+    return;
+  }
+
+  const notebook =
+    state.notebooks.find(
+      item =>
+        item.id === currentNotebookId
+    );
+
+  if(!notebook){
+    return;
+  }
+
+  notebook.title =
+    $("paperTitle").value.trim() ||
+    notebook.name;
+
+  notebook.content =
+    $("paperContent").value;
+
+  notebook.updatedAt =
+    new Date().toISOString();
+
+  saveLocalState();
+
+  if(!silent){
+    toast("Cuaderno guardado.");
+  }
+}
+
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
+function openHistoryModal(){
+
+  $("historyYear").value = "";
+  $("historySchool").value =
+    currentUser?.school || "";
+  $("historyGPA").value = "";
+  $("historyGrades").value = "";
+
+  hideStatus("historyModalStatus");
+
+  openModal("historyModal");
+}
+
+function saveHistory(){
+
+  const year =
+    $("historyYear").value.trim();
+
+  const school =
+    $("historySchool").value.trim();
+
+  const gpa =
+    $("historyGPA").value.trim();
+
+  const gradesText =
+    $("historyGrades").value.trim();
+
+  if(!year || !school){
+
+    showStatus(
+      "historyModalStatus",
+      "Completa el año y la institución.",
+      "error"
+    );
+
+    return;
+  }
+
+  const grades =
+    gradesText
+      ? gradesText
+          .split("\n")
+          .map(line => line.trim())
+          .filter(Boolean)
+          .map(line => {
+
+            const parts =
+              line.split("—");
+
+            return {
+              subject:
+                parts[0]?.trim() || line,
+
+              grade:
+                parts[1]?.trim() || ""
+            };
+
+          })
+      : [];
+
+  state.academicHistory.push({
+    id:cryptoId(),
+    year,
+    school,
+    gpa,
+    grades,
+    createdAt:new Date().toISOString()
+  });
+
+  saveLocalState();
+
+  closeModal("historyModal");
+
+  renderHistory();
+
+  toast("Año académico guardado.");
+}
+
+function renderHistory(){
+
+  const container =
+    $("historyContainer");
+
+  if(!state.academicHistory.length){
+
+    container.innerHTML = `
+      <div class="empty">
+        Todavía no tienes años académicos registrados.
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML =
+    state.academicHistory
+      .slice()
+      .reverse()
+      .map(item => `
+
+        <article class="history-item">
+
+          <div class="history-head">
+
+            <div>
+              <h3>
+                ${escapeHTML(item.year)}
+              </h3>
+
+              <div class="history-school">
+                ${escapeHTML(item.school)}
+              </div>
+            </div>
+
+            <button
+              class="btn danger small-btn"
+              onclick="deleteHistory('${item.id}')"
+            >
+              Eliminar
+            </button>
+
+          </div>
+
+          ${
+            item.gpa
+              ? `
+                <div style="margin-top:12px;color:#aaa">
+                  GPA:
+                  <strong>${escapeHTML(item.gpa)}</strong>
+                </div>
+              `
+              : ""
+          }
+
+          ${
+            item.grades?.length
+              ? `
+                <div class="grades">
+                  ${item.grades.map(grade => `
+                    <div class="grade">
+
+                      <small>
+                        ${escapeHTML(grade.subject)}
+                      </small>
+
+                      <strong>
+                        ${escapeHTML(grade.grade)}
+                      </strong>
+
+                    </div>
+                  `).join("")}
+                </div>
+              `
+              : ""
+          }
+
+        </article>
+
+      `)
+      .join("");
+}
+
+function deleteHistory(id){
+
+  if(!confirm(
+    "¿Eliminar este registro académico?"
+  )){
+    return;
+  }
+
+  state.academicHistory =
+    state.academicHistory.filter(
+      item => item.id !== id
+    );
+
+  saveLocalState();
+
+  renderHistory();
+
+  toast("Registro eliminado.");
+}
+
+
+/* =========================================================
+   IDM
+========================================================= */
+
+function renderIDM(){
+
+  if(currentUser){
+
+    $("largeIDM").textContent =
+      currentUser.idm;
+
+  }
+
+}
+
+async function copyIDM(){
+
+  if(!currentUser?.idm){
+    return;
+  }
+
+  try{
+
+    await navigator.clipboard.writeText(
+      currentUser.idm
+    );
+
+    toast("IDM copiado.");
+
+  }catch{
+
+    toast("No se pudo copiar automáticamente.");
+
+  }
+}
+
+
+/* =========================================================
+   PALETTES
+========================================================= */
+
+const palettes = [
+  {
+    name:"Black",
+    bg:"#050505",
+    panel:"#101010",
+    panel2:"#151515",
+    border:"#292929",
+    text:"#ffffff",
+    accent:"#ffffff",
+    accentText:"#000000"
+  },
+  {
+    name:"Carbon",
+    bg:"#090a0b",
+    panel:"#121416",
+    panel2:"#181b1e",
+    border:"#303438",
+    text:"#f5f5f5",
+    accent:"#d9d9d9",
+    accentText:"#111"
+  },
+  {
+    name:"Silver",
+    bg:"#101112",
+    panel:"#191b1e",
+    panel2:"#222529",
+    border:"#3b3f44",
+    text:"#fff",
+    accent:"#c5c9ce",
+    accentText:"#111"
+  },
+  {
+    name:"Midnight",
+    bg:"#050812",
+    panel:"#0d1220",
+    panel2:"#131a2a",
+    border:"#293650",
+    text:"#fff",
+    accent:"#b9c9ff",
+    accentText:"#091020"
+  },
+  {
+    name:"Ocean",
+    bg:"#031014",
+    panel:"#071b21",
+    panel2:"#0b242b",
+    border:"#17424d",
+    text:"#fff",
+    accent:"#7de0ee",
+    accentText:"#031014"
+  },
+  {
+    name:"Ice",
+    bg:"#071014",
+    panel:"#101c21",
+    panel2:"#16262c",
+    border:"#2c464e",
+    text:"#f5ffff",
+    accent:"#a8edf2",
+    accentText:"#071014"
+  },
+  {
+    name:"Forest",
+    bg:"#050c08",
+    panel:"#0d1811",
+    panel2:"#142219",
+    border:"#284130",
+    text:"#fff",
+    accent:"#a7e6b7",
+    accentText:"#07100a"
+  },
+  {
+    name:"Emerald",
+    bg:"#03100b",
+    panel:"#071a11",
+    panel2:"#0d2618",
+    border:"#1e4930",
+    text:"#fff",
+    accent:"#6de3a0",
+    accentText:"#04100a"
+  },
+  {
+    name:"Sage",
+    bg:"#0a100c",
+    panel:"#151d17",
+    panel2:"#1d281f",
+    border:"#344538",
+    text:"#fff",
+    accent:"#c4dfc9",
+    accentText:"#0b110d"
+  },
+  {
+    name:"Purple",
+    bg:"#0b0612",
+    panel:"#160d20",
+    panel2:"#1e132b",
+    border:"#3d2750",
+    text:"#fff",
+    accent:"#d2a7ff",
+    accentText:"#10061a"
+  },
+  {
+    name:"Violet",
+    bg:"#090510",
+    panel:"#140a1d",
+    panel2:"#1d1028",
+    border:"#3d2252",
+    text:"#fff",
+    accent:"#bc91ff",
+    accentText:"#10061a"
+  },
+  {
+    name:"Plum",
+    bg:"#10070c",
+    panel:"#1b0d15",
+    panel2:"#26131d",
+    border:"#4a2637",
+    text:"#fff",
+    accent:"#e7a8c1",
+    accentText:"#17070e"
+  },
+  {
+    name:"Rose",
+    bg:"#100608",
+    panel:"#1b0d10",
+    panel2:"#271317",
+    border:"#4a252c",
+    text:"#fff",
+    accent:"#ffb1c0",
+    accentText:"#170609"
+  },
+  {
+    name:"Ruby",
+    bg:"#110505",
+    panel:"#1c0b0b",
+    panel2:"#281111",
+    border:"#4c2222",
+    text:"#fff",
+    accent:"#ff9999",
+    accentText:"#170606"
+  },
+  {
+    name:"Red",
+    bg:"#120404",
+    panel:"#1d0808",
+    panel2:"#290f0f",
+    border:"#4f1f1f",
+    text:"#fff",
+    accent:"#ff7e7e",
+    accentText:"#160404"
+  },
+  {
+    name:"Orange",
+    bg:"#110803",
+    panel:"#1c1007",
+    panel2:"#28170b",
+    border:"#4b2c14",
+    text:"#fff",
+    accent:"#ffbc76",
+    accentText:"#170a03"
+  },
+  {
+    name:"Amber",
+    bg:"#110d03",
+    panel:"#1c1607",
+    panel2:"#281f0b",
+    border:"#4d3d15",
+    text:"#fff",
+    accent:"#f6d27a",
+    accentText:"#151003"
+  },
+  {
+    name:"Gold",
+    bg:"#100e05",
+    panel:"#1c1909",
+    panel2:"#28230c",
+    border:"#4a421b",
+    text:"#fff",
+    accent:"#ead68a",
+    accentText:"#141103"
+  },
+  {
+    name:"Sand",
+    bg:"#100e0a",
+    panel:"#1d1912",
+    panel2:"#282219",
+    border:"#4a3e2d",
+    text:"#fff",
+    accent:"#e6d1ad",
+    accentText:"#17120a"
+  },
+  {
+    name:"Copper",
+    bg:"#100906",
+    panel:"#1d110b",
+    panel2:"#291810",
+    border:"#4c2c1c",
+    text:"#fff",
+    accent:"#e9ae82",
+    accentText:"#180b06"
+  },
+  {
+    name:"Steel",
+    bg:"#080a0d",
+    panel:"#11151a",
+    panel2:"#191f26",
+    border:"#303a46",
+    text:"#fff",
+    accent:"#aebfd1",
+    accentText:"#0a0d11"
+  },
+  {
+    name:"Slate",
+    bg:"#080a0e",
+    panel:"#12161d",
+    panel2:"#1a2029",
+    border:"#303b49",
+    text:"#fff",
+    accent:"#aab9cc",
+    accentText:"#0b0d11"
+  },
+  {
+    name:"Blue",
+    bg:"#040912",
+    panel:"#0b1320",
+    panel2:"#101c2c",
+    border:"#203c5e",
+    text:"#fff",
+    accent:"#86baff",
+    accentText:"#06101c"
+  },
+  {
+    name:"Sky",
+    bg:"#041015",
+    panel:"#0a1b23",
+    panel2:"#0f2630",
+    border:"#20505e",
+    text:"#fff",
+    accent:"#86dfff",
+    accentText:"#041017"
+  },
+  {
+    name:"Cyan",
+    bg:"#031111",
+    panel:"#071c1c",
+    panel2:"#0c2828",
+    border:"#19504f",
+    text:"#fff",
+    accent:"#75e4df",
+    accentText:"#031111"
+  },
+  {
+    name:"Teal",
+    bg:"#03100f",
+    panel:"#081b19",
+    panel2:"#0d2724",
+    border:"#1c4d47",
+    text:"#fff",
+    accent:"#7de0d0",
+    accentText:"#03110f"
+  },
+  {
+    name:"Mint",
+    bg:"#04100b",
+    panel:"#0a1b13",
+    panel2:"#10271b",
+    border:"#205039",
+    text:"#fff",
+    accent:"#9ce8bf",
+    accentText:"#04100a"
+  },
+  {
+    name:"Lime",
+    bg:"#0a0e03",
+    panel:"#151c07",
+    panel2:"#1f290b",
+    border:"#3c4b16",
+    text:"#fff",
+    accent:"#c9e875",
+    accentText:"#0b1003"
+  },
+  {
+    name:"Yellow",
+    bg:"#100f03",
+    panel:"#1c1a07",
+    panel2:"#28260b",
+    border:"#4c4817",
+    text:"#fff",
+    accent:"#eee27b",
+    accentText:"#121003"
+  },
+  {
+    name:"Cream",
+    bg:"#11100c",
+    panel:"#1e1c16",
+    panel2:"#29261e",
+    border:"#4a4538",
+    text:"#fff",
+    accent:"#f0e6c8",
+    accentText:"#15120a"
+  },
+  {
+    name:"Mono",
+    bg:"#000000",
+    panel:"#0b0b0b",
+    panel2:"#151515",
+    border:"#303030",
+    text:"#fff",
+    accent:"#fff",
+    accentText:"#000"
+  },
+  {
+    name:"Graphite",
+    bg:"#0b0b0b",
+    panel:"#151515",
+    panel2:"#1d1d1d",
+    border:"#383838",
+    text:"#f4f4f4",
+    accent:"#d0d0d0",
+    accentText:"#111"
+  },
+  {
+    name:"White Smoke",
+    bg:"#171717",
+    panel:"#222",
+    panel2:"#2c2c2c",
+    border:"#444",
+    text:"#fff",
+    accent:"#ededed",
+    accentText:"#111"
+  }
+];
+
+function renderPalettes(){
+
+  const grid =
+    $("paletteGrid");
+
+  grid.innerHTML =
+    palettes
+      .map((palette,index) => `
+        <button
+          class="palette ${state.settings.palette === palette.name ? "active" : ""}"
+          onclick="selectPalette(${index})"
+          style="
+            background:
+              linear-gradient(
+                135deg,
+                ${palette.bg},
+                ${palette.panel2}
+              )
+          "
+        >
+          <span>
+            ${escapeHTML(palette.name)}
+          </span>
+        </button>
+      `)
+      .join("");
+}
+
+function selectPalette(index){
+
+  const palette =
+    palettes[index];
+
+  if(!palette){
+    return;
+  }
+
+  state.settings.palette =
+    palette.name;
+
+  applyPalette(
+    palette.name
+  );
+
+  saveLocalState();
+
+  renderPalettes();
+
+  toast(
+    `Paleta ${palette.name} aplicada.`
+  );
+}
+
+function applyPalette(name){
+
+  const palette =
+    palettes.find(
+      item => item.name === name
+    ) || palettes[0];
+
+  const root =
+    document.documentElement;
+
+  root.style.setProperty(
+    "--bg",
+    palette.bg
+  );
+
+  root.style.setProperty(
+    "--panel",
+    palette.panel
+  );
+
+  root.style.setProperty(
+    "--panel2",
+    palette.panel2
+  );
+
+  root.style.setProperty(
+    "--border",
+    palette.border
+  );
+
+  root.style.setProperty(
+    "--text",
+    palette.text
+  );
+
+  root.style.setProperty(
+    "--accent",
+    palette.accent
+  );
+
+  root.style.setProperty(
+    "--accentText",
+    palette.accentText
+  );
+
+  document.body.style.background =
+    palette.bg;
+}
+
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+function renderSettings(){
+
+  if(!currentUser){
+    return;
+  }
+
+  $("settingsName").value =
+    currentUser.name || "";
+
+  $("settingsSchool").value =
+    currentUser.school || "";
+
+  $("settingsScale").value =
+    currentUser.gradeScale || "0/100";
+
+  $("settingsLanguage").value =
+    state.settings.language || "es";
+}
+
+function saveProfileSettings(){
+
+  if(!currentUser){
+    return;
+  }
+
+  const name =
+    $("settingsName").value.trim();
+
+  const school =
+    $("settingsSchool").value.trim();
+
+  if(!name || !school){
+
+    toast("Completa nombre e institución.");
+    return;
+  }
+
+  currentUser.name = name;
+  currentUser.school = school;
+
+  localStorage.setItem(
+    "blackMethodUser",
+    JSON.stringify(currentUser)
+  );
+
+  saveLocalState();
+
+  updateUserInterface();
+  renderDashboard();
+
+  toast("Perfil actualizado localmente.");
+}
+
+function savePreferences(){
+
+  state.settings.language =
+    $("settingsLanguage").value;
+
+  if(currentUser){
+    currentUser.gradeScale =
+      $("settingsScale").value;
+
+    localStorage.setItem(
+      "blackMethodUser",
+      JSON.stringify(currentUser)
+    );
+  }
+
+  saveLocalState();
+
+  toast("Preferencias guardadas.");
+
+  if(state.settings.language === "en"){
+    toast("English interface preparation saved.");
+  }
+}
+
+async function testBackend(){
+
+  const status =
+    $("backendStatus");
+
+  showStatus(
+    "backendStatus",
+    "Comprobando servidor..."
+  );
+
+  try{
+
+    const data =
+      await api("/api/test");
+
+    showStatus(
+      "backendStatus",
+      data.message ||
+      "Backend online.",
+      "success"
+    );
+
+  }catch(error){
+
+    showStatus(
+      "backendStatus",
+      error.message ||
+      "No se pudo conectar con el backend.",
+      "error"
     );
 
   }
 }
 
 
-/* ==================================================
-   DASHBOARD
-================================================== */
+/* =========================================================
+   CALCULATOR
+========================================================= */
 
-function openDashboard(){
+function updateCalcDisplay(){
 
-  hideAll();
+  $("calcDisplay").textContent =
+    calcExpression || "0";
+}
 
-  document
-    .getElementById("dashboard")
-    .classList.remove("hidden");
+function calcInput(value){
 
-  if(!currentUser){
-
-    const saved =
-      localStorage.getItem(
-        "blackMethodUser"
-      );
-
-    if(saved){
-
-      currentUser =
-        JSON.parse(saved);
-
-    }
-
+  if(calcExpression === "Error"){
+    calcExpression = "";
   }
 
-  if(!currentUser){
+  calcExpression += value;
+
+  updateCalcDisplay();
+}
+
+function calcClear(){
+
+  calcExpression = "";
+
+  updateCalcDisplay();
+}
+
+function calcDelete(){
+
+  calcExpression =
+    calcExpression.slice(0,-1);
+
+  updateCalcDisplay();
+}
+
+function calcResult(){
+
+  if(!calcExpression){
     return;
   }
 
-  document
-    .getElementById("welcomeName")
-    .textContent =
-      "Bienvenido, " +
-      currentUser.name +
-      " 🖤";
+  try{
 
-  document
-    .getElementById("profileText")
-    .textContent =
-      currentUser.name +
-      " · " +
-      currentUser.level;
+    const safe =
+      calcExpression
+        .replace(/×/g,"*")
+        .replace(/÷/g,"/")
+        .replace(/[^0-9+\-*/%.() ]/g,"");
 
-  document
-    .getElementById("dashboardIDM")
-    .textContent =
-      "IDM: " +
-      currentUser.idm;
+    if(!safe){
+      throw new Error();
+    }
 
-  document
-    .getElementById("idmTile")
-    .textContent =
-      "IDM: " +
-      currentUser.idm;
+    const result =
+      Function(
+        `"use strict"; return (${safe})`
+      )();
+
+    if(
+      !Number.isFinite(result)
+    ){
+      throw new Error();
+    }
+
+    calcExpression =
+      String(
+        Math.round(
+          result * 100000000
+        ) / 100000000
+      );
+
+    updateCalcDisplay();
+
+  }catch{
+
+    calcExpression = "Error";
+
+    updateCalcDisplay();
+
+  }
 }
 
 
-/* ==================================================
-   MENSAJES
-================================================== */
+/* =========================================================
+   MODALS
+========================================================= */
 
-function showStatus(id,message){
+function openModal(id){
 
-  const element =
-    document.getElementById(id);
+  const modal = $(id);
 
-  element.textContent = message;
+  if(modal){
+    modal.classList.remove("hidden");
+  }
+}
 
-  element.classList.remove("hidden");
+function closeModal(id){
+
+  const modal = $(id);
+
+  if(modal){
+    modal.classList.add("hidden");
+  }
+}
+
+document.addEventListener(
+  "click",
+  event => {
+
+    if(
+      event.target.classList.contains("modal")
+    ){
+      event.target.classList.add("hidden");
+    }
+
+  }
+);
+
+
+/* =========================================================
+   IDS / DATES
+========================================================= */
+
+function cryptoId(){
+
+  if(
+    window.crypto &&
+    typeof window.crypto.randomUUID === "function"
+  ){
+    return window.crypto.randomUUID();
+  }
+
+  return (
+    Date.now().toString(36) +
+    Math.random().toString(36).slice(2)
+  );
+}
+
+function formatDate(date){
+
+  if(!date){
+    return "Sin fecha";
+  }
+
+  try{
+
+    return new Intl.DateTimeFormat(
+      state.settings.language === "en"
+        ? "en-US"
+        : "es-VE",
+      {
+        dateStyle:"medium",
+        timeStyle:"short"
+      }
+    ).format(new Date(date));
+
+  }catch{
+
+    return String(date);
+
+  }
 }
 
 
-/* ==================================================
-   RECUPERAR SESIÓN
-================================================== */
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if(
+      event.key === "Escape"
+    ){
+
+      document.querySelectorAll(".modal")
+        .forEach(modal => {
+          modal.classList.add("hidden");
+        });
+
+    }
+
+    if(
+      event.key === "Enter" &&
+      document.activeElement?.id === "loginPassword"
+    ){
+      login();
+    }
+
+  }
+);
+
+
+/* =========================================================
+   STARTUP
+========================================================= */
 
 window.addEventListener(
   "load",
-  () => {
+  async () => {
 
     const saved =
       localStorage.getItem(
@@ -1052,9 +5145,61 @@ window.addEventListener(
         currentUser =
           JSON.parse(saved);
 
-        openDashboard();
+        hydrateStateFromUser(
+          currentUser
+        );
+
+        /*
+         * El backend actual no tiene autenticación
+         * persistente por token. Por eso verificamos
+         * el usuario si es posible, pero conservamos
+         * la sesión local para esta versión.
+         */
+
+        try{
+
+          const data =
+            await api(
+              "/api/user/" +
+              encodeURIComponent(
+                currentUser.id
+              )
+            );
+
+          if(data.user){
+
+            currentUser = {
+              ...currentUser,
+              ...data.user
+            };
+
+            localStorage.setItem(
+              "blackMethodUser",
+              JSON.stringify(currentUser)
+            );
+
+          }
+
+        }catch(error){
+
+          /*
+           * El backend guarda users[] en memoria.
+           * Si Render reinició, el usuario puede no existir.
+           * En ese caso mantenemos los datos locales.
+           */
+
+          console.warn(
+            "No se pudo validar el usuario en backend:",
+            error.message
+          );
+
+        }
+
+        openApp();
 
       }catch(error){
+
+        console.error(error);
 
         localStorage.removeItem(
           "blackMethodUser"
@@ -1063,6 +5208,12 @@ window.addEventListener(
       }
 
     }
+
+    renderPalettes();
+
+    applyPalette(
+      state.settings.palette
+    );
 
   }
 );
