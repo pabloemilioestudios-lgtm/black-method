@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <g fill="#0A0A0A">
+    <polygon points="370,60 422,60 486,182 346,182 388,108 370,60"/>
+    <polygon points="332,162 396,284 314,284 296,316 270,272"/>
+    <polygon points="462,182 512,268 546,268 520,312 392,312 440,226"/>
+    <text x="400" y="405" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="62" letter-spacing="6">BLACK METHOD</text>
+    <text x="400" y="446" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="500" font-size="18" letter-spacing="5.5" opacity="0.88">STUDY COMFORTABLY, STUDY BETTER.</text>
+  </g>
+</svg>

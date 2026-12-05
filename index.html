@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Method — Study Comfortably, Study Better</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-white.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ================= PANTALLA DE AUTENTICACIÓN ================= -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-top-bar">
+      <span id="cloud-badge" class="badge-pill">💾 Modo Local Sincronizado</span>
+      <select id="lang-switcher" class="bm-select sm" style="width:auto;"></select>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div id="login-card" class="auth-card">
+      <img src="assets/logo-white.svg" alt="Black Method" class="auth-logo bm-dynamic-logo">
+      <h2 data-i18n="welcomeBack">¡Bienvenido de nuevo!</h2>
+      <p class="auth-sub" data-i18n="welcomeSub">Ingresa tus credenciales para abrir tu espacio de estudio.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label data-i18n="username">Nombre de Usuario</label>
+          <input type="text" id="login-user" class="bm-input" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label data-i18n="password">Contraseña</label>
+          <input type="password" id="login-pass" class="bm-input" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="bm-btn w-full" data-i18n="login">Iniciar Sesión</button>
+      </form>
+
+      <div class="auth-switch">
+        <span data-i18n="noAccount">¿No tienes cuenta?</span>
+        <button type="button" id="show-signup-btn" data-i18n="signup">Crear Cuenta</button>
+      </div>
+    </div>
+
+    <!-- SIGNUP CARD (3 PASOS) -->
+    <div id="signup-card" class="auth-card hidden">
+      <img src="assets/logo-white.svg" alt="Black Method" class="auth-logo bm-dynamic-logo">
+      <h2 data-i18n="getStarted">Comienza Ahora</h2>
+      <p class="auth-sub" data-i18n="getStartedSub">Configura tu perfil académico personalizable en segundos.</p>
+
+      <div class="step-dots">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
+
+      <form id="signup-form">
+        <!-- Paso 1 -->
+        <div id="signup-step-1" class="signup-step">
+          <div class="form-group">
+            <label data-i18n="fullName">Nombre Completo</label>
+            <input type="text" id="reg-name" class="bm-input" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="birthDate">Fecha de Nacimiento</label>
+            <input type="date" id="reg-birth" class="bm-input" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="country">País / Sistema Educativo</label>
+            <select id="reg-country" class="bm-select"></select>
+          </div>
+          <button type="button" class="bm-btn w-full" onclick="goSignupStep(2)" data-i18n="next">Siguiente →</button>
+        </div>
+
+        <!-- Paso 2 -->
+        <div id="signup-step-2" class="signup-step hidden">
+          <div class="form-group">
+            <label data-i18n="school">Colegio / Universidad</label>
+            <input type="text" id="reg-school" class="bm-input" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="eduLevel">Nivel Educativo</label>
+            <select id="reg-level" class="bm-select">
+              <option value="primaria" data-i18n="primaria">Primaria</option>
+              <option value="secundaria" selected data-i18n="secundaria">Secundaria / Bachillerato</option>
+              <option value="universidad" data-i18n="universidad">Universidad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="currentYear">Año / Grado Actual</label>
+            <select id="reg-year" class="bm-select"></select>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="bm-btn ghost" onclick="goSignupStep(1)" data-i18n="back">← Atrás</button>
+            <button type="button" class="bm-btn" onclick="goSignupStep(3)" data-i18n="next">Siguiente →</button>
+          </div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div id="signup-step-3" class="signup-step hidden">
+          <div class="form-group">
+            <label data-i18n="username">Nombre de Usuario</label>
+            <input type="text" id="reg-username" class="bm-input" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="password">Contraseña</label>
+            <input type="password" id="reg-password" class="bm-input" minlength="4" required>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="bm-btn ghost" onclick="goSignupStep(2)" data-i18n="back">← Atrás</button>
+            <button type="submit" class="bm-btn" data-i18n="finish">Finalizar Registro</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="auth-switch">
+        <span data-i18n="haveAccount">¿Ya tienes cuenta?</span>
+        <button type="button" id="show-login-btn" data-i18n="login">Iniciar Sesión</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APLICACIÓN PRINCIPAL ================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <img src="assets/logo-white.svg" alt="Black Method" class="side-logo bm-dynamic-logo">
+
+      <button class="nav-btn active" data-view="view-desktop">🖥️ <span data-i18n="dashboard">Escritorio</span></button>
+      <button class="nav-btn" data-view="view-subjects">📚 <span data-i18n="subjects">Materias</span></button>
+      <button class="nav-btn" data-view="view-notes">📓 <span data-i18n="notes">Biblioteca de Notas</span></button>
+      <button class="nav-btn" data-view="view-focus">⏱️ <span data-i18n="focus">Focus Mode</span></button>
+      <button class="nav-btn" data-view="view-history">🎓 <span data-i18n="history">Años Cursados</span></button>
+      <button class="nav-btn" data-view="view-widgets">🧩 <span data-i18n="widgets">Widgets (+50)</span></button>
+      <button class="nav-btn" data-view="view-themes">🎨 <span data-i18n="themes">Temas (+30)</span></button>
+      <button class="nav-btn" data-view="view-settings">⚙️ <span data-i18n="settings">Configuración</span></button>
+
+      <div class="side-spacer"></div>
+      <button id="logout-btn" class="nav-btn">🚪 <span data-i18n="logout">Cerrar Sesión</span></button>
+    </aside>
+
+    <main class="main-area">
+      <header class="top-header">
+        <div>
+          <h1 id="top-user-greeting" style="font-size:1.55rem;">Estudiante</h1>
+          <p id="top-user-meta" class="muted" style="font-size:0.86rem;">Colegio · Año · Sistema</p>
+        </div>
+        <button id="open-promote-modal" class="bm-btn sm ghost" data-i18n="editYearBtn">Cambiar Año / Promover</button>
+      </header>
+
+      <!-- VISTA 1: ESCRITORIO -->
+      <section id="view-desktop" class="workspace-view active">
+        <div id="desktop-widgets-grid" class="widgets-grid"></div>
+      </section>
+
+      <!-- VISTA 2: MATERIAS Y CALIFICACIONES -->
+      <section id="view-subjects" class="workspace-view">
+        <form id="add-subject-form" class="subject-form-bar">
+          <input type="text" id="sub-emoji" class="bm-input" value="📘" style="width:65px; text-align:center;" maxlength="4">
+          <input type="text" id="sub-name" class="bm-input" placeholder="Nombre de la materia..." required style="flex:1; min-width:200px;">
+          <input type="color" id="sub-color" class="bm-input" value="#38bdf8" style="width:60px; padding:0.25rem; height:44px;">
+          <button type="submit" class="bm-btn" data-i18n="newSubject">Nueva Materia</button>
+        </form>
+        <div id="subjects-grid" class="subjects-grid"></div>
+      </section>
+
+      <!-- VISTA 3: BIBLIOTECA DE NOTAS -->
+      <section id="view-notes" class="workspace-view">
+        <div class="notes-layout">
+          <div class="bm-card">
+            <h3 style="margin-bottom:0.75rem;">Cuadernos</h3>
+            <div class="form-group">
+              <input type="text" id="new-nb-title" class="bm-input sm" placeholder="Título del cuaderno...">
+            </div>
+            <div class="form-group">
+              <select id="new-nb-subject" class="bm-select sm"></select>
+            </div>
+            <button type="button" class="bm-btn sm w-full" onclick="createNotebook()" style="margin-bottom:1rem;">+ Crear Cuaderno</button>
+            <div id="notebooks-list"></div>
+          </div>
+
+          <div class="bm-card">
+            <div id="pages-tabs" class="pages-tabs"></div>
+            <input type="text" id="note-page-title" class="bm-input" placeholder="Título de la página..." style="font-weight:700; margin-bottom:0.75rem;">
+            <textarea id="note-page-content" class="bm-input" rows="16" placeholder="Escribe tus apuntes organizados aquí..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 4: FOCUS MODE -->
+      <section id="view-focus" class="workspace-view">
+        <div class="bm-card focus-panel">
+          <h2 id="focus-active-label">Enfoque de Estudio</h2>
+          <div id="focus-clock-display" class="focus-clock">25:00</div>
+
+          <p class="muted" style="font-size:0.84rem;" data-i18n="selectSubject">Selecciona la Materia</p>
+          <div id="focus-subject-pills" class="focus-pills"></div>
+
+          <div class="grid-2" style="max-width:320px; margin:1rem auto;">
+            <div class="form-group">
+              <label data-i18n="workTime">Tiempo de Estudio</label>
+              <input type="number" id="focus-work-mins" class="bm-input sm" value="25" min="1" max="180">
+            </div>
+            <div class="form-group">
+              <label data-i18n="breakTime">Tiempo de Receso</label>
+              <input type="number" id="focus-break-mins" class="bm-input sm" value="5" min="1" max="60">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.65rem; justify-content:center; margin-top:1rem;">
+            <button id="focus-start-btn" class="bm-btn" data-i18n="startFocus">Iniciar Enfoque</button>
+            <button id="focus-reset-btn" class="bm-btn ghost">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 5: AÑOS CURSADOS -->
+      <section id="view-history" class="workspace-view">
+        <div id="history-list"></div>
+      </section>
+
+      <!-- VISTA 6: CATÁLOGO DE +50 WIDGETS -->
+      <section id="view-widgets" class="workspace-view">
+        <input type="text" id="widget-search" class="bm-input" placeholder="Buscar entre +50 widgets (Calculadora, GPA, Química, Física, Pomodoro...)" oninput="renderWidgetsGallery()" style="margin-bottom:1.1rem;">
+        <div id="widgets-gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <!-- VISTA 7: CATÁLOGO DE +30 TEMAS -->
+      <section id="view-themes" class="workspace-view">
+        <div id="themes-gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <!-- VISTA 8: CONFIGURACIÓN -->
+      <section id="view-settings" class="workspace-view">
+        <div class="bm-card" style="max-width:540px;">
+          <form id="settings-profile-form">
+            <div class="form-group">
+              <label data-i18n="fullName">Nombre Completo</label>
+              <input type="text" id="set-name" class="bm-input" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="school">Colegio / Universidad</label>
+              <input type="text" id="set-school" class="bm-input" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="eduLevel">Nivel Educativo</label>
+              <select id="set-level" class="bm-select">
+                <option value="primaria" data-i18n="primaria">Primaria</option>
+                <option value="secundaria" data-i18n="secundaria">Secundaria / Bachillerato</option>
+                <option value="universidad" data-i18n="universidad">Universidad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="currentYear">Año / Grado Actual</label>
+              <select id="set-year" class="bm-select"></select>
+            </div>
+            <div class="form-group">
+              <label>Idioma / Language</label>
+              <select id="set-lang" class="bm-select"></select>
+            </div>
+            <button type="submit" class="bm-btn w-full">Guardar Perfil</button>
+          </form>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:1.3rem 0;">
+          <div class="grid-2">
+            <button type="button" id="export-data-btn" class="bm-btn sm ghost">⬇ Exportar Respaldo JSON</button>
+            <label class="bm-btn sm ghost" style="text-align:center;">
+              ⬆ Importar Respaldo
+              <input type="file" id="import-data-file" accept=".json" class="hidden">
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL PARA CERRAR / PROMOVER AÑO ESCOLAR -->
+  <div id="promote-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 data-i18n="saveYearModalTitle" style="margin-bottom:0.4rem;">Cerrar Año Académico Actual</h3>
+      <p class="muted" style="font-size:0.86rem; margin-bottom:1rem;" data-i18n="saveYearDesc">
+        Registra las notas finales de cada período/lapso antes de cambiar de año:
+      </p>
+
+      <div id="promote-subjects-grades"></div>
+
+      <div class="form-group" style="margin-top:1rem;">
+        <label>Siguiente Año / Grado</label>
+        <select id="promote-next-year-select" class="bm-select"></select>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.2rem;">
+        <button type="button" class="bm-btn ghost" onclick="closePromoteModal()">Cancelar</button>
+        <button type="button" id="confirm-promote-btn" class="bm-btn">Guardar en Historial y Avanzar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bm-toast" class="bm-toast"></div>
+
+  <script src="js/education-systems.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/themes-widgets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
