@@ -1,347 +1,233 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OryonStudy — Gestor Académico & Productividad</title>
+  <title>OryonStudy — Minimal</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
 
-  <!-- PANTALLA DE LOGIN / REGISTRO (Estilo Dual) -->
-  <div id="auth-screen" class="auth-wrapper">
-    <div class="auth-card" id="auth-card">
-      <!-- Formulario Iniciar Sesión -->
-      <div class="auth-panel form-panel" id="login-form-panel">
-        <h2 class="auth-title">Iniciar Sesión</h2>
-        <div class="input-group">
-          <i class="fa-solid fa-user"></i>
-          <input type="text" id="login-user" placeholder="Usuario o Correo" value="Pablo Emilio" />
-        </div>
-        <div class="input-group">
-          <i class="fa-solid fa-lock"></i>
-          <input type="password" id="login-pass" placeholder="Contraseña" value="123456" />
-        </div>
-        <div class="auth-options">
+  <!-- ACCESO DUAL MINIMALISTA -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-left" id="auth-login-box">
+        <h2>Iniciar sesión</h2>
+        <input type="text" id="login-user" placeholder="Usuario o correo" value="Pablo Emilio" />
+        <input type="password" id="login-pass" placeholder="Contraseña" value="123456" />
+        <div class="auth-row">
           <label><input type="checkbox" checked /> Recordarme</label>
-          <a href="#" onclick="alert('Recuperación enviada al correo institucional.')">¿Olvidaste tu contraseña?</a>
+          <a href="#" onclick="alert('Enlace enviado.')">Recuperar</a>
         </div>
-        <button class="btn-primary-auth" onclick="handleLogin()">Entrar</button>
+        <button class="btn-solid" onclick="handleLogin()">Entrar</button>
       </div>
 
-      <!-- Formulario Crear Cuenta -->
-      <div class="auth-panel form-panel hidden" id="register-form-panel">
-        <h2 class="auth-title">Crear Cuenta</h2>
-        <div class="input-group">
-          <i class="fa-solid fa-user"></i>
-          <input type="text" id="reg-user" placeholder="Nombre de usuario" />
-        </div>
-        <div class="input-group">
-          <i class="fa-solid fa-envelope"></i>
-          <input type="email" id="reg-email" placeholder="Correo electrónico" />
-        </div>
-        <div class="input-group">
-          <i class="fa-solid fa-lock"></i>
-          <input type="password" id="reg-pass" placeholder="Contraseña" />
-        </div>
-        <button class="btn-primary-auth" onclick="handleRegister()">Registrarse</button>
+      <div class="auth-left hidden" id="auth-register-box">
+        <h2>Crear cuenta</h2>
+        <input type="text" id="reg-user" placeholder="Nombre" />
+        <input type="email" id="reg-email" placeholder="Correo" />
+        <input type="password" id="reg-pass" placeholder="Contraseña" />
+        <button class="btn-solid" onclick="handleRegister()">Registrar</button>
       </div>
 
-      <!-- Panel Lateral de Bienvenida -->
-      <div class="auth-panel accent-panel" id="auth-accent-panel">
-        <h2 id="accent-title">¡Bienvenido de nuevo!</h2>
-        <p id="accent-desc">Ingresa tus datos para acceder a tus materias, unidades y notas automáticas.</p>
-        <p class="accent-sub" id="accent-sub">¿Aún no tienes cuenta?</p>
-        <button class="btn-outline-auth" id="toggle-auth-btn" onclick="toggleAuthMode()">Crear Cuenta</button>
+      <div class="auth-right">
+        <h3 id="auth-side-title">Bienvenido</h3>
+        <p id="auth-side-text">Regla de tres, uso de apps, unidades y porcentajes automáticos sin ruido.</p>
+        <button class="btn-ghost" id="auth-switch-btn" onclick="toggleAuthMode()">Crear cuenta</button>
       </div>
     </div>
   </div>
 
-  <!-- APLICACIÓN PRINCIPAL -->
-  <div id="app-screen" class="app-container hidden">
-    <!-- Fondo ambiental -->
-    <div class="ambient-bg"></div>
-
-    <!-- SIDEBAR RETRÁCTIL (Estilo macOS Glassmorphism) -->
+  <!-- APP PRINCIPAL MINIMALISTA -->
+  <div id="app-screen" class="app-layout hidden">
+    <!-- BARRA LATERAL RETRÁCTIL -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-top">
-        <div class="window-dots">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-        </div>
-        <button class="collapse-btn" id="collapse-btn" title="Colapsar / Expandir menú">
-          <i class="fa-solid fa-chevron-left" id="collapse-icon"></i>
+      <div class="sidebar-head">
+        <span class="brand-dot"></span>
+        <span class="brand-name label">ORYON</span>
+        <button class="icon-btn" id="collapse-btn" onclick="toggleSidebar()" title="Menú">
+          <i class="fa-solid fa-bars"></i>
         </button>
       </div>
 
-      <div class="user-profile">
-        <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
-        <div class="user-info sidebar-text">
-          <span class="user-role">ESTUDIANTE</span>
-          <h4 id="display-username">Pablo Emilio</h4>
-        </div>
-      </div>
-
-      <div class="sidebar-section">
-        <span class="section-label sidebar-text">PRINCIPAL</span>
-        <div class="nav-group">
-          <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard', this)">
-            <i class="fa-solid fa-table-columns"></i>
-            <span class="sidebar-text">Dashboard</span>
-          </button>
-          <div class="submenu sidebar-text">
-            <button class="sub-item" onclick="switchView('dashboard')">Actividad</button>
-            <button class="sub-item" onclick="switchView('tasks')">Tareas & Unidades</button>
-            <button class="sub-item" onclick="switchView('subjects')">Materias</button>
-          </div>
-        </div>
-
-        <button class="nav-item" data-view="tasks" onclick="switchView('tasks', this)">
-          <i class="fa-solid fa-list-check"></i>
-          <span class="sidebar-text">Tareas</span>
+      <nav class="side-nav">
+        <button class="side-link active" data-view="dashboard" onclick="switchView('dashboard', this)">
+          <i class="fa-solid fa-border-all"></i>
+          <span class="label">Inicio</span>
         </button>
-
-        <button class="nav-item" data-view="subjects" onclick="switchView('subjects', this)">
-          <i class="fa-solid fa-book-open"></i>
-          <span class="sidebar-text">Materias & Notas</span>
+        <button class="side-link" data-view="tasks" onclick="switchView('tasks', this)">
+          <i class="fa-solid fa-layer-group"></i>
+          <span class="label">Tareas / Unidades</span>
         </button>
-
-        <button class="nav-item" data-view="apps" onclick="switchView('apps', this)">
-          <i class="fa-solid fa-stopwatch"></i>
-          <span class="sidebar-text">Uso de Apps</span>
+        <button class="side-link" data-view="subjects" onclick="switchView('subjects', this)">
+          <i class="fa-solid fa-shapes"></i>
+          <span class="label">Materias</span>
         </button>
-      </div>
+        <button class="side-link" data-view="apps" onclick="switchView('apps', this)">
+          <i class="fa-solid fa-clock"></i>
+          <span class="label">Uso de Apps</span>
+        </button>
+      </nav>
 
-      <div class="sidebar-section">
-        <span class="section-label sidebar-text">APARIENCIA</span>
-        <button class="nav-item" onclick="toggleTheme()">
+      <div class="side-foot">
+        <button class="side-link" onclick="toggleTheme()">
           <i class="fa-solid fa-circle-half-stroke"></i>
-          <span class="sidebar-text" id="theme-label">Modo Claro</span>
+          <span class="label" id="theme-text">Claro</span>
         </button>
-        <button class="nav-item" onclick="logout()">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span class="sidebar-text">Cerrar Sesión</span>
+        <button class="side-link" onclick="logout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span class="label">Salir</span>
         </button>
-      </div>
-
-      <div class="sidebar-cta sidebar-text">
-        <p class="cta-title">¡Empecemos!</p>
-        <p class="cta-desc">Añade tareas con peso porcentual y calcula tu nota al instante.</p>
-        <button class="btn-add-sidebar" onclick="openTaskModal()">+ Nueva Tarea</button>
       </div>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <h1 id="page-title">Dashboard Académico</h1>
-          <p id="page-subtitle">Enfoque diario, seguimiento de unidades y rendimiento en tiempo real.</p>
+    <!-- ÁREA CENTRAL -->
+    <div class="main-shell">
+      <header class="top-bar">
+        <div class="top-user">
+          <strong id="top-username">Pablo Emilio</strong>
+          <span class="sep">/</span>
+          <span id="top-section-name">Inicio</span>
         </div>
-        <div class="topbar-actions">
-          <div class="global-avg-badge">
-            <span>Promedio General:</span>
-            <strong id="global-average">0.0%</strong>
-          </div>
-          <button class="btn-primary" onclick="openTaskModal()"><i class="fa-solid fa-plus"></i> Nueva Tarea</button>
+        <div class="top-metrics">
+          <span class="pill-metric">Total: <strong id="global-avg">0%</strong></span>
+          <button class="btn-solid sm" onclick="openTaskModal()">+ Tarea</button>
         </div>
       </header>
 
-      <!-- VISTA 1: DASHBOARD (Widgets Útiles) -->
-      <section id="view-dashboard" class="view-section">
-        <div class="widgets-grid">
-          <!-- Widget 1: Regla de 3 del Día -->
-          <div class="widget-card rule-of-three-widget">
-            <div class="widget-header">
-              <div>
-                <h3><i class="fa-solid fa-bullseye"></i> Regla de 3 para Hoy</h3>
-                <p>Las 3 prioridades absolutas del día. No agregues más hasta completar estas.</p>
-              </div>
-              <span class="badge" id="rot-counter">0 / 3</span>
+      <!-- VISTA INICIO: WIDGETS ÚTILES + MATERIAS -->
+      <section id="view-dashboard" class="view">
+        <div class="grid-2">
+          <!-- WIDGET 1: REGLA DE 3 DEL DÍA -->
+          <div class="panel">
+            <div class="panel-head">
+              <span>Regla de 3 · Hoy</span>
+              <small id="rot-count">0/3</small>
             </div>
-            <div class="rot-list" id="rot-list"></div>
-            <div class="rot-input-row" id="rot-input-row">
-              <input type="text" id="rot-input" placeholder="Escribe una prioridad clave para hoy..." />
-              <button onclick="addRuleOfThree()">Fijar</button>
+            <div id="rot-list" class="stack-sm"></div>
+            <div id="rot-add-row" class="inline-add">
+              <input type="text" id="rot-input" placeholder="Nueva prioridad (máx. 3)..." />
+              <button class="btn-solid sm" onclick="addRuleOfThree()">Añadir</button>
             </div>
           </div>
 
-          <!-- Widget 2: Uso de Apps & Tiempo de Estudio -->
-          <div class="widget-card app-usage-widget">
-            <div class="widget-header">
-              <div>
-                <h3><i class="fa-solid fa-clock"></i> Uso de Apps & Enfoque</h3>
-                <p>Tiempo activo registrado en herramientas de estudio hoy</p>
-              </div>
-              <button class="btn-mini" id="timer-toggle-btn" onclick="toggleFocusTimer()">
-                <i class="fa-solid fa-play"></i> Iniciar Sesión
+          <!-- WIDGET 2: USO DE APPS -->
+          <div class="panel">
+            <div class="panel-head">
+              <span>Uso de Apps</span>
+              <button class="btn-line" id="timer-btn" onclick="toggleTimer()">
+                <i class="fa-solid fa-play"></i> <span id="timer-clock">00:00</span>
               </button>
             </div>
-            <div class="active-timer-banner" id="active-timer-banner">
-              <span>Sesión actual en curso:</span>
-              <strong id="live-timer">00:00:00</strong>
+            <div id="app-usage-list" class="stack-sm"></div>
+          </div>
+        </div>
+
+        <!-- MATERIAS CON ICONOS Y % -->
+        <div class="panel mt-16">
+          <div class="panel-head">
+            <span>Materias y porcentaje acumulado</span>
+            <button class="btn-line" onclick="openSubjectModal()">+ Materia</button>
+          </div>
+          <div id="dash-subjects" class="grid-subjects"></div>
+        </div>
+      </section>
+
+      <!-- VISTA TAREAS: UNIDADES Y NORMAL + CÁLCULO AUTOMÁTICO -->
+      <section id="view-tasks" class="view hidden">
+        <div class="panel mb-16">
+          <div class="toolbar">
+            <div class="seg-control">
+              <button class="seg-btn active" id="mode-units" onclick="setTaskMode('units')">Unidades</button>
+              <button class="seg-btn" id="mode-normal" onclick="setTaskMode('normal')">Normal</button>
             </div>
-            <div class="app-usage-bars" id="app-usage-bars"></div>
+            <div class="toolbar-right">
+              <select id="filter-subject" onchange="renderTasks()"></select>
+              <button class="btn-solid sm" onclick="openTaskModal()">+ Tarea</button>
+            </div>
           </div>
         </div>
+        <div id="tasks-list" class="stack-md"></div>
+      </section>
 
-        <!-- Resumen de Materias con Iconos -->
-        <div class="section-block">
-          <div class="block-header">
-            <h3>Progreso por Materia</h3>
-            <button class="btn-link" onclick="switchView('subjects')">Ver desglose completo →</button>
+      <!-- VISTA MATERIAS -->
+      <section id="view-subjects" class="view hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <span>Desglose por materia</span>
+            <button class="btn-solid sm" onclick="openSubjectModal()">+ Materia</button>
           </div>
-          <div class="subjects-cards-grid" id="dashboard-subjects-grid"></div>
+          <div id="detail-subjects" class="grid-subjects"></div>
         </div>
       </section>
 
-      <!-- VISTA 2: TAREAS (Modo Unidades vs Modo Normal) -->
-      <section id="view-tasks" class="view-section hidden">
-        <div class="tasks-toolbar">
-          <div class="mode-switcher">
-            <button class="mode-btn active" id="btn-mode-units" onclick="setTaskViewMode('units')">
-              <i class="fa-solid fa-layer-group"></i> Vista por Unidades
-            </button>
-            <button class="mode-btn" id="btn-mode-normal" onclick="setTaskViewMode('normal')">
-              <i class="fa-solid fa-list"></i> Vista Normal
-            </button>
+      <!-- VISTA USO DE APPS -->
+      <section id="view-apps" class="view hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <span>Registro de tiempo por aplicación</span>
+            <button class="btn-solid sm" onclick="addStudyBlock()">+15 min activo</button>
           </div>
-
-          <div class="filter-group">
-            <label for="subject-filter">Materia:</label>
-            <select id="subject-filter" onchange="renderTasks()">
-              <option value="all">Todas las materias</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="tasks-container"></div>
-      </section>
-
-      <!-- VISTA 3: MATERIAS & CALIFICACIONES -->
-      <section id="view-subjects" class="view-section hidden">
-        <div class="block-header">
-          <h3>Tus Materias y Acumulado Porcentual</h3>
-          <button class="btn-primary" onclick="openSubjectModal()"><i class="fa-solid fa-folder-plus"></i> Nueva Materia</button>
-        </div>
-        <div class="subjects-detailed-grid" id="detailed-subjects-grid"></div>
-      </section>
-
-      <!-- VISTA 4: USO DE APPS DETALLADO -->
-      <section id="view-apps" class="view-section hidden">
-        <div class="widget-card">
-          <h3>Monitor de Productividad y Uso de Aplicaciones</h3>
-          <p class="muted">Registra manualmente bloques de estudio o usa el temporizador activo para medir dónde inviertes tu día.</p>
-          <div id="detailed-app-usage" class="detailed-usage-list"></div>
+          <div id="detail-apps" class="stack-sm"></div>
         </div>
       </section>
+    </div>
 
-      <!-- BARRA DE TAREAS INFERIOR (Dock / Taskbar funcional) -->
-      <div class="bottom-taskbar">
-        <button class="taskbar-item" onclick="switchView('dashboard')" title="Dashboard">
-          <i class="fa-solid fa-house"></i>
-          <span>Inicio</span>
-        </button>
-        <button class="taskbar-item" onclick="switchView('tasks'); setTaskViewMode('units');" title="Unidades">
-          <i class="fa-solid fa-layer-group"></i>
-          <span>Unidades</span>
-        </button>
-        <button class="taskbar-item" onclick="switchView('tasks'); setTaskViewMode('normal');" title="Tareas Normales">
-          <i class="fa-solid fa-check-double"></i>
-          <span>Normales</span>
-        </button>
-        <button class="taskbar-item highlight" onclick="openTaskModal()" title="Agregar Tarea">
-          <i class="fa-solid fa-plus"></i>
-          <span>Añadir</span>
-        </button>
-        <button class="taskbar-item" onclick="openSubjectModal()" title="Nueva Materia">
-          <i class="fa-solid fa-book"></i>
-          <span>Materia</span>
-        </button>
-      </div>
-    </main>
+    <!-- BARRA DE TAREAS INFERIOR MINIMALISTA -->
+    <div class="taskbar">
+      <button class="tb-btn" onclick="switchView('dashboard')" title="Inicio"><i class="fa-solid fa-house"></i></button>
+      <button class="tb-btn" onclick="switchView('tasks'); setTaskMode('units');" title="Unidades"><i class="fa-solid fa-layer-group"></i></button>
+      <button class="tb-btn" onclick="switchView('tasks'); setTaskMode('normal');" title="Normal"><i class="fa-solid fa-list-check"></i></button>
+      <button class="tb-btn main" onclick="openTaskModal()" title="Nueva tarea"><i class="fa-solid fa-plus"></i></button>
+      <button class="tb-btn" onclick="switchView('apps')" title="Uso de apps"><i class="fa-solid fa-clock"></i></button>
+    </div>
   </div>
 
-  <!-- MODAL NUEVA TAREA -->
-  <div id="task-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Agregar Nueva Tarea</h3>
-        <button onclick="closeModal('task-modal')"><i class="fa-solid fa-xmark"></i></button>
+  <!-- MODAL TAREA -->
+  <div id="task-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong>Nueva tarea</strong>
+        <button class="icon-btn" onclick="closeModal('task-modal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <form onsubmit="saveNewTask(event)">
-        <div class="form-field">
-          <label>Materia</label>
-          <select id="task-subject" required></select>
+      <form onsubmit="saveTask(event)" class="stack-sm">
+        <select id="m-task-subject" required></select>
+        <div class="grid-2-tight">
+          <input type="text" id="m-task-unit" placeholder="Unidad (ej. Unidad 1)" required />
+          <input type="text" id="m-task-title" placeholder="Tarea (ej. Tarea 1.1)" required />
         </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label>Unidad (ej. Unidad 1)</label>
-            <input type="text" id="task-unit" placeholder="Unidad 1" required />
-          </div>
-          <div class="form-field">
-            <label>Código / Título (ej. Tarea 1.1)</label>
-            <input type="text" id="task-title" placeholder="Tarea 1.1: Laboratorio" required />
-          </div>
+        <div class="grid-2-tight">
+          <input type="number" id="m-task-weight" placeholder="Peso % (ej. 4)" min="0.5" max="100" step="0.5" value="4" required />
+          <input type="number" id="m-task-max" placeholder="Base (ej. 100)" min="1" max="100" value="100" required />
         </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label>Peso en la materia (%)</label>
-            <input type="number" id="task-weight" min="1" max="100" step="0.5" value="4" required />
-          </div>
-          <div class="form-field">
-            <label>Nota Máxima (Escala)</label>
-            <input type="number" id="task-max-grade" min="1" max="100" value="100" required />
-          </div>
-        </div>
-        <div class="form-field">
-          <label>Calificación obtenida (opcional si aún no la entregas)</label>
-          <input type="number" id="task-grade" min="0" max="100" step="0.1" placeholder="Ej. 100" />
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn-secondary" onclick="closeModal('task-modal')">Cancelar</button>
-          <button type="submit" class="btn-primary">Guardar Tarea</button>
-        </div>
+        <input type="number" id="m-task-grade" placeholder="Calificación (opcional, ej. 100)" min="0" max="100" step="0.1" />
+        <button type="submit" class="btn-solid">Guardar</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL NUEVA MATERIA -->
-  <div id="subject-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Crear Materia con Icono</h3>
-        <button onclick="closeModal('subject-modal')"><i class="fa-solid fa-xmark"></i></button>
+  <!-- MODAL MATERIA -->
+  <div id="subject-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong>Nueva materia</strong>
+        <button class="icon-btn" onclick="closeModal('subject-modal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <form onsubmit="saveNewSubject(event)">
-        <div class="form-field">
-          <label>Nombre de la Materia</label>
-          <input type="text" id="sub-name" placeholder="Ej. Physical Science" required />
+      <form onsubmit="saveSubject(event)" class="stack-sm">
+        <input type="text" id="m-sub-name" placeholder="Nombre de la materia" required />
+        <div class="grid-2-tight">
+          <select id="m-sub-icon">
+            <option value="fa-atom">Ciencia / Física</option>
+            <option value="fa-flask">Química</option>
+            <option value="fa-calculator">Matemática</option>
+            <option value="fa-code">Código</option>
+            <option value="fa-book">Lectura</option>
+            <option value="fa-camera">Arte / Foto</option>
+          </select>
+          <input type="color" id="m-sub-color" value="#111111" />
         </div>
-        <div class="form-row">
-          <div class="form-field">
-            <label>Icono de la Materia</label>
-            <select id="sub-icon">
-              <option value="fa-atom">⚛️ Ciencias / Física</option>
-              <option value="fa-flask">🧪 Química / Laboratorio</option>
-              <option value="fa-square-root-variable">📐 Matemáticas / Álgebra</option>
-              <option value="fa-code">💻 Programación / Scratch</option>
-              <option value="fa-landmark">🏛️ Historia / Civismo</option>
-              <option value="fa-pen-nib">✍️ Lenguaje / Literatura</option>
-              <option value="fa-camera">📷 Fotografía / Arte</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Color Distintivo</label>
-            <input type="color" id="sub-color" value="#f59e0b" />
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn-secondary" onclick="closeModal('subject-modal')">Cancelar</button>
-          <button type="submit" class="btn-primary">Crear Materia</button>
-        </div>
+        <button type="submit" class="btn-solid">Crear</button>
       </form>
     </div>
   </div>
